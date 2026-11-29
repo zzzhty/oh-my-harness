@@ -1,8 +1,9 @@
 """Public harness names and the omh command's own lifecycle.
 
-Persisted ids stay codex, claude-code, grok, and copilot-cli. Input aliases
-are claude to claude-code and copilot to copilot-cli, resolved before argparse
-checks choices.
+Persisted ids are the keys of omh.standalone.HARNESS_ROOTS. ALIASES maps an
+input spelling to one of those ids before argparse checks choices. Help text
+and the uninstall requirement are built from that map, so a new alias does not
+need a second handwritten list.
 `omh self uninstall` removes the shell launcher recorded in shim.json.
 `omh uninstall` does not. A Rust manager records itself in manager.json;
 install and refresh leave that binary in place when its digest matches.
@@ -13,8 +14,14 @@ import json
 import os
 from pathlib import Path
 
-REQUIRED_TARGET = 'uninstall requires a target: codex, claude-code, grok, copilot-cli, claude, or copilot'
-ALIASES = {'claude': 'claude-code', 'copilot': 'copilot-cli'}
+# Input spellings only. Each value is a HARNESS_ROOTS key. manager/src/content.rs
+# canonical_harness is the tested copy used when the Rust manager selects targets.
+ALIASES = {
+    'claude': 'claude-code',
+    'copilot-cli': 'copilot',
+    'vscode': 'copilot',
+    'copilot-desktop': 'copilot',
+}
 
 
 def harness_name(value):
@@ -22,15 +29,77 @@ def harness_name(value):
     return ALIASES.get(value, value)
 
 
+def canonical_index(targets):
+    """Resolve alias harness ids on an in-memory target index. Does not write."""
+    if not isinstance(targets, dict):
+        return targets
+    for entry in targets.values():
+        if isinstance(entry, dict) and isinstance(entry.get('harness'), str):
+            entry['harness'] = harness_name(entry['harness'])
+    return targets
+
+
+def _canonical_ids():
+    from .standalone import HARNESS_ROOTS
+    return tuple(HARNESS_ROOTS)
+
+
+def _aliases_for(canonical):
+    return [alias for alias, target in ALIASES.items() if target == canonical]
+
+
+def _and(items):
+    if len(items) < 2:
+        return items[0] if items else ''
+    if len(items) == 2:
+        return f'{items[0]} and {items[1]}'
+    return ', '.join(items[:-1]) + ', and ' + items[-1]
+
+
+def alias_clause():
+    """One clause per persisted id that has aliases, in HARNESS_ROOTS order."""
+    parts = []
+    for canonical in _canonical_ids():
+        aliases = _aliases_for(canonical)
+        if not aliases:
+            continue
+        verb = 'means' if len(aliases) == 1 else 'mean'
+        parts.append(f'{_and(aliases)} {verb} {canonical}')
+    return '; '.join(parts)
+
+
+def accepted_names():
+    """Persisted ids, then each id's aliases, in HARNESS_ROOTS order."""
+    names = list(_canonical_ids())
+    extra = []
+    for canonical in names:
+        extra.extend(_aliases_for(canonical))
+    return names + extra
+
+
+def target_list():
+    names = accepted_names()
+    if len(names) < 2:
+        return names[0] if names else ''
+    return ', '.join(names[:-1]) + ', or ' + names[-1]
+
+
+def required_target():
+    return f'uninstall requires a target: {target_list()}'
+
+
 def _uninstall(parser):
     return str(getattr(parser, 'prog', '')).rsplit(maxsplit=1)[-1] == 'uninstall'
 
 
 def positional_help(parser):
-    """Keep the claude alias. Uninstall help states that a target is required."""
-    text = 'positional harness; claude means claude-code; copilot means copilot-cli'
+    """Describe aliases from ALIASES. Uninstall help states that a target is required."""
+    text = 'positional harness'
+    clause = alias_clause()
+    if clause:
+        text = f'{text}; {clause}'
     if _uninstall(parser):
-        return f'{text}; {REQUIRED_TARGET}'
+        return f'{text}; {required_target()}'
     return text
 
 
@@ -58,7 +127,7 @@ def bind_parser(parser, args):
         parser.error(f'{positional} does not match --harness {flagged}')
     chosen = positional or flagged
     if args.command == 'uninstall' and chosen is None and getattr(args, 'skills_root', None) is None:
-        parser.error(REQUIRED_TARGET)
+        parser.error(required_target())
     return chosen
 
 

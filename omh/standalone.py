@@ -28,8 +28,8 @@ LOCK = '.omh-owner.lock'
 # root as an owned managed file. Shadowing files conflict with it. Grok Build
 # scans several rule filenames in one directory; the non-case-variant siblings
 # shadow our AGENTS.md (case variants are skipped for case-insensitive systems).
-HARNESS_ROOTS = {'codex': '.codex', 'claude-code': '.claude', 'grok': '.grok', 'copilot-cli': '.copilot'}
-INSTRUCTIONS = {'codex': 'AGENTS.md', 'claude-code': 'CLAUDE.md', 'grok': 'AGENTS.md', 'copilot-cli': 'copilot-instructions.md'}
+HARNESS_ROOTS = {'codex': '.codex', 'claude-code': '.claude', 'grok': '.grok', 'copilot': '.copilot'}
+INSTRUCTIONS = {'codex': 'AGENTS.md', 'claude-code': 'CLAUDE.md', 'grok': 'AGENTS.md', 'copilot': 'copilot-instructions.md'}
 SHADOWS = {'codex': ('AGENTS.override.md',), 'grok': ('Claude.md', 'AGENT.md')}
 INSTRUCTIONS_SOURCE = 'agents/global-instructions.md'
 
@@ -46,7 +46,7 @@ SHARED_ASSIGNMENT = re.compile(br'(?m)^OMH_SHARED_SCRIPTS[ \t]*=[ \t]*[^\r\n]+')
 
 def load_targets(home):
     raw = data(home / TARGETS_FILE)
-    return json.loads(raw) if raw else {}
+    return parameters.canonical_index(json.loads(raw) if raw else {})
 
 def save_targets(home, value):
     if value: rt.atomic(home / TARGETS_FILE, rt.encode(value))
@@ -449,8 +449,8 @@ def shared_flags(sub):
         help='manager state directory (default ~/.oh-my-harness; absolute)')
 
 def harness_flag(sub):
-    sub.add_argument('target', nargs='?', metavar='HARNESS', type=parameters.harness_name, choices=['codex', 'claude-code', 'grok', 'copilot-cli'], help=parameters.positional_help(sub))
-    sub.add_argument('--harness', type=parameters.harness_name, choices=['codex', 'claude-code', 'grok', 'copilot-cli'], help='harness target (status: filter overview; other commands default to codex)')
+    sub.add_argument('target', nargs='?', metavar='HARNESS', type=parameters.harness_name, choices=tuple(HARNESS_ROOTS), help=parameters.positional_help(sub))
+    sub.add_argument('--harness', type=parameters.harness_name, choices=tuple(HARNESS_ROOTS), help='harness target (status: filter overview; other commands default to codex)')
 
 def skills_flag(sub):
     sub.add_argument('--skills-root', type=Path,
@@ -481,7 +481,7 @@ def build_parser():
     # ADR 0035: each command owns its flags; irrelevant ones are usage errors.
     parser = argparse.ArgumentParser(prog='omh',
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        description='Install and manage OMH skills for codex, claude-code, grok and copilot-cli.',
+        description='Install and manage OMH skills for codex, claude-code, grok and copilot.',
         epilog=EXIT_CODES)
     parser.add_argument('--source', type=Path, default=SOURCE,
         help='content source checkout (default: the installing checkout; absolute)')
@@ -500,7 +500,7 @@ def build_parser():
     command('update', 'upgrade the managed clone to a new release and refresh targets (ADR 0036)',
         shared_flags, lambda sub: sub.add_argument('--to',
             help='tag to upgrade to (default: the latest release)'))
-    command('uninstall', 'remove one harness target; requires codex, claude-code, grok, copilot-cli, claude, or copilot',
+    command('uninstall', 'remove one harness target; requires ' + parameters.target_list(),
         shared_flags, harness_flag, skills_flag, json_flag)
     parameters.add_self(commands, shared_flags, json_flag)
     command('status', 'show every installed target and its health',

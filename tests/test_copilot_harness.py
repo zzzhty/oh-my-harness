@@ -46,21 +46,39 @@ class CopilotHarnessTests(unittest.TestCase):
         indexed = json.loads((self.home / st.TARGETS_FILE).read_bytes())
         return {item['harness'] for item in indexed.values()}
 
-    def test_alias_and_canonical_name_persist_copilot_cli(self):
+    def test_source_aliases_persist_copilot(self):
         instructions = (self.source / 'agents' / 'global-instructions.md').read_bytes()
         root = self.user_home / '.copilot'
-        for spelling in ('copilot', 'copilot-cli'):
+        for spelling in ('copilot', 'copilot-cli', 'vscode', 'copilot-desktop'):
             code, out, err = self.install('--harness', spelling)
             self.assertEqual(code, 0, out + err)
             self.assertEqual((root / 'copilot-instructions.md').read_bytes(), instructions)
             self.assertTrue((root / 'skills' / 'example' / 'SKILL.md').is_file())
             self.assertFalse((root / 'AGENTS.md').exists())
-            self.assertEqual(self.indexed_harnesses(), {'copilot-cli'})
+            self.assertEqual(self.indexed_harnesses(), {'copilot'})
             code, out, err = self.run_cli('uninstall', spelling, '--json')
             self.assertEqual(code, 0, out + err)
             self.assertFalse((root / 'copilot-instructions.md').exists())
             self.assertFalse((root / 'skills' / 'example').exists())
             self.assertFalse((self.home / st.TARGETS_FILE).exists())
+
+    def test_stored_copilot_cli_id_is_read_as_copilot(self):
+        code, out, err = self.install('vscode')
+        self.assertEqual(code, 0, out + err)
+        path = self.home / st.TARGETS_FILE
+        indexed = json.loads(path.read_bytes())
+        for item in indexed.values():
+            item['harness'] = 'copilot-cli'
+        path.write_bytes(json.dumps(indexed).encode())
+        code, out, err = self.run_cli('status', 'vscode', '--json')
+        self.assertEqual(code, 0, out + err)
+        self.assertEqual({item['harness'] for item in json.loads(out)['targets']}, {'copilot'})
+        self.assertEqual({item['harness'] for item in json.loads(path.read_bytes()).values()}, {'copilot-cli'})
+        code, out, err = self.run_cli(
+            'refresh', '--harness', 'copilot-desktop', '--python', sys.executable,
+            '--external-venv', self.prepared['root'], '--offline', '--json')
+        self.assertEqual(code, 0, out + err)
+        self.assertEqual(self.indexed_harnesses(), {'copilot'})
 
     def test_absolute_copilot_home_replaces_the_config_root(self):
         root = self.root / 'cli-home'

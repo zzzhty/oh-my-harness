@@ -29,7 +29,7 @@ After a change, run `python scripts/check_architecture.py` before finishing. CI 
 | CLI stdout and stderr reconfigured to UTF-8 | `scripts/check_architecture.py` (`cli-stdout-utf8`) on `omh.standalone.main` and `audit_docs.main` |
 | Python files warn past 500 lines, fail past 1000, and baselined files may not grow | `scripts/check_architecture.py` (`file-length`). Ceilings are in the baseline. Put new behavior in a new module. |
 | Closed commands use `parse_args`; `parse_known_args` only in `omh_runtime.main` | `scripts/check_architecture.py` (`closed-argv`) |
-| `HARNESS_ROOTS`, `INSTRUCTIONS`, and `--harness` choices stay one set; `omp`, `copilot`, and `gemini` are not canonical | `scripts/check_architecture.py` (`harness-identity`) reading `omh/standalone.py` |
+| `HARNESS_ROOTS`, `INSTRUCTIONS`, and `--harness` choices stay one set; `omp` and `gemini` are not canonical. `copilot` is the persisted Copilot id | `scripts/check_architecture.py` (`harness-identity`) reading `omh/standalone.py` |
 | `omh/` imports only the standard library | `scripts/check_architecture.py` (`distributor-stdlib`). Developer packages stay in `requirements.txt` and `scripts/`. |
 | Pyflakes and Bugbear findings | `ruff.toml` through the same script (`ruff`). The baseline lists the grandfathered findings exactly. |
 | Ad hoc version labels in current Markdown filenames and headings | `scripts/check_architecture.py` (`doc-version-label`) |

@@ -4,6 +4,11 @@ status: accepted
 
 # ADR 0040: Add the Copilot CLI harness
 
+> Naming update: [ADR 0041](0041-use-copilot-as-the-harness-id.md) supersedes the
+> persisted id below. The canonical id is `copilot`. `copilot-cli`, `vscode`, and
+> `copilot-desktop` are input aliases. The root and instruction filename in this
+> record stay in force.
+
 The standalone distributor gains one harness, `copilot-cli`, for GitHub Copilot
 CLI. [ADR 0023](0023-use-full-canonical-harness-names.md) already fixed that
 full name. [ADR 0020](0020-distinguish-vscode-from-copilot-cli.md) keeps VS Code

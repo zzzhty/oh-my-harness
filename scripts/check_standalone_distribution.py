@@ -274,14 +274,14 @@ def main():
         checked(env, 'uninstall', '--home', state, '--harness', 'grok', '--json')
         assert not (grok / 'AGENTS.md').exists() and not (grok / 'skills/sop').exists()
 
-        # copilot is the input alias. The persisted id and instruction filename stay copilot-cli.
+        # vscode is an input alias. The persisted id is copilot.
         copilot = home / '.copilot'
-        checked(env, 'install', '--home', state, '--harness', 'copilot', '--python', python, '--offline', '--json')
+        checked(env, 'install', '--home', state, '--harness', 'vscode', '--python', python, '--offline', '--json')
         assert (copilot / 'skills/sop/SKILL.md').is_file()
         assert (copilot / 'copilot-instructions.md').read_bytes() == (ROOT / 'agents/global-instructions.md').read_bytes()
         indexed = json.loads((state / 'targets.json').read_text(encoding='utf-8'))
-        assert {item['harness'] for item in indexed.values()} == {'copilot-cli'}
-        checked(env, 'uninstall', '--home', state, '--harness', 'copilot-cli', '--json')
+        assert {item['harness'] for item in indexed.values()} == {'copilot'}
+        checked(env, 'uninstall', '--home', state, '--harness', 'copilot-desktop', '--json')
         assert not (copilot / 'copilot-instructions.md').exists() and not (copilot / 'skills/sop').exists()
 
         check_legacy_refresh(temp, env, python)

@@ -2476,15 +2476,15 @@ fn content_update_preserves_failures_and_passes_the_child_code() {
 }
 
 #[test]
-fn content_update_selects_the_copilot_cli_root() {
-    fn bootstrap(sb: &Sandbox, extra: &[(&str, &str)]) -> Vec<Value> {
+fn content_update_selects_the_copilot_root() {
+    fn bootstrap(sb: &Sandbox, harness: &str, extra: &[(&str, &str)]) -> Vec<Value> {
         install_managed(sb, None);
         let repo = repo_fixture(sb);
         let trace = sb.root.join("trace");
         let mut env = vec![
             ("OMH_REPO", p(&repo.bare)),
             ("OMH_REF_URL", p(&repo.ref1)),
-            ("OMH_HARNESS", "copilot".to_string()),
+            ("OMH_HARNESS", harness.to_string()),
             ("OMH_TRACE", p(&trace)),
         ];
         for &(key, value) in extra {
@@ -2502,8 +2502,8 @@ fn content_update_selects_the_copilot_cli_root() {
     }
 
     let plain = sandbox();
-    let rows = bootstrap(&plain, &[]);
-    assert_eq!(argv_flag(&rows[0], "--harness"), "copilot-cli");
+    let rows = bootstrap(&plain, "copilot", &[]);
+    assert_eq!(argv_flag(&rows[0], "--harness"), "copilot");
     assert_eq!(
         argv_flag(&rows[0], "--skills-root"),
         p(&plain.user.join(".copilot").join("skills"))
@@ -2511,10 +2511,20 @@ fn content_update_selects_the_copilot_cli_root() {
 
     let custom = sandbox();
     let root = custom.root.join("cli-home");
-    let rows = bootstrap(&custom, &[("COPILOT_HOME", &p(&root))]);
-    assert_eq!(argv_flag(&rows[0], "--harness"), "copilot-cli");
+    let rows = bootstrap(&custom, "copilot-cli", &[("COPILOT_HOME", &p(&root))]);
+    assert_eq!(argv_flag(&rows[0], "--harness"), "copilot");
     assert_eq!(argv_flag(&rows[0], "--skills-root"), p(&root.join("skills")));
     assert!(!root.join(".copilot").exists());
+
+    for spelling in ["vscode", "copilot-desktop"] {
+        let aliased = sandbox();
+        let rows = bootstrap(&aliased, spelling, &[]);
+        assert_eq!(argv_flag(&rows[0], "--harness"), "copilot");
+        assert_eq!(
+            argv_flag(&rows[0], "--skills-root"),
+            p(&aliased.user.join(".copilot").join("skills"))
+        );
+    }
 
     let relative = sandbox();
     install_managed(&relative, None);

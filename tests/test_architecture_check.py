@@ -195,6 +195,23 @@ class ArchitectureCheckTests(unittest.TestCase):
             self.assertIn("omh/standalone.py", caught[0].fix)
             self.assertIn("6e63ea0", caught[0].principle)
 
+    def test_copilot_may_be_canonical_and_gemini_may_not(self) -> None:
+        def source(name: str) -> str:
+            return (
+                f'HARNESS_ROOTS = {{"codex": ".codex", "{name}": ".{name}"}}\n'
+                f'INSTRUCTIONS = {{"codex": "AGENTS.md", "{name}": "AGENTS.md"}}\n'
+                "def build(sub):\n"
+                f'    sub.add_argument("--harness", choices=["codex", "{name}"])\n'
+            )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write(root, "omh/standalone.py", source("copilot"))
+            self.assertEqual(errors(arch.check(root, EMPTY, ruff=False), "harness-identity"), [])
+            write(root, "omh/standalone.py", source("gemini"))
+            caught = errors(arch.check(root, EMPTY, ruff=False), "harness-identity")
+            self.assertTrue(any("gemini" in item.violation for item in caught))
+
     def test_harness_tables_must_stay_one_set(self) -> None:
         source = """\
 HARNESS_ROOTS = {"codex": ".codex", "claude-code": ".claude"}

@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Add the `copilot-cli` harness for GitHub Copilot CLI. `copilot` is an input alias. Skills project to `${COPILOT_HOME:-~/.copilot}/skills`, and global instructions project to `copilot-instructions.md` in that root. VS Code stays a separate client.
+- Name the Copilot harness `copilot`. `copilot-cli`, `vscode`, and `copilot-desktop` are input aliases for that one target. Skills project to `${COPILOT_HOME:-~/.copilot}/skills`, and global instructions project to `copilot-instructions.md` in that root. A stored `copilot-cli` id is read as `copilot`.
 - Keep the Rust `omh` manager in-tree as an alternative ([ADR 0039](docs/adr/0039-static-rust-omh-manager.md)). The host path remains `install.sh`, `install.ps1`, and the Python shim. This does not publish a binary or replace an installed launcher.
 
 - Rename `maintenance:repo-lessons-lint` to `maintenance:repo-lessons`. Distill what the next agent should do without creating history logs, and keep the two-occurrence evidence gate for new enforcement.

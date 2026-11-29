@@ -110,13 +110,32 @@ class CliParameterTests(unittest.TestCase):
         code, out, err = self.run_cli('uninstall')
         self.assertEqual(code, 2, out + err)
         self.assertEqual(out, '')
-        self.assertIn('codex, claude-code, grok, copilot-cli, claude, or copilot', err)
+        from omh import parameters
+        self.assertIn(parameters.required_target(), err)
+        self.assertIn('vscode', parameters.required_target())
+        self.assertIn('copilot-desktop', parameters.required_target())
+        self.assertNotIn('gemini', parameters.required_target())
         self.assertEqual(self.managed_bytes(), before)
         for argv in (('uninstall', 'gemini'), ('uninstall', 'claude', '--harness', 'grok')):
             code, out, err = self.run_cli(*argv)
             self.assertEqual(code, 2, out + err)
             self.assertEqual(out, '')
             self.assertEqual(self.managed_bytes(), before, argv)
+
+    def test_alias_help_is_built_from_the_alias_map(self):
+        from omh import parameters
+        with patch.dict(os.environ, {'COLUMNS': '200'}):
+            code, out, err = self.run_cli('install', '--help')
+        self.assertEqual(code, 0, err)
+        self.assertIn('claude means claude-code', out)
+        self.assertIn('copilot-cli, vscode, and copilot-desktop mean copilot', out)
+        roots = set(st.HARNESS_ROOTS)
+        for alias, canonical in parameters.ALIASES.items():
+            self.assertNotIn(alias, roots)
+            self.assertIn(canonical, roots)
+            self.assertEqual(parameters.harness_name(alias), canonical)
+        self.assertEqual(parameters.harness_name('copilot'), 'copilot')
+        self.assertEqual(parameters.harness_name('gemini'), 'gemini')
 
     def test_harness_uninstall_leaves_the_omh_command(self):
         self.install_named()

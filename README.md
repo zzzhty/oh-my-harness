@@ -63,23 +63,27 @@ the launcher shim (POSIX; see below).
 
 `--harness codex` projects skill directories into `~/.codex/skills`;
 `--harness claude-code` uses `~/.claude/skills`; `--harness grok` (Grok Build)
-uses `~/.grok/skills`; `--harness copilot-cli` (GitHub Copilot CLI; the input
-alias is `copilot`) uses `${COPILOT_HOME:-~/.copilot}/skills`. An absolute
-`COPILOT_HOME` is the whole config root and is not given another `.copilot`
-segment. `--skills-root /absolute/path/skills`
+uses `~/.grok/skills`; `--harness copilot` uses `${COPILOT_HOME:-~/.copilot}/skills`.
+`copilot-cli`, `vscode`, and `copilot-desktop` are input aliases for that same
+target. An absolute `COPILOT_HOME` is the whole config root and is not given
+another `.copilot` segment. `--skills-root /absolute/path/skills`
 selects another directory. The distributor installs skills, their resources and
 the harness global-instructions file ([ADR 0032](docs/adr/0032-standalone-instruction-projection.md),
-[ADR 0040](docs/adr/0040-add-copilot-cli-harness.md)):
+[ADR 0041](docs/adr/0041-use-copilot-as-the-harness-id.md)):
 `agents/global-instructions.md` is projected as `AGENTS.md` (codex, grok),
-`CLAUDE.md` (claude-code), or `copilot-instructions.md` (copilot-cli) beside the
+`CLAUDE.md` (claude-code), or `copilot-instructions.md` (copilot) beside the
 skills root, as an ordinary owned managed
 file with drift detection and uninstall cleanup. It does not edit client
 configuration or install the Codex support note. Codex uses directory skill
 names here. Grok also reads its global rules from `~/.grok/AGENTS.md` (capped
 at 10,000 characters by Grok; the OMH source is well under) and, like codex,
-shadowing rule files (`Claude.md`, `AGENT.md`) fail closed. Copilot CLI is the
-client this target installs. [ADR 0020](docs/adr/0020-distinguish-vscode-from-copilot-cli.md)
-keeps VS Code as its own client, and this distributor does not add that target.
+shadowing rule files (`Claude.md`, `AGENT.md`) fail closed. `copilot` is one
+projection: `copilot-cli`, `vscode`, and `copilot-desktop` write the same skills
+directory and `copilot-instructions.md`. This does not add a second root or edit
+VS Code profile settings.
+[ADR 0041](docs/adr/0041-use-copilot-as-the-harness-id.md).
+[ADR 0020](docs/adr/0020-distinguish-vscode-from-copilot-cli.md) records the
+earlier separate-client decision.
 
 Standalone state defaults to `~/.oh-my-harness` (`--home` overrides it). Python
 venvs live under its `runtimes/<group>/<identity>` directory. `--deployment-root`
@@ -138,7 +142,8 @@ default output is a human-readable summary — each target is prefixed with `✓
 returns the machine form. The home's `targets.json` index is maintained by
 install/refresh and pruned by uninstall, and default harness roots (`~/.codex`,
 `~/.claude`, `~/.grok`, `~/.copilot`) are probed alongside it — the index is a hint,
-receipts stay the source of truth. Add `--harness codex|claude-code|grok|copilot-cli`
+receipts stay the source of truth. Add `--harness codex|claude-code|grok|copilot`
+(or an alias such as `claude`, `vscode`, `copilot-cli`, or `copilot-desktop`)
 to filter the overview (no matching target exits 1). Without either filter,
 an empty overview exits 0. Use `--skills-root` for an exact target
 ([ADR 0034](docs/adr/0034-status-surface-and-target-index.md)).

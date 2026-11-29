@@ -24,8 +24,8 @@ UTF8_ENTRYPOINTS = (
     "omh/standalone.py",
     "plugins/maintenance/skills/doc-alignment/scripts/audit_docs.py",
 )
-# Short ids that were made canonical and then reverted.
-SHORT_CANONICAL = frozenset({"omp", "copilot", "gemini"})
+# Short ids that were made canonical and then reverted. copilot is persisted (ADR 0041).
+SHORT_CANONICAL = frozenset({"omp", "gemini"})
 SUBPROCESS_ATTRS = frozenset({
     "run", "check_output", "check_call", "Popen", "call", "getoutput", "getstatusoutput",
 })
@@ -40,7 +40,7 @@ PRINCIPLES = {
     "cli-stdout-utf8": "CLI stdout and stderr are UTF-8 on every platform, including Windows pipes that otherwise use the ANSI code page (557a629, 5ec86f8).",
     "file-length": "Python files stay readable: warn above 500 lines, fail above 1000, and a file already over 500 may not grow past its ceiling in scripts/architecture_baseline.json.",
     "closed-argv": "A closed command rejects unknown arguments. Inapplicable flags used to be silently ignored (ADR 0035, 99cde26), and parse_known_args turned typos into KeyError or NoneType protocol failures (d663090).",
-    "harness-identity": "Canonical harness ids are one full-name set. Short ids were promoted and then reverted twice: copilot and gemini (ADR 0018, superseded by ADR 0023) and omp (ADR 0025, superseded by ADR 0026, commit 6e63ea0).",
+    "harness-identity": "Canonical harness ids are one set shared by HARNESS_ROOTS, INSTRUCTIONS, and --harness choices. omp and gemini are not canonical (omp: ADR 0025 superseded by ADR 0026, commit 6e63ea0; gemini: ADR 0018 superseded by ADR 0023). copilot is the persisted Copilot id (ADR 0041); product spellings stay aliases.",
     "distributor-stdlib": "python -m omh is the sole distributor and imports only the standard library (ADR 0031). The previous Python installer (CHANGELOG 1.2.0) and the Rust export/import core were both retired. requirements.txt is for developer validation only.",
     "ruff": "Pyflakes and Bugbear catch undefined names, unused imports, and loop-bound closures. Existing findings are an exact list in scripts/architecture_baseline.json. ruff is a developer dependency and is not imported by omh/.",
     "syntax": "The architecture check has to parse a Python file before it can apply the other rules.",
@@ -482,7 +482,7 @@ def check_harness_identity(root: Path) -> list[Violation]:
             "ERROR", "omh/standalone.py", line, "harness-identity",
             f"Short canonical harness id {', '.join(denied)} is present.",
             "Remove that short id from HARNESS_ROOTS, INSTRUCTIONS, and --harness choices in "
-            "omh/standalone.py. Keep the three sets identical. omp, copilot, and gemini are not "
+            "omh/standalone.py. Keep the three sets identical. omp and gemini are not "
             "canonical ids.",
         ))
     present = [name for name in ("HARNESS_ROOTS", "INSTRUCTIONS", "choices") if name in comparable]

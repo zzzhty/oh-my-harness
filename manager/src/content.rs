@@ -127,7 +127,9 @@ fn selected(home: &Path, mode: &str) -> Result<(String, Vec<(String, PathBuf)>),
             let harness = entry.get("harness").and_then(Value::as_str).filter(|value| !value.is_empty());
             let root = entry.get("skillsRoot").and_then(Value::as_str).filter(|value| Path::new(value).is_absolute());
             match (harness, root) {
-                (Some(harness), Some(root)) => targets.push((harness.to_string(), PathBuf::from(root))),
+                (Some(harness), Some(root)) => {
+                    targets.push((canonical_harness(harness)?.to_string(), PathBuf::from(root)));
+                }
                 _ => {
                     return Err(Fail::new(
                         "OMH_INVALID",
@@ -156,11 +158,12 @@ fn selected(home: &Path, mode: &str) -> Result<(String, Vec<(String, PathBuf)>),
 }
 
 fn canonical_harness(harness: &str) -> Result<&'static str, Fail> {
+    // Tested copy of omh.parameters.ALIASES. Persisted ids match HARNESS_ROOTS.
     match harness {
         "codex" => Ok("codex"),
-        "claude-code" => Ok("claude-code"),
+        "claude" | "claude-code" => Ok("claude-code"),
         "grok" => Ok("grok"),
-        "copilot" | "copilot-cli" => Ok("copilot-cli"),
+        "copilot" | "copilot-cli" | "vscode" | "copilot-desktop" => Ok("copilot"),
         _ => Err(Fail::new("OMH_INVALID", format!("unknown OMH harness: {harness}"))),
     }
 }
@@ -177,7 +180,7 @@ fn default_skills(canonical: &str, user: &Path) -> Result<PathBuf, Fail> {
         "codex" => user.join(".codex"),
         "claude-code" => user.join(".claude"),
         "grok" => user.join(".grok"),
-        "copilot-cli" => copilot_root(user)?,
+        "copilot" => copilot_root(user)?,
         _ => {
             return Err(Fail::new(
                 "OMH_INVALID",
