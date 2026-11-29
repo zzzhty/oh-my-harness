@@ -149,15 +149,18 @@ if not selected:
     sys.exit('no OMH targets selected')
 # Use the checked-out CLI's actual default roots; verify exactly what we write.
 sys.path.insert(0, clone)
+from omh.parameters import harness_name
+from omh.harness import default_skills
 from omh.standalone import HARNESS_ROOTS
 
 verb = 'install' if mode == 'bootstrap' else 'refresh'
 commands = []
 for harness, skills_root in selected:
+    harness = harness_name(harness)
     if harness not in HARNESS_ROOTS:
         sys.exit(f'unknown OMH harness: {harness}')
     if skills_root is None:
-        skills_root = str(Path.home() / HARNESS_ROOTS[harness] / 'skills')
+        skills_root = str(default_skills(harness, HARNESS_ROOTS))
     commands.append((harness, skills_root))
 cli = [sys.executable, '-B', '-m', 'omh']
 for harness, skills_root in commands:

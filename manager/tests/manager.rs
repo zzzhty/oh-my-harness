@@ -227,6 +227,7 @@ fn invoke(sb: &Sandbox, args: &[&str], extra: &[(&str, &str)], path: Option<&str
         }
     }
     let leaked = sb.root.join("leaked-pythonpath");
+    cmd.env_remove("COPILOT_HOME");
     cmd.env("HOME", &sb.user);
     cmd.env("PYTHONPATH", &leaked);
     cmd.env("GIT_CONFIG_GLOBAL", empty_gitconfig());
@@ -2472,4 +2473,64 @@ fn content_update_preserves_failures_and_passes_the_child_code() {
     assert!(!status.home.join(".manager-bin/omh").exists());
     assert!(!status.home.join("shim.json").exists());
     assert_no_locks(&status);
+}
+
+#[test]
+fn content_update_selects_the_copilot_cli_root() {
+    fn bootstrap(sb: &Sandbox, extra: &[(&str, &str)]) -> Vec<Value> {
+        install_managed(sb, None);
+        let repo = repo_fixture(sb);
+        let trace = sb.root.join("trace");
+        let mut env = vec![
+            ("OMH_REPO", p(&repo.bare)),
+            ("OMH_REF_URL", p(&repo.ref1)),
+            ("OMH_HARNESS", "copilot".to_string()),
+            ("OMH_TRACE", p(&trace)),
+        ];
+        for &(key, value) in extra {
+            env.push((key, value.to_string()));
+        }
+        let borrowed: Vec<(&str, &str)> = env.iter().map(|(key, value)| (*key, value.as_str())).collect();
+        let output = invoke(
+            sb,
+            &["update", "--home", &p(&sb.home), "--to", "v0.1.0"],
+            &borrowed,
+            Some(&content_path(sb)),
+        );
+        assert_ok(&output);
+        read_trace(&trace)
+    }
+
+    let plain = sandbox();
+    let rows = bootstrap(&plain, &[]);
+    assert_eq!(argv_flag(&rows[0], "--harness"), "copilot-cli");
+    assert_eq!(
+        argv_flag(&rows[0], "--skills-root"),
+        p(&plain.user.join(".copilot").join("skills"))
+    );
+
+    let custom = sandbox();
+    let root = custom.root.join("cli-home");
+    let rows = bootstrap(&custom, &[("COPILOT_HOME", &p(&root))]);
+    assert_eq!(argv_flag(&rows[0], "--harness"), "copilot-cli");
+    assert_eq!(argv_flag(&rows[0], "--skills-root"), p(&root.join("skills")));
+    assert!(!root.join(".copilot").exists());
+
+    let relative = sandbox();
+    install_managed(&relative, None);
+    let repo = repo_fixture(&relative);
+    let output = invoke(
+        &relative,
+        &["update", "--home", &p(&relative.home), "--to", "v0.1.0"],
+        &[
+            ("OMH_REPO", &p(&repo.bare)),
+            ("OMH_REF_URL", &p(&repo.ref1)),
+            ("OMH_HARNESS", "copilot-cli"),
+            ("COPILOT_HOME", "relative/copilot"),
+            ("OMH_TRACE", &p(&relative.root.join("trace"))),
+        ],
+        Some(&content_path(&relative)),
+    );
+    assert_err(&output, "HARNESS_RUNTIME_SPEC", "An absolute, control-free path is required");
+    assert!(!relative.root.join("trace").exists());
 }

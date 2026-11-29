@@ -1,7 +1,8 @@
 """Public harness names and the omh command's own lifecycle.
 
-Persisted ids stay codex, claude-code, and grok. The only input alias is
-claude, and it resolves to claude-code before argparse checks choices.
+Persisted ids stay codex, claude-code, grok, and copilot-cli. Input aliases
+are claude to claude-code and copilot to copilot-cli, resolved before argparse
+checks choices.
 `omh self uninstall` removes the shell launcher recorded in shim.json.
 `omh uninstall` does not. A Rust manager records itself in manager.json;
 install and refresh leave that binary in place when its digest matches.
@@ -12,12 +13,13 @@ import json
 import os
 from pathlib import Path
 
-REQUIRED_TARGET = 'uninstall requires a target: codex, claude-code, grok, or claude'
+REQUIRED_TARGET = 'uninstall requires a target: codex, claude-code, grok, copilot-cli, claude, or copilot'
+ALIASES = {'claude': 'claude-code', 'copilot': 'copilot-cli'}
 
 
 def harness_name(value):
-    """Map claude to claude-code before choices rejects unknown spellings."""
-    return 'claude-code' if value == 'claude' else value
+    """Map an input alias to its persisted id before choices rejects it."""
+    return ALIASES.get(value, value)
 
 
 def _uninstall(parser):
@@ -26,7 +28,7 @@ def _uninstall(parser):
 
 def positional_help(parser):
     """Keep the claude alias. Uninstall help states that a target is required."""
-    text = 'positional harness; claude means claude-code'
+    text = 'positional harness; claude means claude-code; copilot means copilot-cli'
     if _uninstall(parser):
         return f'{text}; {REQUIRED_TARGET}'
     return text

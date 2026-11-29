@@ -110,9 +110,9 @@ class CliParameterTests(unittest.TestCase):
         code, out, err = self.run_cli('uninstall')
         self.assertEqual(code, 2, out + err)
         self.assertEqual(out, '')
-        self.assertIn('codex, claude-code, grok, or claude', err)
+        self.assertIn('codex, claude-code, grok, copilot-cli, claude, or copilot', err)
         self.assertEqual(self.managed_bytes(), before)
-        for argv in (('uninstall', 'copilot'), ('uninstall', 'claude', '--harness', 'grok')):
+        for argv in (('uninstall', 'gemini'), ('uninstall', 'claude', '--harness', 'grok')):
             code, out, err = self.run_cli(*argv)
             self.assertEqual(code, 2, out + err)
             self.assertEqual(out, '')

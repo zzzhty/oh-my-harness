@@ -141,26 +141,51 @@ fn selected(home: &Path, mode: &str) -> Result<(String, Vec<(String, PathBuf)>),
         let list = std::env::var("OMH_HARNESS").unwrap_or_else(|_| "codex".to_string());
         let user = util::user_home()?;
         for harness in list.split(',').filter(|item| !item.is_empty()) {
-            let folder = harness_dir(harness)?;
-            targets.push((harness.to_string(), user.join(folder).join("skills")));
+            let canonical = canonical_harness(harness)?;
+            let skills = default_skills(canonical, &user)?;
+            targets.push((canonical.to_string(), skills));
         }
     }
     if targets.is_empty() {
         return Err(Fail::new("OMH_INVALID", "no OMH targets selected"));
     }
     for (harness, _) in &targets {
-        harness_dir(harness)?;
+        canonical_harness(harness)?;
     }
     Ok((verb.to_string(), targets))
 }
 
-fn harness_dir(harness: &str) -> Result<&'static str, Fail> {
+fn canonical_harness(harness: &str) -> Result<&'static str, Fail> {
     match harness {
-        "codex" => Ok(".codex"),
-        "claude-code" => Ok(".claude"),
-        "grok" => Ok(".grok"),
+        "codex" => Ok("codex"),
+        "claude-code" => Ok("claude-code"),
+        "grok" => Ok("grok"),
+        "copilot" | "copilot-cli" => Ok("copilot-cli"),
         _ => Err(Fail::new("OMH_INVALID", format!("unknown OMH harness: {harness}"))),
     }
+}
+
+fn copilot_root(user: &Path) -> Result<PathBuf, Fail> {
+    match std::env::var("COPILOT_HOME") {
+        Ok(value) if !value.is_empty() => util::absolute(&value),
+        _ => Ok(user.join(".copilot")),
+    }
+}
+
+fn default_skills(canonical: &str, user: &Path) -> Result<PathBuf, Fail> {
+    let root = match canonical {
+        "codex" => user.join(".codex"),
+        "claude-code" => user.join(".claude"),
+        "grok" => user.join(".grok"),
+        "copilot-cli" => copilot_root(user)?,
+        _ => {
+            return Err(Fail::new(
+                "OMH_INVALID",
+                format!("unknown OMH harness: {canonical}"),
+            ))
+        }
+    };
+    Ok(root.join("skills"))
 }
 
 fn acquire(clone: &Path, repo: &str, tag: &str, pinned: &str) -> Result<String, Fail> {

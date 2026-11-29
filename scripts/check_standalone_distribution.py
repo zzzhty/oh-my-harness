@@ -161,7 +161,8 @@ def main():
         home.mkdir()
         skills = home / '.codex/skills'
         state = temp / 'manager home'
-        env = {k: v for k, v in os.environ.items() if not k.startswith(('OH_MY_HARNESS_', 'OMH_'))}
+        env = {k: v for k, v in os.environ.items()
+               if not k.startswith(('OH_MY_HARNESS_', 'OMH_')) and k != 'COPILOT_HOME'}
         env.update(HOME=str(home), USERPROFILE=str(home), CODEX_HOME=str(home / '.codex'),
                    PATH='', PYTHONDONTWRITEBYTECODE='1', PYTHONNOUSERSITE='1')
         python = str(Path(sys.executable).absolute())
@@ -272,6 +273,16 @@ def main():
         (grok / 'Claude.md').unlink()
         checked(env, 'uninstall', '--home', state, '--harness', 'grok', '--json')
         assert not (grok / 'AGENTS.md').exists() and not (grok / 'skills/sop').exists()
+
+        # copilot is the input alias. The persisted id and instruction filename stay copilot-cli.
+        copilot = home / '.copilot'
+        checked(env, 'install', '--home', state, '--harness', 'copilot', '--python', python, '--offline', '--json')
+        assert (copilot / 'skills/sop/SKILL.md').is_file()
+        assert (copilot / 'copilot-instructions.md').read_bytes() == (ROOT / 'agents/global-instructions.md').read_bytes()
+        indexed = json.loads((state / 'targets.json').read_text(encoding='utf-8'))
+        assert {item['harness'] for item in indexed.values()} == {'copilot-cli'}
+        checked(env, 'uninstall', '--home', state, '--harness', 'copilot-cli', '--json')
+        assert not (copilot / 'copilot-instructions.md').exists() and not (copilot / 'skills/sop').exists()
 
         check_legacy_refresh(temp, env, python)
 

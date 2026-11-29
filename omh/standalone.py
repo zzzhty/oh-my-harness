@@ -14,7 +14,7 @@ import shutil
 import subprocess
 import sys
 import tomllib
-from . import parameters
+from . import harness as harness_roots, parameters
 
 SOURCE = Path(__file__).resolve().parents[1]
 _spec = importlib.util.spec_from_file_location('omh_runtime', SOURCE / 'plugins/workflow/scripts/omh_runtime.py')
@@ -28,8 +28,8 @@ LOCK = '.omh-owner.lock'
 # root as an owned managed file. Shadowing files conflict with it. Grok Build
 # scans several rule filenames in one directory; the non-case-variant siblings
 # shadow our AGENTS.md (case variants are skipped for case-insensitive systems).
-HARNESS_ROOTS = {'codex': '.codex', 'claude-code': '.claude', 'grok': '.grok'}
-INSTRUCTIONS = {'codex': 'AGENTS.md', 'claude-code': 'CLAUDE.md', 'grok': 'AGENTS.md'}
+HARNESS_ROOTS = {'codex': '.codex', 'claude-code': '.claude', 'grok': '.grok', 'copilot-cli': '.copilot'}
+INSTRUCTIONS = {'codex': 'AGENTS.md', 'claude-code': 'CLAUDE.md', 'grok': 'AGENTS.md', 'copilot-cli': 'copilot-instructions.md'}
 SHADOWS = {'codex': ('AGENTS.override.md',), 'grok': ('Claude.md', 'AGENT.md')}
 INSTRUCTIONS_SOURCE = 'agents/global-instructions.md'
 
@@ -80,9 +80,8 @@ def target_state(home, root):
                 modified=drift, recoveryRequired=journal_path(home, root).exists())
 
 def default_roots():
-    yield Path.home() / '.codex', 'codex'
-    yield Path.home() / '.claude', 'claude-code'
-    yield Path.home() / '.grok', 'grok'
+    for name, folder in HARNESS_ROOTS.items():
+        yield Path.home() / folder, name
 
 def overview(home, selected_harness=None):
     targets = {}
@@ -450,8 +449,8 @@ def shared_flags(sub):
         help='manager state directory (default ~/.oh-my-harness; absolute)')
 
 def harness_flag(sub):
-    sub.add_argument('target', nargs='?', metavar='HARNESS', type=parameters.harness_name, choices=['codex', 'claude-code', 'grok'], help=parameters.positional_help(sub))
-    sub.add_argument('--harness', type=parameters.harness_name, choices=['codex', 'claude-code', 'grok'], help='harness target (status: filter overview; other commands default to codex)')
+    sub.add_argument('target', nargs='?', metavar='HARNESS', type=parameters.harness_name, choices=['codex', 'claude-code', 'grok', 'copilot-cli'], help=parameters.positional_help(sub))
+    sub.add_argument('--harness', type=parameters.harness_name, choices=['codex', 'claude-code', 'grok', 'copilot-cli'], help='harness target (status: filter overview; other commands default to codex)')
 
 def skills_flag(sub):
     sub.add_argument('--skills-root', type=Path,
@@ -482,7 +481,7 @@ def build_parser():
     # ADR 0035: each command owns its flags; irrelevant ones are usage errors.
     parser = argparse.ArgumentParser(prog='omh',
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        description='Install and manage OMH skills for codex, claude-code and grok.',
+        description='Install and manage OMH skills for codex, claude-code, grok and copilot-cli.',
         epilog=EXIT_CODES)
     parser.add_argument('--source', type=Path, default=SOURCE,
         help='content source checkout (default: the installing checkout; absolute)')
@@ -501,7 +500,7 @@ def build_parser():
     command('update', 'upgrade the managed clone to a new release and refresh targets (ADR 0036)',
         shared_flags, lambda sub: sub.add_argument('--to',
             help='tag to upgrade to (default: the latest release)'))
-    command('uninstall', 'remove one harness target; requires codex, claude-code, grok, or claude',
+    command('uninstall', 'remove one harness target; requires codex, claude-code, grok, copilot-cli, claude, or copilot',
         shared_flags, harness_flag, skills_flag, json_flag)
     parameters.add_self(commands, shared_flags, json_flag)
     command('status', 'show every installed target and its health',
@@ -562,7 +561,7 @@ def main(argv=None):
         if bin_dir is not None: bin_dir = rt.safe_path(bin_dir)
         harness = chosen or 'codex'
         skills_root = getattr(args, 'skills_root', None)
-        skills = rt.safe_path(skills_root or Path.home() / HARNESS_ROOTS[harness] / 'skills')
+        skills = rt.safe_path(skills_root or harness_roots.default_skills(harness, HARNESS_ROOTS))
         root = skills.parent
         if home == root or home.is_relative_to(root): rt.fail('Manager and skill target must be separate', 'OMH_PATH_INVALID')
         if args.command not in ('status', 'prepare', 'update'):
