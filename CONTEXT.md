@@ -73,7 +73,7 @@ _Avoid_: partial native plugin, automatically enabled hooks
 The Python distributor projects skills and global instructions using a target receipt, shared owner lock and recoverable file journal. Bootstrap and manager commands delegate target projection to it.
 
 **Launcher Shim**:
-The managed-marker `omh` pointer script in `~/.local/bin`, pinned to the installing checkout and interpreter. A static forwarding script, distinct from the optional Rust manager binary.
+The managed-marker `omh` pointer script in `~/.local/bin`, pinned to the installing checkout and interpreter. A static forwarding script with no independent release lifecycle.
 
 **Runtime Deployment Root**:
 Storage for final-path Python venvs, distinct from a harness skill target. OMH owns the shared preparation/verification/startup implementation; the installation owner supplies defaults or explicit paths.

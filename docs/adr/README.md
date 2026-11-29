@@ -16,9 +16,10 @@ they were written; they are not all prerequisites for maintenance.
 | Long-running work and native Goal | [long-running-task](../../plugins/workflow/skills/long-running-task/SKILL.md) | [0038](0038-use-native-goals-for-long-running-tasks.md) |
 | Copilot skills and `copilot-instructions.md` | [Standalone installation](../../README.md#standalone-installation) | [0041](0041-use-copilot-as-the-harness-id.md) names the persisted id `copilot` and its source aliases. [0040](0040-add-copilot-cli-harness.md) added the target. [0020](0020-distinguish-vscode-from-copilot-cli.md) is the earlier separate-client record |
 
-The [Rust manager](0039-static-rust-omh-manager.md) and its [design](../design/rust-omh-manager.md) stay in the tree as an alternative. The operating path remains the Python distributor and the POSIX shim. The [1.5.0 release record](../releases/1.5.0.md#what-changed) covers the initial source landing. The manager delegates projection; it is not the retired export/import core.
-
 ## Trace the installation decisions
+
+- [0039](0039-static-rust-omh-manager.md) records the retirement of the unpublished
+  Rust launcher alternative. It did not replace the Python distributor.
 
 - Registry-selected distribution and historical Codex marketplace identities:
   [0007](0007-use-one-registry-selected-harness-distribution.md) and
