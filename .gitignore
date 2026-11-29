@@ -13,9 +13,6 @@ dist/
 backend/data/*.db
 config/repos.json
 
-# Local export validation and pinned Rust builder
+# Local validation
 artifacts/
 .validation-cache/
-
-# Rust manager build
-/manager/target/

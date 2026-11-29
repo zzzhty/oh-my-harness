@@ -2,30 +2,19 @@
 status: accepted
 ---
 
-# ADR 0039: Retain the Rust omh manager as an alternative
+# ADR 0039: Retire the unpublished Rust omh manager
 
-`manager/` stays in the repository as a buildable alternative. The operating
-path is unchanged. `install.sh` and `install.ps1` bootstrap the host, and the
-daily command remains the POSIX shell shim that executes `python -B -m omh`.
-This record does not publish the binary and does not migrate an installed shim.
+Use only the Python distribution path. `install.sh` and `install.ps1`
+continue to bootstrap and verify the tagged source. POSIX uses the
+Python launcher shim; Windows invokes `python -B -m omh`.
 
-The design record is [the Rust manager design](../design/rust-omh-manager.md).
-The program does not restore the retired export and import core from
-[ADR 0031](0031-sole-standalone-distribution.md).
+The Rust alternative added a separate launcher, interpreter pin, and update
+lifecycle while still delegating projection, receipts, journals, and recovery
+to Python. It never replaced bootstrap and no Rust manager binary was released.
+Remove the implementation, its dedicated CI job, and the Python code that
+recognized its launcher record. Do not add a migration path.
 
-## Decision
-
-- Projection, receipts, journals, and runtime protocol 1 stay in Python.
-- The Rust program can pin one base interpreter, check out content, and replace
-  its own binary when someone builds it and runs `omh self install`. Bootstrap
-  does not download or install that binary.
-- `cargo test --manifest-path manager/Cargo.toml` keeps the alternative
-  compiling. The Python suites remain the projection oracle.
-
-## Not adopted
-
-Using the binary as the installed command would be a later decision. Until
-then, [ADR 0031](0031-sole-standalone-distribution.md),
-[ADR 0033](0033-standalone-launcher-shim.md), and
-[ADR 0035](0035-standalone-cli-grammar-and-readable-output.md) stay in force
-for the host path.
+[ADR 0031](0031-sole-standalone-distribution.md) and
+[ADR 0033](0033-standalone-launcher-shim.md) describe the supported path.
+The [1.5.0 release record](../releases/1.5.0.md#what-changed) preserves the
+initial source landing, and Git retains the old design.

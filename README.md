@@ -128,9 +128,7 @@ harness and leaves the `omh` command in place. `omh self uninstall` removes
 that owned command and its record; harness targets and runtimes stay
 ([ADR 0033](docs/adr/0033-standalone-launcher-shim.md)). Windows uses the full
 `python -B -m omh` command, including `python -B -m omh update` from the
-managed clone. `manager/` is a retained alternative
-([ADR 0039](docs/adr/0039-static-rust-omh-manager.md)). Bootstrap does not
-install it, and installing this tree does not replace an existing shim.
+managed clone. The Python distributor is the supported installation path.
 
 `omh status` without `--skills-root` summarizes **every installed target** the
 home knows: each target's receipt is verified live and reported as
@@ -280,14 +278,6 @@ dependencies in `requirements.txt` (including `ruff`). The distributor under
 
 ```sh
 python scripts/check_architecture.py
-```
-
-`manager/` has a separate Ubuntu CI job. It checks the alternative build on
-Linux. The tests use Unix file metadata, so the command is not a Windows
-check. The installed command remains `python -m omh` behind the shim.
-
-```sh
-cargo test --manifest-path manager/Cargo.toml
 ```
 
 Findings name the violation, the fix, and the principle. File-size ceilings,
