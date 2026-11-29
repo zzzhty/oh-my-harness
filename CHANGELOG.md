@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Keep the Rust `omh` manager in-tree as an alternative ([ADR 0039](docs/adr/0039-static-rust-omh-manager.md)). The host path remains `install.sh`, `install.ps1`, and the Python shim. This does not publish a binary or replace an installed launcher.
+
 - Rename `maintenance:repo-lessons-lint` to `maintenance:repo-lessons`. Distill what the next agent should do without creating history logs, and keep the two-occurrence evidence gate for new enforcement.
 
 - Review and prune new or updated `workflow:sop` documents before handoff. Keep live execution rules in the SOP and route one-off evidence and obsolete plans to their existing owners.

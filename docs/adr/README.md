@@ -15,9 +15,7 @@ they were written; they are not all prerequisites for maintenance.
 | Content identities and the locally maintained Matt selection | [Versions and validation](../../README.md#versions-and-validation) and [Matt skill guidance](../../plugins/mattpocock-skills/AGENTS.md) | [0009](0009-use-content-derived-plugin-distribution-identities.md) for canonical package hashing; [0012](0012-maintain-a-local-mattpocock-selection.md) for selection ownership |
 | Long-running work and native Goal | [long-running-task](../../plugins/workflow/skills/long-running-task/SKILL.md) | [0038](0038-use-native-goals-for-long-running-tasks.md) |
 
-The [Rust manager design](../design/rust-omh-manager.md) is a proposal record,
-not an accepted ADR or the operating guide. See the [1.5.0 release record](../releases/1.5.0.md#what-changed)
-for its initial source release. The manager delegates projection; it is not the retired export/import core.
+The [Rust manager](0039-static-rust-omh-manager.md) and its [design](../design/rust-omh-manager.md) stay in the tree as an alternative. The operating path remains the Python distributor and the POSIX shim. The [1.5.0 release record](../releases/1.5.0.md#what-changed) covers the initial source landing. The manager delegates projection; it is not the retired export/import core.
 
 ## Trace the installation decisions
 
