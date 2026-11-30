@@ -17,6 +17,8 @@ Classify candidates into three groups:
 2. **Protected or approval-required state** — tracked or untracked source-looking files, local/private configuration, databases, reports, audit/runtime state, dependency installs, build/deploy output, migrations, and unknown binaries. Preserve and report these unless explicitly authorized.
 3. **Semantic guidance** — README, AGENTS, runbook, skill, TODO, or index content. Keep it unchanged in this workflow and hand active drift to `doc-alignment` with the exact path and evidence.
 
+When the request includes current documents, flag filler that adds no fact, duplicate guidance, and one-off history in the named or affected documents. Record the location, why it can be pruned, and the live rule or retained evidence that must survive. Do not edit the text here. If the request also authorizes editing, hand the scoped findings and that existing authorization to `doc-alignment` in the same task; otherwise report them only. Physical cleanup alone does not trigger a prose pass.
+
 Archive content remains protected. When archive review is in scope, inventory candidates read-only: note the exact path, why it appears redundant or expired, the retained source if verified, and any known references or retention constraints. A date, directory name, or suspected duplicate does not authorize removal. Hand archive curation, active-navigation drift, and current-summary drift to `doc-alignment`; do not rewrite, move, or delete archived records in housekeeping. Separately inventoried disposable copies outside archives still follow the existing cleanup rules.
 
 ## Workflow

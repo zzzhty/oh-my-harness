@@ -60,6 +60,16 @@ Avoid names that encode old product semantics, local machine details, or impleme
 5. Keep reusable templates free of concrete task state.
 
 
+## Technical Prose Alignment
+
+Apply this pass only to active prose in scope. Match each section to its reader's task: a tutorial shows what the learner builds and sees; a procedure gives the action and its expected result, with conditions and warnings before the affected step; a reference gives exact identifiers, defaults, and compatibility limits; an explanation keeps the rationale and tradeoffs that matter. A mixed README does not need splitting just to match these roles.
+
+Cut filler and duplicated meaning, not conditions, authorization, observable outcomes, stopping rules, or precise uncertainty. Use the repository's exact names and link the owning source instead of repeating it. Treat one-off results under [closure and retention](#closure-and-retention). Use `maintenance:skill-compressor` for behavior-preserving compression of agent instructions. Do not enforce a word list, punctuation style, or sentence length.
+
+For example, replace “The third retry passed after restart, demonstrating robust deployment” with a link to the retained validation result. Keep “Before rechecking, read the running container's image ID. Stop if it differs from the candidate manifest.” If the run result is unique and cannot yet be retained at a verified destination, leave it in place.
+
+Report findings without editing in report-only or scheduled mode. In implementation mode, edit only authorized owner files. Check the diff against current sources for preserved meaning, and check any changed links or anchors.
+
 ## Planning/TODO Tree Alignment
 
 1. Active index files are navigation and execution posture, not completed checkpoint history.

@@ -165,6 +165,15 @@ class DocAlignmentDisclosureTests(unittest.TestCase):
         self.assertEqual(completed.returncode, 0, completed.stderr)
         self.assertEqual(cache_paths, [])
 
+    def test_technical_prose_links_resolve_to_retention_rules(self) -> None:
+        entry = SKILL.read_text(encoding="utf-8")
+        reference = ALIGNMENT.read_text(encoding="utf-8")
+        prose = reference.split("## Technical Prose Alignment\n", 1)[1].split("\n## ", 1)[0]
+
+        self.assertIn("(references/alignment-reference.md#technical-prose-alignment)", entry)
+        self.assertIn("](#closure-and-retention)", prose)
+        self.assertIn("## Closure And Retention\n", reference)
+
     def test_callable_identity_and_invocation_mode_remain_unchanged(self) -> None:
         skill = SKILL.read_text(encoding="utf-8")
         self.assertIn("name: doc-alignment", skill)
