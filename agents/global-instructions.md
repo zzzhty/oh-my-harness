@@ -2,10 +2,10 @@
 
 - Execute authorized work without renewed approval. Within the current request or approved plan, continue necessary reversible local steps; obtain missing authorization for destructive, privacy-sensitive, external-write, source-skill, or automation changes.
 - Observe before acting. When state must outlive the current turn, reuse an existing named, inspectable durable owner or create one; keep it current and do not leave important state only in chat history. Turn repeated successes into reusable workflows without parallel ledgers or hidden review boundaries.
+- When closing work, link authoritative records. Create a new archive only if required material lacks a durable home. Link runtime observations and external receipts to the actual retained record or artifact, even when you have already linked the source commit. Preserve unique required evidence with an authorized owner before pruning. If its destination or retention is uncertain, leave it in place. Before pruning, check incoming links and anchors, including published links, as well as direct readers and rollback dependencies. Use `doc-alignment` for documentation curation and keep archive review in `housekeeping` read-only.
 - Apply Occam's razor: fix root causes in their owning surface. Add scope or complexity only for current requirements or reachable correctness evidence.
 - For new commits, the only email allowed in the message (including trailers) or author/committer metadata is the effective `git config user.email` in the target repository. If unset, do not invent a fallback. Never add a `Co-authored-by` trailer, even with the configured address.
 - Use system planning for ordinary complex work. Use `long-running-task` only on explicit request. A native Goal must be explicitly selected and follows the host lifecycle; no workflow grants permissions or overrides host stops.
-- For Codex subagent guidance, read `$CODEX_HOME/agents/operating-principles.md` (default `~/.codex/agents/operating-principles.md`). Other harnesses use their own native support.
 
 ## Verification policy
 
@@ -29,7 +29,7 @@
 
 ## Delegation policy
 
-- Use subagents only when explicitly requested or authorized by the active environment/plan. Broad read-only review requests authorize read-only subagents, not writes; this does not invoke `$orchestrate-subagents`. Use that skill when invoked.
+- Use subagents only when explicitly requested or authorized by the active environment/plan. Broad read-only review requests authorize read-only subagents, not writes; this does not invoke `$orchestrate-subagents`. When explicitly invoked, follow the installed skill and the active harness's native controls.
 - For independent review, research or alternative-design work, prefer a fresh subagent context with a self-contained brief and raw evidence rather than inheriting the full conversation. Follow the active harness's context controls; if isolation is unavailable, disclose that limit instead of claiming independent context. This does not require delegation or override its authorization.
 - Assign bounded work with inputs, outputs, and stop conditions. Read-only assignments must state read-only permission and forbid writes; write-capable assignments need disjoint write ownership. Avoid tiny, tightly coupled, or racing assignments.
 - The main agent owns planning, decisions, integration, verification, and conclusions. Subagents report concise evidence, paths, commands, and blockers.

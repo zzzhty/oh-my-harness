@@ -21,11 +21,11 @@ Classify each file by its live role:
 - **Validation / Audit**: commands, pass signals, and active blockers.
 - **Template**: reusable skeleton without real task state.
 - **TODO / Goal**: unfinished work, ordered milestones, or planned cleanup.
-- **Archive**: dated or replaced material only.
+- **Archive**: retained historical material with a specific preservation need; optional.
 - **Script / Runner**: executable entry point with a stable, discoverable name.
 - **Skill**: reusable agent procedure with trigger metadata, instructions, and direct resources.
 
-Align recursively: keep root docs as current posture plus links, select one typed owner for detail, use the same owner terms in active docs, move replaced evidence to the existing archive, and keep unresolved future work in the active planning location.
+Align recursively: keep root docs as current posture plus links, select one typed owner for detail, use the same owner terms in active docs, handle superseded material under [closure and retention](#closure-and-retention), and keep unresolved future work in the active planning location.
 
 Classify findings:
 
@@ -63,17 +63,22 @@ Avoid names that encode old product semantics, local machine details, or impleme
 ## Planning/TODO Tree Alignment
 
 1. Active index files are navigation and execution posture, not completed checkpoint history.
-2. Active TODO/goal files contain next actions, gates, and close criteria. Archive completed evidence, historical checkpoint logs, and replaced plans.
-3. Archives may keep historical names, old conclusions, and prior metrics. Do not rewrite archive content unless the archive index or summary is wrong.
-4. Open editor tabs, stale filenames, and old goal docs are not source of truth. Compare them against current code, docs, and active indexes before deleting, archiving, or reactivating them.
-5. Before deleting an old TODO, verify whether the underlying code path or failure mode still exists. If it does, keep it active or rewrite it as a current next-step item.
-6. When closing a goal, remove it from active navigation, update the archive entry, and keep residual/future work as a separate active item.
+2. Active TODO/goal files contain next actions, gates, and close criteria. When closing a goal, remove it from active navigation and keep residual work as a separate active item. Apply [closure and retention](#closure-and-retention) to the completed material.
+3. Open editor tabs, stale filenames, and old goal docs are not source of truth. Compare them against current code, docs, and active indexes before deleting, archiving, or reactivating them. If the underlying work or failure mode is still open, keep it as a current next step.
 
 Use the helper when it fits:
 
 ```bash
 sh "<harness-root>/.omh-runtime/run.sh" maintenance "<skill-folder>/scripts/check_planning_tree.py" <planning-root>
 ```
+
+
+## Closure And Retention
+
+1. Keep rules that still affect execution, authorization, compatibility, validation, or rollback in the active document or check that governs them. For closed work, skip a new archive entry unless required material lacks a durable home.
+2. Link an accessible, retained Git commit and path for committed plans or implementation. Link the actual retained record or artifact for runtime observations and external receipts; a source commit alone does not prove they happened. Preserve unique required evidence at an authorized owner before pruning. If its destination or retention is uncertain, leave it in place.
+3. If a verified incident exposes a repeatable mistake not already covered by a current SOP or check, retain only the situation, mistaken assumption, and next action as a lesson. Use the existing owner; suggest `maintenance:repo-lessons` for deeper distillation or enforcement without invoking it implicitly.
+4. Before moving or removing material, check incoming links, anchors, direct readers (including scripts and tests), and rollback dependencies. Preserve existing archives by default; rewriting, moving, or deleting them requires explicit scope and must honor published links and retention obligations. For ADRs, follow [ADR curation](adr-curation.md).
 
 
 ## Skill Alignment
