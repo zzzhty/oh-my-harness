@@ -1,13 +1,13 @@
 {
   "algorithm": "sha256-canonical-plugin-tree-v1",
-  "bundleIdentity": "sha256:9e164a81aaacd4791600badf732c29a136a86280a2f9015d9e46875f6a3c3074",
+  "bundleIdentity": "sha256:8ab190a24a3e7b87537d4967bb7b904c591fff309ffb685f06dd6579d8801caa",
   "generationLength": 16,
   "plugins": [
     {
-      "contentSha256": "185988d88eb66d1a370d6e5cc53797c9299b53576253a458e10252aeb2cbd36e",
-      "generation": "185988d88eb66d1a",
+      "contentSha256": "f98be17984fdfd26393f3dc465a7842a3f16b568ccb8c7883b3f70add41a322f",
+      "generation": "f98be17984fdfd26",
       "name": "maintenance",
-      "version": "1.5.0+codex.185988d88eb66d1a",
+      "version": "1.5.0+codex.f98be17984fdfd26",
       "versionAuthority": "release"
     },
     {
