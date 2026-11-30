@@ -9,6 +9,8 @@
 
 - Review and prune new or updated `workflow:sop` documents before handoff. Keep live execution rules in the SOP and route one-off evidence and obsolete plans to their existing owners.
 
+- Close completed work without a new archive entry by default. Link retained evidence and route archive curation from housekeeping to doc-alignment without modifying archives during routine cleanup.
+
 ## 1.5.0 — 2026-11-24
 
 - Extend `doc-alignment` with scoped ADR curation: keep current constraints discoverable without reading superseded decisions by default.
