@@ -1,30 +1,30 @@
 {
   "algorithm": "sha256-canonical-plugin-tree-v1",
-  "bundleIdentity": "sha256:8ab190a24a3e7b87537d4967bb7b904c591fff309ffb685f06dd6579d8801caa",
+  "bundleIdentity": "sha256:2b00f68f94270a3af93f7797cfa9ee7472c1ecdbfedd9a8b8947518f95bff124",
   "generationLength": 16,
   "plugins": [
     {
-      "contentSha256": "f98be17984fdfd26393f3dc465a7842a3f16b568ccb8c7883b3f70add41a322f",
-      "generation": "f98be17984fdfd26",
+      "contentSha256": "3edc0db68b19a46d5397886517f0e2e66ce82cf2b35450fd87d87716d36a96ad",
+      "generation": "3edc0db68b19a46d",
       "name": "maintenance",
-      "version": "1.5.0+codex.f98be17984fdfd26",
+      "version": "1.6.0+codex.3edc0db68b19a46d",
       "versionAuthority": "release"
     },
     {
-      "contentSha256": "98e712cfdd8a7e2e359806a2bad9f97c1c96d53977aa48fa9e1d4e0729c975bf",
-      "generation": "98e712cfdd8a7e2e",
+      "contentSha256": "b24d3514a292e67abe3286e4fe20bbf57cb7c168edba409a8338aa700334f9b1",
+      "generation": "b24d3514a292e67a",
       "name": "mattpocock-skills",
-      "version": "1.5.0+codex.98e712cfdd8a7e2e",
+      "version": "1.6.0+codex.b24d3514a292e67a",
       "versionAuthority": "release"
     },
     {
-      "contentSha256": "558480c977721bc6d9c372f01e4a1d20a4b68c95fd1f0590c503cad6dcf7700d",
-      "generation": "558480c977721bc6",
+      "contentSha256": "85f65ad3745c3d34eb8f0cf32a2f921170800a50d573f9a80d8ad47461d43c52",
+      "generation": "85f65ad3745c3d34",
       "name": "workflow",
-      "version": "1.5.0+codex.558480c977721bc6",
+      "version": "1.6.0+codex.85f65ad3745c3d34",
       "versionAuthority": "release"
     }
   ],
-  "releaseVersion": "1.5.0",
+  "releaseVersion": "1.6.0",
   "schemaVersion": 1
 }

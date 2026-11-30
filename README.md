@@ -240,13 +240,14 @@ runtime/ownership boundary is preserved by
 
 ## Versions and validation
 
-The source content version is **1.5.0**. See the [release record](docs/releases/1.5.0.md).
-The default composition contains 30 skills. The `v1.5.0` GitHub Release publishes
-`omh-v1.5.0.ref` for bootstrap verification.
+The source content version is **1.6.0**. See the [release record](docs/releases/1.6.0.md).
+The default composition contains 30 skills. The `v1.6.0` GitHub Release publishes
+`omh-v1.6.0.ref` for bootstrap verification.
 
 The preceding GitHub Release is
-[`v1.4.0`](https://github.com/zzzhty/oh-my-harness/releases/tag/v1.4.0),
-which remains available for [managed rollback](docs/releases/1.5.0.md#upgrade-and-rollback).
+[`v1.5.0`](https://github.com/zzzhty/oh-my-harness/releases/tag/v1.5.0).
+See the [managed rollback instructions](docs/releases/1.6.0.md#upgrade-and-rollback)
+before selecting an older release.
 The [1.2.0 release record](docs/releases/1.2.0.md) describes that earlier
 preparation; `v1.2.0` is a source tag, not a GitHub Release.
 

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 1.6.0 — 2026-11-30
+
+- Support installer upgrades and rollbacks across historical Python package layouts. Check every indexed target against the pinned destination before switching; stop without changing the current checkout or installation if the destination does not support a target.
+
 - Name the Copilot harness `copilot`. `copilot-cli`, `vscode`, and `copilot-desktop` are input aliases for that one target. Skills project to `${COPILOT_HOME:-~/.copilot}/skills`, and global instructions project to `copilot-instructions.md` in that root. A stored `copilot-cli` id is read as `copilot`.
 - Retire the unpublished Rust launcher alternative and its CI job ([ADR 0039](docs/adr/0039-static-rust-omh-manager.md)). Keep the Python distributor, existing bootstrap scripts, and POSIX shim.
 
