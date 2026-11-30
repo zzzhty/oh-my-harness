@@ -39,11 +39,16 @@ asset against the tag, clones into `~/.oh-my-harness/repo` (on Windows, the
 profile directory Python uses as the home), and installs one target per
 listed harness. Afterwards the host needs one command:
 `omh update [--to <tag>]` upgrades in place (ref verification, fetch,
-checkout, refresh of every indexed target). On Windows, run that as
-`python -B -m omh update` from the managed clone. From a developer checkout
-it refuses with `OMH_SOURCE_NOT_MANAGED` and points at `omh refresh`, which
+target compatibility check, checkout, refresh of every indexed target). On
+Windows, run that as `python -B -m omh update` from the managed clone. From a
+developer checkout it refuses with `OMH_SOURCE_NOT_MANAGED` and points at `omh refresh`, which
 re-projects targets from the current checkout. Re-running `install.sh` or
-`install.ps1` locally does the same upgrade without curl.
+`install.ps1` locally does the same upgrade without curl. If the selected release
+does not support an indexed harness (for example, Copilot when rolling back to
+v1.5.0), the installer stops before switching the checkout or changing any
+target. Choose a compatible release, or explicitly uninstall each unsupported
+target with the current OMH CLI before retrying. For a custom target, pass
+its original `--skills-root` to `omh uninstall --harness <id>`.
 
 From a developer checkout, use Python 3.11 or newer directly (the distributor
 uses only the standard library; `requirements.txt` is for developer

@@ -113,21 +113,39 @@ else
     fi
     mv "$staging" "$CLONE"
 fi
-git -C "$CLONE" -c advice.detachedHead=false checkout --quiet "refs/tags/$tag" \
-    || die "checkout $tag failed (a dirty clone fails closed)"
-got=$(git -C "$CLONE" rev-parse HEAD)
-[ "$got" = "$pinned" ] || die "checkout HEAD $got does not match the pinned $pinned"
-require_clean_tree
-
-# --- delegate to the standalone CLI -----------------------------------------
-# Keep each persisted target's full identity. Python passes argument arrays so
-# custom roots containing spaces, quotes or non-ASCII text are never split.
-"$python" -B - "$CLONE" "$HOME_DIR" "$mode" "${OMH_HARNESS:-codex}" <<'PYEOF' || die 'target lifecycle failed'
-import json, subprocess, sys
+# --- preflight the pinned tree, then switch and delegate --------------------
+# Preserve full target identities; native argument arrays keep each path intact.
+"$python" -I -B - "$(command -v git)" "$CLONE" "$HOME_DIR" "$mode" "${OMH_HARNESS:-codex}" "$tag" "$pinned" <<'PYEOF' || die 'target lifecycle failed'
+import io
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import zipfile
 from pathlib import Path
 
 sys.stderr.reconfigure(encoding='utf-8')
-clone, home, mode, harness_list = sys.argv[1:]
+git_exe, clone, home, mode, harness_list, tag, pinned = sys.argv[1:]
+
+
+def git(*args):
+    result = subprocess.run([git_exe, '-C', clone, *args], stdout=subprocess.PIPE)
+    if result.returncode:
+        sys.exit(f'git {args[0]} failed for release {tag}')
+    return result.stdout
+
+
+def require_clean_tree():
+    if git('status', '--porcelain', '--untracked-files=all', '--ignored'):
+        sys.exit(f'{clone} has local changes or untracked files (including ignored files); '
+                 'preserve or move them outside the clone before retrying')
+
+
+tag_commit = git('rev-parse', '--verify', f'refs/tags/{tag}^{{commit}}').decode('ascii').strip()
+if tag_commit != pinned:
+    sys.exit(f'fetched tag {tag} resolves to {tag_commit} but the release pins {pinned}; '
+             'leaving the checkout unchanged')
 index = Path(home) / 'targets.json'
 try:
     targets = json.loads(index.read_bytes()) if mode == 'upgrade' and index.exists() else {}
@@ -147,21 +165,61 @@ if not selected:
     selected = [(harness, None) for harness in harness_list.split(',') if harness]
 if not selected:
     sys.exit('no OMH targets selected')
-# Use the checked-out CLI's actual default roots; verify exactly what we write.
-sys.path.insert(0, clone)
-from omh.parameters import harness_name
-from omh.harness import default_skills
-from omh.standalone import HARNESS_ROOTS
+def resolve_targets(source):
+    # Import only from the verified release, including before the helpers split out.
+    sys.path.insert(0, source)
+    from omh.standalone import HARNESS_ROOTS
+    try:
+        from omh.parameters import harness_name
+    except ModuleNotFoundError as error:
+        if error.name != 'omh.parameters':
+            raise
+        def harness_name(value):
+            return value
+    try:
+        from omh.harness import default_skills
+    except ModuleNotFoundError as error:
+        if error.name != 'omh.harness':
+            raise
+        def default_skills(harness, roots):
+            return Path.home() / roots[harness] / 'skills'
+
+    normalized = [(harness_name(name), root) for name, root in selected]
+    unsupported = sorted({name for name, _ in normalized if name not in HARNESS_ROOTS})
+    if unsupported:
+        message = f'release {tag} does not support OMH harness(es): {", ".join(unsupported)}'
+        if mode == 'upgrade':
+            message += ('; leaving the checkout and installed targets unchanged. '
+                        'Choose a compatible release or explicitly uninstall the unsupported '
+                        'targets with the current OMH CLI before retrying.')
+        sys.exit(message)
+    return [(name, root if root is not None else str(default_skills(name, HARNESS_ROOTS)))
+            for name, root in normalized]
+
+
+require_clean_tree()
+if mode == 'upgrade':
+    # Preview the pinned tree without switching HEAD or running any target commands.
+    # A ZIP archive needs no separate Git checkout, hooks or platform tar utility.
+    with tempfile.TemporaryDirectory(prefix='omh-release-preview-') as preview:
+        with zipfile.ZipFile(io.BytesIO(git('archive', '--format=zip', pinned))) as archive:
+            archive.extractall(preview)
+        commands = resolve_targets(preview)
+
+    require_clean_tree()
+    checkout = ['-c', 'advice.detachedHead=false']
+    if os.name == 'nt':
+        checkout.extend(['-c', 'core.autocrlf=false'])
+    git(*checkout, 'checkout', '--quiet', '--detach', pinned)
+    require_clean_tree()
+else:
+    commands = resolve_targets(clone)
+
+got = git('rev-parse', 'HEAD').decode('ascii').strip()
+if got != pinned:
+    sys.exit(f'checkout HEAD {got} does not match the pinned {pinned}')
 
 verb = 'install' if mode == 'bootstrap' else 'refresh'
-commands = []
-for harness, skills_root in selected:
-    harness = harness_name(harness)
-    if harness not in HARNESS_ROOTS:
-        sys.exit(f'unknown OMH harness: {harness}')
-    if skills_root is None:
-        skills_root = str(default_skills(harness, HARNESS_ROOTS))
-    commands.append((harness, skills_root))
 cli = [sys.executable, '-B', '-m', 'omh']
 for harness, skills_root in commands:
     print(f'{verb} target: {harness} at {skills_root}', file=sys.stderr)
