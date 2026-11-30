@@ -13,6 +13,8 @@
 
 - In scoped closeout, inventory redundant prose and hand authorized edits from housekeeping to doc-alignment. Align active technical prose without losing execution rules or evidence.
 
+- Add an explicit ADR consolidation branch to doc-alignment: present one current decision line without silently resolving conflicts or trimming historical records.
+
 - Route subagent guidance through the distributed delegation policy and the installed orchestration skill instead of a retired Codex support path. Keep only open work in the TODO index.
 
 ## 1.5.0 — 2026-11-24
