@@ -331,11 +331,23 @@ if not selected:
     selected = [(harness, None) for harness in harness_list.split(',') if harness]
 if not selected:
     sys.exit('no OMH targets selected')
-# Use the checked-out CLI's actual default roots; verify exactly what we write.
+# Resolve paths using the pinned CLI, including releases before the helpers split out.
 sys.path.insert(0, clone)
-from omh.parameters import harness_name
-from omh.harness import default_skills
 from omh.standalone import HARNESS_ROOTS
+try:
+    from omh.parameters import harness_name
+except ModuleNotFoundError as error:
+    if error.name != 'omh.parameters':
+        raise
+    def harness_name(value):
+        return value
+try:
+    from omh.harness import default_skills
+except ModuleNotFoundError as error:
+    if error.name != 'omh.harness':
+        raise
+    def default_skills(harness, roots):
+        return Path.home() / roots[harness] / 'skills'
 
 verb = 'install' if mode == 'bootstrap' else 'refresh'
 commands = []

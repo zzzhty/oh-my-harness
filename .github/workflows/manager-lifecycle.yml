@@ -43,6 +43,14 @@ jobs:
       - name: Standalone distribution
         shell: bash
         run: python scripts/check_standalone_distribution.py
+      - name: Verify published installer upgrade and rollback
+        if: runner.os == 'Windows' && matrix.python-version == '3.12'
+        env:
+          OMH_VERIFY_PUBLISHED_BOOTSTRAP: '1'
+        run: |
+          git fetch --no-tags origin refs/tags/v1.4.0:refs/tags/v1.4.0 refs/tags/v1.5.0:refs/tags/v1.5.0
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -m unittest discover -s tests -p test_standalone_status.py
       - name: Diff hygiene
         shell: bash
         run: git diff --check
