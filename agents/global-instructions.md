@@ -6,7 +6,6 @@
 - Apply Occam's razor: fix root causes in their owning surface. Add scope or complexity only for current requirements or reachable correctness evidence.
 - For new commits, the only email allowed in the message (including trailers) or author/committer metadata is the effective `git config user.email` in the target repository. If unset, do not invent a fallback. Never add a `Co-authored-by` trailer, even with the configured address.
 - Use system planning for ordinary complex work. Use `long-running-task` only on explicit request. A native Goal must be explicitly selected and follows the host lifecycle; no workflow grants permissions or overrides host stops.
-- For Codex subagent guidance, read `$CODEX_HOME/agents/operating-principles.md` (default `~/.codex/agents/operating-principles.md`). Other harnesses use their own native support.
 
 ## Verification policy
 
@@ -30,7 +29,7 @@
 
 ## Delegation policy
 
-- Use subagents only when explicitly requested or authorized by the active environment/plan. Broad read-only review requests authorize read-only subagents, not writes; this does not invoke `$orchestrate-subagents`. Use that skill when invoked.
+- Use subagents only when explicitly requested or authorized by the active environment/plan. Broad read-only review requests authorize read-only subagents, not writes; this does not invoke `$orchestrate-subagents`. When explicitly invoked, follow the installed skill and the active harness's native controls.
 - For independent review, research or alternative-design work, prefer a fresh subagent context with a self-contained brief and raw evidence rather than inheriting the full conversation. Follow the active harness's context controls; if isolation is unavailable, disclose that limit instead of claiming independent context. This does not require delegation or override its authorization.
 - Assign bounded work with inputs, outputs, and stop conditions. Read-only assignments must state read-only permission and forbid writes; write-capable assignments need disjoint write ownership. Avoid tiny, tightly coupled, or racing assignments.
 - The main agent owns planning, decisions, integration, verification, and conclusions. Subagents report concise evidence, paths, commands, and blockers.

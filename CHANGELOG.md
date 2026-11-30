@@ -11,6 +11,8 @@
 
 - Close completed work without a new archive entry by default. Link retained evidence and route archive curation from housekeeping to doc-alignment without modifying archives during routine cleanup.
 
+- Route subagent guidance through the distributed delegation policy and the installed orchestration skill instead of a retired Codex support path. Keep only open work in the TODO index.
+
 ## 1.5.0 — 2026-11-24
 
 - Extend `doc-alignment` with scoped ADR curation: keep current constraints discoverable without reading superseded decisions by default.
@@ -81,6 +83,8 @@ This is the source content version after the published 1.1.1 reissue. The retrac
 - Separate content declarations, immutable locks and installation receipts; imported content does not enable hooks.
 
 ## Historical planning notes (pre-rebuild)
+
+The completed [development timeline](https://github.com/zzzhty/oh-my-harness/blob/a252da9ba6627676b6100b61f1db6dc6ea41902a/docs/todo/README.md#development-timeline) and [installer recovery handoff](https://github.com/zzzhty/oh-my-harness/blob/a252da9ba6627676b6100b61f1db6dc6ea41902a/docs/todo/installer-recovery.md#handoff) remain available in Git. They describe the pre-rebuild repository and are not current instructions or validation.
 
 > **Not current work.** These notes are leftover planning, kept verbatim. Oh My Pi and OpenClaw are not standalone harness targets. Current distribution is `python -m omh` for `codex` and `claude-code` (ADR 0031).
 

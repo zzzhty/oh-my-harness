@@ -207,6 +207,8 @@ def main():
         ).read_bytes()
         instructions = home / '.codex/AGENTS.md'
         assert instructions.read_bytes() == (ROOT / 'agents/global-instructions.md').read_bytes()
+        assert b'agents/operating-principles.md' not in instructions.read_bytes()
+        assert (skills / 'orchestrate-subagents/SKILL.md').is_file()
         assert 'AGENTS.md' in receipt_files
         assert (home / '.codex/.omh-owner.json').is_file()
         assert not (home / '.codex/hooks.json').exists()
