@@ -140,15 +140,19 @@ marker.write_text(args.harness, encoding='utf-8')
         candidate = 'v9.0.0'
         git('tag', candidate, git('rev-parse', 'HEAD'), cwd=upstream)
 
+        def run_installer(tag, manager_home, **extra):
+            ref = self.root / f'{tag}-published.ref'
+            ref.write_text(git('rev-parse', f'{tag}^{{commit}}', cwd=upstream) + '\n',
+                           encoding='utf-8')
+            return install(
+                OMH_REPO=str(upstream), OMH_VERSION=tag,
+                OMH_REF_URL=str(ref), OMH_HOME=str(manager_home), **extra,
+            )
+
         def apply(tag, manager_home):
             with self.subTest(tag=tag, manager=manager_home.name):
                 sha = git('rev-parse', f'{tag}^{{commit}}', cwd=upstream)
-                ref = self.root / f'{tag}-published.ref'
-                ref.write_text(sha + '\n', encoding='utf-8')
-                result = install(
-                    OMH_REPO=str(upstream), OMH_VERSION=tag,
-                    OMH_REF_URL=str(ref), OMH_HOME=str(manager_home),
-                )
+                result = run_installer(tag, manager_home)
                 output = result.stdout + result.stderr
                 self.assertEqual(result.returncode, 0, output)
                 self.assertIn(f'done: {tag}', output)
@@ -163,6 +167,42 @@ marker.write_text(args.harness, encoding='utf-8')
         manager = self.root / 'published manager'
         for tag in ('v1.5.0', candidate, 'v1.5.0', 'v1.4.0'):
             apply(tag, manager)
+
+        # Separate profile so the two-target case cannot reuse the Codex receipt
+        # from the successful lifecycle test.
+        dual_profile = self.root / 'dual profile'
+        dual_manager = dual_profile / 'manager'
+        profile_env = dict(HOME=str(dual_profile), USERPROFILE=str(dual_profile))
+        result = run_installer(candidate, dual_manager, OMH_HARNESS='codex,copilot',
+                               **profile_env)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        repo = dual_manager / 'repo'
+        candidate_head = git('rev-parse', 'HEAD', cwd=repo)
+        self.assertEqual(candidate_head, git('rev-parse', candidate, cwd=upstream))
+        index = dual_manager / 'targets.json'
+        self.assertTrue((dual_profile / '.codex/.omh-owner.json').is_file())
+        self.assertTrue((dual_profile / '.copilot/.omh-owner.json').is_file())
+        before_index = index.read_bytes()
+        before_targets = {name: fixture.environment_snapshot(dual_profile / name)
+                          for name in ('.codex', '.copilot', '.local/bin')}
+        if os.name != 'nt':
+            self.assertIn('omh', before_targets['.local/bin'])
+
+        for tag in ('v1.5.0', 'v1.4.0'):
+            with self.subTest(tag=tag, manager='Codex and Copilot'):
+                # OMH_HARNESS cannot override the persisted Copilot target.
+                result = run_installer(tag, dual_manager, OMH_HARNESS='codex',
+                                       **profile_env)
+                output = result.stdout + result.stderr
+                self.assertNotEqual(result.returncode, 0, output)
+                self.assertIn(f'release {tag} does not support OMH harness(es): copilot', output)
+                self.assertIn('leaving the checkout and installed targets unchanged', output)
+                self.assertNotIn('refresh target:', output)
+                self.assertEqual(git('rev-parse', 'HEAD', cwd=repo), candidate_head)
+                self.assertEqual(git('status', '--porcelain', '--ignored', cwd=repo), '')
+                self.assertEqual(index.read_bytes(), before_index)
+                self.assertEqual({name: fixture.environment_snapshot(dual_profile / name)
+                                  for name in before_targets}, before_targets)
 
     def test_status_filters_explicit_harness_without_changing_schema(self):
         self.install()
