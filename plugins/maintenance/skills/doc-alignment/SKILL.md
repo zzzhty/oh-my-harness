@@ -1,6 +1,6 @@
 ---
 name: doc-alignment
-description: Audit or align documentation, scripts, skills, runbooks, operational entry points, and planning trees against repository source of truth; reduce stale ADR guidance while preserving decision history. Keep review-only and scheduled audits non-mutating.
+description: Audit or align documentation, scripts, skills, runbooks, operational entry points, and planning trees against repository source of truth; review and curate project archives and ADRs while preserving required evidence. Keep review-only and scheduled audits non-mutating.
 ---
 
 # Doc Alignment
@@ -28,9 +28,10 @@ Use implementation mode when the user asks to align, update, reorganize, prune, 
 2. For a configured, scheduled, commit-dependent, or one-repository documentation audit, read `references/doc-audit.md` and complete that branch.
 3. Inventory current entry points and disputed names, paths, commands, links, ownership, and validation claims. For script or entry-point naming, documentation-tree placement, planning/TODO navigation, agent skills, classification, severity, reporting, or validation selection, read `references/alignment-reference.md` and apply every matching section.
 4. For an explicit request to audit, prune, or reorganize architecture decision records (ADRs) or their active navigation, read [ADR curation](references/adr-curation.md). Only an explicit request to consolidate related decisions opens the [ADR consolidation branch](references/adr-curation.md#explicit-consolidation). Routine audits do not open the entire ADR history.
-5. Classify drift against current truth, then apply the selected mode's write boundary and report or repair requirements above.
-6. When the request includes reviewing or refining active prose, apply [technical prose alignment](references/alignment-reference.md#technical-prose-alignment) after checking facts against the owning sources. A scheduled audit does not start a prose sweep unless its scope includes one.
-7. Complete any missing required checks and reuse valid results under the global verification policy; re-run only invalidated checks or explicit fresh-run requirements. Report exact failures and partial checks without presenting them as full validation.
+5. For a request to review, create, or prune project archives, own the inventory and disposition under [closure and retention](references/alignment-reference.md#closure-and-retention). Take the scoped request directly, not a prior housekeeping inventory. Apply the current mode and authorization.
+6. Classify drift against current truth, then apply the selected mode's write boundary and report or repair requirements above.
+7. When the request includes reviewing or refining active prose, apply [technical prose alignment](references/alignment-reference.md#technical-prose-alignment) after checking facts against the owning sources. A scheduled audit does not start a prose sweep unless its scope includes one.
+8. Complete any missing required checks and reuse valid results under the global verification policy; re-run only invalidated checks or explicit fresh-run requirements. Report exact failures and partial checks without presenting them as full validation.
 
 ## Completion
 
