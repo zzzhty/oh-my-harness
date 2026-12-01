@@ -85,7 +85,7 @@ sh "<harness-root>/.omh-runtime/run.sh" maintenance "<skill-folder>/scripts/chec
 
 ## Closure And Retention
 
-When archive review is in scope, inventory the relevant paths, why they may be redundant or expired, the verified retained source, and any live references or retention constraints. A date, directory name, or suspected duplicate is not sufficient evidence. Report the proposed disposition without edits in review mode.
+When archive review is in scope, inventory the relevant paths, why they may be redundant or expired, the verified retained source, and any live references or retention constraints. A date, directory name, or suspected duplicate is not sufficient evidence. Report the proposed disposition without edits in report-only mode.
 
 1. Keep rules that still affect execution, authorization, compatibility, validation, or rollback in the active document or check that governs them. For closed work, skip a new archive entry unless required material lacks a durable home.
 2. Link an accessible, retained Git commit and path for committed plans or implementation. Link the actual retained record or artifact for runtime observations and external receipts; a source commit alone does not prove they happened. Preserve unique required evidence at an authorized owner before pruning. If its destination or retention is uncertain, leave it in place.

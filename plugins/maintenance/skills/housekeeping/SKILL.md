@@ -22,7 +22,7 @@ For mixed requests, continue the physical cleanup and route the documentation or
 ## Workflow
 
 1. Read current truth: root instructions, relevant cleanup guidance, `.gitignore`, manifests, hook configuration, and artifact ownership rules.
-2. Inventory the target. Use the default `git` target kind for a worktree; set `HOUSEKEEPING_TARGET_KIND=cache` only for an already identified non-Git cache root. Git inventory failures remain failures, not evidence of a non-Git target. Exclude project archive roots before running the inventory: the example skips `archive/` and `archives/`; narrow the target or adapt the exclusions for other archive paths declared by the repository. The executable block below is for POSIX Bash; on Windows, use native PowerShell commands with the same absolute-path, read-only, exclusion, and symlink-boundary gates:
+2. Inventory the target. Use the default `git` target kind for a worktree; set `HOUSEKEEPING_TARGET_KIND=cache` only for an already identified non-Git cache root. Git inventory failures remain failures, not evidence of a non-Git target. Supply the known project archive roots (one absolute directory per line, using its repository spelling) in `HOUSEKEEPING_ARCHIVE_ROOTS`. Use repository instructions or an existing scope decision, not directory names or a fresh archive scan. If archive ownership is uncertain, narrow the target to a known disposable scope. The executable block below is for POSIX Bash; on Windows, use native PowerShell commands with the same absolute-path, read-only, exclusion, and symlink-boundary gates:
 
 ```bash
 set -euo pipefail
@@ -32,22 +32,45 @@ housekeeping_target=$HOUSEKEEPING_TARGET
   printf 'invalid housekeeping target: %s\n' "$housekeeping_target" >&2
   exit 2
 }
-case "$housekeeping_target/" in
-  */archive/*|*/archives/*)
+housekeeping_target=$(cd -P -- "$housekeeping_target" && pwd -P)
+inventory_paths=(.)
+prune_paths=(-name .git -o -name node_modules -o -name .venv)
+relative_within() {
+  local child=$1 root=$2
+  relative=
+  until [[ "$child" -ef "$root" ]]; do
+    [[ "$child" != / ]] || return 1
+    relative="${child##*/}${relative:+/$relative}"
+    child="${child%/*}"
+    child=${child:-/}
+  done
+}
+while IFS= read -r archive; do
+  [[ -n "$archive" ]] || continue
+  [[ "$archive" == /* && -d "$archive" ]] || {
+    printf 'invalid project archive root: %s\n' "$archive" >&2
+    exit 2
+  }
+  archive=$(cd -P -- "$archive" && pwd -P)
+  if relative_within "$housekeeping_target" "$archive"; then
     printf 'archive target belongs to doc-alignment: %s\n' "$housekeeping_target" >&2
-    exit 2 ;;
-esac
-archive_pathspecs=(':(exclude,glob)**/archive/**' ':(exclude,glob)**/archives/**')
+    exit 2
+  fi
+  if relative_within "$archive" "$housekeeping_target"; then
+    inventory_paths+=(":(exclude,literal)$relative")
+    prune_paths+=(-o -samefile "$archive")
+  fi
+done <<< "${HOUSEKEEPING_ARCHIVE_ROOTS:-}"
 case "${HOUSEKEEPING_TARGET_KIND:-git}" in
   git)
-    git --no-optional-locks -C "$housekeeping_target" status --short -- . "${archive_pathspecs[@]}"
-    git --no-optional-locks -C "$housekeeping_target" status --ignored --short -- . "${archive_pathspecs[@]}"
+    git --no-optional-locks -C "$housekeeping_target" status --short -- "${inventory_paths[@]}"
+    git --no-optional-locks -C "$housekeeping_target" status --ignored --short -- "${inventory_paths[@]}"
     ;;
   cache) ;;
   *) printf 'unknown housekeeping target kind\n' >&2; exit 2 ;;
 esac
 find "$housekeeping_target" \
-  \( -type d \( -name .git -o -name node_modules -o -name .venv -o -name archive -o -name archives \) -prune \) -o \
+  \( -type d \( "${prune_paths[@]}" \) -prune \) -o \
   \( -type d \( -name __pycache__ -o -name .pytest_cache \) -print \)
 ```
 

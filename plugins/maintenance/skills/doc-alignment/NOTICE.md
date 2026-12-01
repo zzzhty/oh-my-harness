@@ -2,6 +2,8 @@
 
 Adapted from [Lauren Tan's pstack `technical-writing`](https://github.com/cursor/plugins/blob/4d5593ed7f5d978ab643800443aad3d8c131d289/pstack/skills/technical-writing/SKILL.md). The prose alignment pass adapts the reader-task roles and condition-first instructions. It does not impose a standalone style catalog or a mandatory rewrite.
 
+The same pass also adapts fact-based pruning from [Lauren Tan's pstack `unslop`](https://github.com/cursor/plugins/blob/4d5593ed7f5d978ab643800443aad3d8c131d289/pstack/skills/unslop/SKILL.md), without importing its word or punctuation rules.
+
 MIT License
 
 Copyright (c) 2026 Lauren Tan
