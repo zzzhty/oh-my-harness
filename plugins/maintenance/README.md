@@ -2,8 +2,8 @@
 
 This plugin preserves four distinct interactive workflows:
 
-- `doc-alignment`: audit and align current documentation and operational guidance. For ADR cleanup, curate active decision guidance without deleting decision history.
-- `housekeeping`: remove inventoried disposable artifacts while protecting user work.
+- `doc-alignment`: audit and align current guidance; inventory and curate project archives, including ADRs, within the requested scope.
+- `housekeeping`: inventory and remove disposable workspace artifacts; leave project archives out of its inventory.
 - `skill-compressor`: reduce instruction size while preserving required behavior.
 - `repo-lessons`: explicitly distill actionable lessons from repository evidence and use architecture, types, checks, or tests for proven recurring mistakes. It does not scan other repositories.
 

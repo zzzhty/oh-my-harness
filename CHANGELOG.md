@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Route archive inventory, disposition, and authorized pruning directly to doc-alignment. Housekeeping still inventories and removes disposable workspace artifacts, but does not scan project archives.
+
 ## 1.6.0 — 2026-11-30
 
 - Support installer upgrades and rollbacks across historical Python package layouts. Check every indexed target against the pinned destination before switching; stop without changing the current checkout or installation if the destination does not support a target.

@@ -219,6 +219,23 @@ class MaintenanceSkillInstructionContractTests(unittest.TestCase):
             self.assertTrue(metadata.is_file(), metadata)
             self.assertIn(f"${skill_name}", metadata.read_text(encoding="utf-8"))
 
+    def test_archive_scope_routes_to_doc_alignment_before_inventory(self) -> None:
+        housekeeping = HOUSEKEEPING.read_text(encoding="utf-8")
+        entry = SKILL.read_text(encoding="utf-8")
+        reference = ALIGNMENT.read_text(encoding="utf-8")
+        global_rules = (SKILL_DIR.parents[3] / "agents" / "global-instructions.md").read_text(
+            encoding="utf-8",
+        )
+
+        self.assertIn("before inventorying those objects", housekeeping)
+        self.assertIn("Do not scan archives, classify redundancy, or propose pruning candidates", housekeeping)
+        self.assertIn("continue the physical cleanup", housekeeping)
+        self.assertIn("not to inventory archives", global_rules)
+        self.assertIn("own the inventory and disposition", entry)
+        self.assertIn("(references/alignment-reference.md#closure-and-retention)", entry)
+        self.assertIn("without edits in report-only mode", reference)
+        self.assertIn("rewriting, moving, or deleting them requires explicit scope", reference)
+
     @unittest.skipIf(os.name == "nt", "POSIX Bash housekeeping example")
     def test_housekeeping_inventory_example_is_executable_bounded_and_read_only(self) -> None:
         text = HOUSEKEEPING.read_text(encoding="utf-8")
@@ -227,8 +244,8 @@ class MaintenanceSkillInstructionContractTests(unittest.TestCase):
         script = match.group("script")
 
         self.assertNotIn("<target>", script)
-        self.assertIn('git --no-optional-locks -C "$housekeeping_target" status --short -- .', script)
-        self.assertIn('git --no-optional-locks -C "$housekeeping_target" status --ignored --short -- .', script)
+        self.assertIn('git --no-optional-locks -C "$housekeeping_target" status --short -- "${inventory_paths[@]}"', script)
+        self.assertIn('git --no-optional-locks -C "$housekeeping_target" status --ignored --short -- "${inventory_paths[@]}"', script)
         self.assertIn('find "$housekeeping_target"', script)
         self.assertNotIn("stale_pattern", script)
         self.assertNotIn("grep", script)
@@ -258,17 +275,24 @@ class MaintenanceSkillInstructionContractTests(unittest.TestCase):
                 ".pytest_cache",
                 "node_modules/pkg/__pycache__",
                 ".venv/lib/__pycache__",
+                "docs/decision records [retired]/__pycache__",
+                "archives/.pytest_cache",
+                "src/archive/__pycache__",
             ):
                 (target / relative).mkdir(parents=True)
             (target / "guidance.md").write_text("semantic guidance\n", encoding="utf-8")
+            archived = target / "docs" / "decision records [retired]" / "decision.md"
+            archived.write_text("historical decision\n", encoding="utf-8")
             outside_marker = "outside-target"
             (outside / "outside.md").write_text(
                 outside_marker + "\n",
                 encoding="utf-8",
             )
             outside_link = target / "outside-link"
+            archive_alias = target / "old-decisions"
             try:
                 outside_link.symlink_to(outside, target_is_directory=True)
+                archive_alias.symlink_to(archived.parent, target_is_directory=True)
             except (NotImplementedError, OSError):
                 outside_link = None
 
@@ -284,16 +308,19 @@ class MaintenanceSkillInstructionContractTests(unittest.TestCase):
                 )
 
             subprocess.run(
-                ["git", "-C", str(repo), "add", "scope/guidance.md"], check=True,
+                ["git", "-C", str(repo), "add", "scope/guidance.md", str(archived.relative_to(repo))], check=True,
             )
             index = repo / ".git" / "index"
             index_before = index.read_bytes(), index.stat().st_mtime_ns
             # Make cached stat data stale without changing tracked bytes.
             os.utime(target / "guidance.md", (1000000000, 1000000000))
+            archived.write_text("historical decision with an uncommitted edit\n", encoding="utf-8")
             before = target_state()
 
             env = os.environ.copy()
+
             env["HOUSEKEEPING_TARGET"] = str(target)
+            env["HOUSEKEEPING_ARCHIVE_ROOTS"] = f"{archived.parent}\n{target / 'archives'}"
             result = subprocess.run(
                 ["bash", "-c", script],
                 cwd=target,
@@ -307,6 +334,22 @@ class MaintenanceSkillInstructionContractTests(unittest.TestCase):
                 ["bash", "-c", "git() { printf 'Git inventory unavailable\\n' >&2; return 77; }\n" + script],
                 cwd=target, env=env, capture_output=True, text=True,
             )
+            archive_targets = [archived.parent]
+            case_alias = archived.parent.with_name(archived.parent.name.upper())
+            if case_alias.is_dir():
+                archive_targets.extend((case_alias, case_alias / "__pycache__"))
+            if archive_alias.is_symlink():
+                archive_targets.extend((archive_alias, archive_alias / "__pycache__"))
+            for archive_target in archive_targets:
+                with self.subTest(archive_target=archive_target):
+                    rejected = subprocess.run(
+                        ["bash", "-c", script], cwd=target,
+                        env=env | {"HOUSEKEEPING_TARGET": str(archive_target)},
+                        capture_output=True, encoding="utf-8",
+                    )
+                    self.assertEqual(rejected.returncode, 2)
+                    self.assertIn("archive target belongs to doc-alignment", rejected.stderr)
+                    self.assertEqual(rejected.stdout, "")
             self.assertEqual(failed.returncode, 77)
             self.assertIn("Git inventory unavailable", failed.stderr)
             self.assertNotIn(str(target / "src" / "__pycache__"), failed.stdout)
@@ -320,6 +363,9 @@ class MaintenanceSkillInstructionContractTests(unittest.TestCase):
         self.assertIn(str(target / ".pytest_cache"), result.stdout)
         self.assertNotIn(str(target / "node_modules" / "pkg" / "__pycache__"), result.stdout)
         self.assertNotIn(str(target / ".venv" / "lib" / "__pycache__"), result.stdout)
+        self.assertIn(str(target / "src" / "archive" / "__pycache__"), result.stdout)
+        self.assertNotIn("decision records", result.stdout)
+        self.assertNotIn("archives/", result.stdout)
         self.assertNotIn("semantic guidance", result.stdout)
         self.assertNotIn("../outside.txt", result.stdout)
         self.assertNotIn("outside-scope", result.stdout)
