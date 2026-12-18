@@ -1,0 +1,31 @@
+{
+  "name": "mattpocock-skills",
+  "version": "0.1.0+codex.40a29d7115192699",
+  "description": "OMH's locally maintained selection of Matt Pocock's engineering skills.",
+  "author": {
+    "name": "Matt Pocock"
+  },
+  "homepage": "https://github.com/mattpocock/skills",
+  "repository": "https://github.com/zzzhty/oh-my-harness",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "engineering",
+    "productivity",
+    "codex"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Matt Pocock Skills (OMH edition)",
+    "shortDescription": "Selected engineering skills maintained by OMH.",
+    "longDescription": "A locally maintained selection derived from Matt Pocock's skills, with focused workflows and preserved upstream attribution.",
+    "developerName": "Oh My Harness",
+    "category": "Productivity",
+    "capabilities": [
+      "skills"
+    ],
+    "defaultPrompt": [
+      "Use $workflow:skill-guide to choose a skill, or none."
+    ]
+  }
+}

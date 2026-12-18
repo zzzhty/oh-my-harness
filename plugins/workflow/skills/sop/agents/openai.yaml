@@ -1,0 +1,4 @@
+interface:
+  display_name: "SOP"
+  short_description: "Create, update, validate, explain, dry-run, or execute an SOP"
+  default_prompt: "Use $sop to create, update, validate, explain, dry-run, or execute a reusable procedure with explicit inputs, steps, validation, and stop or escalation boundaries."

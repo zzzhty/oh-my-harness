@@ -1,0 +1,30 @@
+{
+  "algorithm": "sha256-canonical-plugin-tree-v1",
+  "bundleIdentity": "sha256:52c3013bf3cd394dcd7429fd21d76f12a0690e236cc092dc02c6804cbd9713a3",
+  "generationLength": 16,
+  "plugins": [
+    {
+      "contentSha256": "bcc9c4138d7870ca3f2b31c697d7fccb72a2737f48b57c8fb5c1a841a929b10d",
+      "generation": "bcc9c4138d7870ca",
+      "name": "maintenance",
+      "version": "0.1.0+codex.bcc9c4138d7870ca",
+      "versionAuthority": "release"
+    },
+    {
+      "contentSha256": "40a29d7115192699805d0092d288b281855c51c902234e35aea462e6ad87034c",
+      "generation": "40a29d7115192699",
+      "name": "mattpocock-skills",
+      "version": "0.1.0+codex.40a29d7115192699",
+      "versionAuthority": "release"
+    },
+    {
+      "contentSha256": "be55a12ac5d314e81f19e5e56b6482df770661f8b4bc621c0192e4625701f1fd",
+      "generation": "be55a12ac5d314e8",
+      "name": "workflow",
+      "version": "0.1.0+codex.be55a12ac5d314e8",
+      "versionAuthority": "release"
+    }
+  ],
+  "releaseVersion": "0.1.0",
+  "schemaVersion": 1
+}

@@ -1,0 +1,55 @@
+{
+  "releaseVersion": "1.7.0",
+  "packages": [
+    {
+      "name": "maintenance",
+      "path": "plugins/maintenance",
+      "kind": "skills"
+    },
+    {
+      "name": "mattpocock-skills",
+      "path": "plugins/mattpocock-skills",
+      "kind": "skills"
+    },
+    {
+      "name": "workflow",
+      "path": "plugins/workflow",
+      "kind": "skills"
+    }
+  ],
+  "runtimeGroups": [
+    {
+      "id": "maintenance",
+      "imports": [],
+      "minimumPython": [
+        3,
+        11
+      ],
+      "requirementsLock": null
+    },
+    {
+      "id": "workflow",
+      "imports": [],
+      "minimumPython": [
+        3,
+        11
+      ],
+      "requirementsLock": null
+    }
+  ],
+  "runtimeBindings": {
+    "workflow:sop": "workflow",
+    "workflow:summary-in-html": "workflow",
+    "maintenance:doc-alignment": "maintenance"
+  },
+  "historicalIdentities": {},
+  "schemaVersion": 1,
+  "product": "omh-content",
+  "compositions": {
+    "default": [
+      "maintenance",
+      "mattpocock-skills",
+      "workflow"
+    ]
+  }
+}

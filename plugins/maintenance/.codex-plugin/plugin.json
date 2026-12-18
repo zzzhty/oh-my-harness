@@ -1,0 +1,23 @@
+{
+  "name": "maintenance",
+  "version": "0.1.0+codex.bcc9c4138d7870ca",
+  "description": "Interactive documentation alignment, housekeeping, semantic compression, work lessons and repeated-mistake checks.",
+  "author": {
+    "name": "Local developer"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Maintenance",
+    "shortDescription": "Audit docs, clean artifacts, compress skills, distill lessons",
+    "longDescription": "Maintenance skills for documentation alignment, housekeeping, semantic compression, work lessons and repeated-mistake checks, with optional audit helpers. OMH supplies no collection hooks or historical report reader.",
+    "developerName": "Local developer",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Audit documentation drift, clean disposable artifacts, or compress skill instructions using the appropriate maintenance workflow"
+    ]
+  }
+}
