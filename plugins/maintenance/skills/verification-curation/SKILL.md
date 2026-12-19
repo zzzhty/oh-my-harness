@@ -1,6 +1,6 @@
 ---
 name: verification-curation
-description: Simplify existing acceptance checks across regression tests, CI, pull requests, release gates, or other workflows. Use when explicitly asked to audit or prune verification steps, not to run routine checks or remove disposable files.
+description: Simplify existing acceptance checks across regression tests, CI, pull requests, release gates, or other workflows. Use when explicitly asked to audit or prune verification steps, even a single hash check. Exclude routine checks and disposable file cleanup.
 ---
 
 # Verification Curation
@@ -20,10 +20,13 @@ Apply changes and run step 4 only when asked to apply the cleanup.
    Trace which jobs or people consume each result. Reuse valid baseline
    results. When applying changes, run only missing or invalidated baseline
    checks where safe and authorized. Mark uncovered paths as unverified.
-2. **Test removal.** For each candidate, name the failure it detects and who
-   or what it can stop. Would removing it let a wrong change pass, hide
-   missing evidence, or move detection past merge, publication, or another
-   irreversible action? Keep checks with a distinct input, supported platform,
+2. **Test removal.** For hashes, checksums, pinned revisions, or exact-content
+   snapshots and goldens, first use [Artifact identity checks](references/artifact-identity.md)
+   to decide whether the content must match and whether the mechanism is needed.
+   For each candidate, name the failure it detects and who or what it can
+   stop. Would removing it let a wrong change pass, hide missing evidence,
+   or move detection past merge, publication, or another irreversible action?
+   Keep checks with a distinct input, supported platform,
    artifact, trigger, owner, failure signal, or authority boundary when that
    difference matters. Similar output, identical line coverage, and prior
    green runs do not prove equivalence. If you cannot tell, keep the step.
@@ -33,7 +36,6 @@ Apply changes and run step 4 only when asked to apply the cleanup.
    the same candidate (including the merge result where required), relevant
    inputs and environment, and required decision point. Retain independent
    reviews, approval, and recovery checks that serve a different purpose.
-   For hashes or pinned revisions see [Artifact identity checks](references/artifact-identity.md).
 4. **Verify the surviving workflow.** Confirm required checks still run on
    the right triggers and their results reach every gate that needs them.
    Exercise the real entry points in isolation. Confirm a valid candidate
@@ -50,7 +52,8 @@ A lint job and a human approval are not substitutes. POSIX and PowerShell
 installer tests may share fixtures but still need their own entry points when
 both are supported.
 
-Report what stayed, merged, or retired, which check now owns the evidence,
-and any gaps. Update the existing PR or work record only when authorized.
-Do not create a new ledger. Use repository-local CI, runbooks, or verification
-skills for exact commands. Use `housekeeping` for disposable files.
+Report which checks you kept, merged, replaced or retired, which check now
+owns the evidence, and any gaps. Update the existing PR or work record only
+when authorized. Do not create a new ledger. Use repository-local CI,
+runbooks, or verification skills for exact commands. Use `housekeeping`
+for disposable files.
