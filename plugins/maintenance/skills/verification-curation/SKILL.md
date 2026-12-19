@@ -7,15 +7,19 @@ description: Simplify existing acceptance checks across regression tests, CI, pu
 
 Ask: **If this step disappears, can we still make the same acceptance
 decision from equally reliable evidence before the same action?** Keep the
-smallest flow that meets the current acceptance contract. Review-only is
-read-only; edit only when asked to apply the cleanup. Do not change the
+smallest flow that meets the current acceptance contract. Do not change the
 acceptance criteria, weaken required gates, or treat checks as authorization.
+
+For review only, assess steps 1–3 using existing evidence without making
+changes. Reply with recommendations, supporting evidence and gaps, then stop.
+Apply changes and run step 4 only when asked to apply the cleanup.
 
 1. **Establish the current contract.** Scope the pass. Identify what is being
    accepted, by whom or by which gate, and which evidence is required. Read
    the owning tests, CI or PR rules, release policy, and workflow entry points.
-   Trace which jobs or people consume each result. Run the affected baseline
-   where safe; record unavailable paths as unverified.
+   Trace which jobs or people consume each result. Reuse valid baseline
+   results. When applying changes, run only missing or invalidated baseline
+   checks where safe and authorized. Mark uncovered paths as unverified.
 2. **Test removal.** For each candidate, name the failure it detects and who
    or what it can stop. Would removing it let a wrong change pass, hide
    missing evidence, or move detection past merge, publication, or another
@@ -32,9 +36,11 @@ acceptance criteria, weaken required gates, or treat checks as authorization.
    For hashes or pinned revisions see [Artifact identity checks](references/artifact-identity.md).
 4. **Verify the surviving workflow.** Confirm required checks still run on
    the right triggers and their results reach every gate that needs them.
-   Exercise the real entry points in isolation: a valid candidate passes,
-   a representative invalid candidate fails for the intended reason, and
-   missing or stale required evidence does not silently count as success.
+   Exercise the real entry points in isolation. Confirm a valid candidate
+   passes and each negative case fails for the intended reason. Include a
+   representative invalid candidate and cover every distinct failure mode
+   transferred to a surviving check. Confirm missing or stale required
+   evidence cannot count as success.
    Do not merge, publish, or change live protection settings to prove it.
    If a required replacement cannot be verified, keep the old check.
 
@@ -45,6 +51,6 @@ installer tests may share fixtures but still need their own entry points when
 both are supported.
 
 Report what stayed, merged, or retired, which check now owns the evidence,
-and any gaps. Record the decision in the existing PR or work record, not a new
-permanent ledger. Use repository-local CI, runbooks, or verification skills
-for exact commands. Use `housekeeping` for disposable files.
+and any gaps. Update the existing PR or work record only when authorized.
+Do not create a new ledger. Use repository-local CI, runbooks, or verification
+skills for exact commands. Use `housekeeping` for disposable files.
