@@ -1,6 +1,6 @@
 {
   "name": "maintenance",
-  "version": "0.1.0+codex.bcc9c4138d7870ca",
+  "version": "0.1.0+codex.d0dd8ac9c904a10f",
   "description": "Interactive documentation alignment, housekeeping, semantic compression, work lessons and repeated-mistake checks.",
   "author": {
     "name": "Local developer"

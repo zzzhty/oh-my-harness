@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test Curation"
+  short_description: "Prune regression checks without losing coverage of required behavior"
+  default_prompt: "Use $test-curation to review these regression checks for redundancy or obsolescence. Explain what each proposed removal still leaves covered."

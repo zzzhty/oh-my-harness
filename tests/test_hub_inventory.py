@@ -15,7 +15,7 @@ class HubInventoryTests(unittest.TestCase):
         manifest = json.loads((ROOT / "content-manifest.json").read_text())
         catalog = load_repo_skill_catalog(ROOT)
         skills = {f"{s.plugin}:{s.name}": s for s in catalog.sources}
-        self.assertEqual(len(skills), 29)
+        self.assertEqual(len(skills), 30)
         self.assertNotIn("maintenance:repo-lessons", skills)
         self.assertNotIn("workflow:scope-discipline", skills)
         self.assertNotIn("mattpocock-skills:pr", skills)
@@ -39,9 +39,10 @@ class HubInventoryTests(unittest.TestCase):
                 self.assertTrue((source / "NOTICE.md").is_file())
                 self.assertTrue((source / "agents/openai.yaml").is_file())
         self.assertIn("workflow:create-verification-skill", skills)
+        self.assertNotIn("maintenance:test-curation", manifest["runtimeBindings"])
         self.assertEqual(
             {s.name for s in catalog.sources if s.plugin == "maintenance"},
-            {"doc-alignment", "housekeeping", "lessons", "skill-compressor"},
+            {"doc-alignment", "housekeeping", "lessons", "skill-compressor", "test-curation"},
         )
         self.assertEqual(manifest["historicalIdentities"], {})
         groups = {group["id"]: group for group in manifest["runtimeGroups"]}

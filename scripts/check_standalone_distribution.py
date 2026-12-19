@@ -268,18 +268,20 @@ def main():
         assert projected == expected_skills()
         # Exercise the entry point the caller receives, including linked resources
         # and explicit-only metadata. Installation does not execute the skill.
-        task = "long-running-task"
-        for relative in (
-            "SKILL.md",
-            "agents/openai.yaml",
-            "references/host-handoff.md",
-            "references/scope-authority.md",
+        for plugin, task, references in (
+            ("workflow", "long-running-task", ("host-handoff.md", "scope-authority.md")),
+            ("maintenance", "test-curation", ("artifact-identity.md",)),
         ):
-            path = Path(task) / relative
-            assert f"skills/{path.as_posix()}" in receipt_files
-            source = ROOT / "plugins/workflow/skills" / path
-            assert (skills / path).read_bytes() == source.read_bytes()
-        assert not (skills / task / "scripts").exists()
+            for relative in (
+                "SKILL.md",
+                "agents/openai.yaml",
+                *(f"references/{name}" for name in references),
+            ):
+                path = Path(task) / relative
+                assert f"skills/{path.as_posix()}" in receipt_files
+                source = ROOT / "plugins" / plugin / "skills" / path
+                assert (skills / path).read_bytes() == source.read_bytes()
+            assert not (skills / task / "scripts").exists()
         assert "orchestrate-subagents" in projected and "long-running-goal" not in projected
         architecture_review = skills / "codebase-design/ARCHITECTURE-REVIEW.md"
         assert "[MIT license](LICENSE)" in architecture_review.read_text(encoding="utf-8")
