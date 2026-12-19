@@ -12,7 +12,8 @@
 ## Verification policy
 
 - Verification defines done. Complete required owner checks and the smallest behavior-level check that can expose an error in the changed result; skip unaffected surfaces and proof-only artifacts.
-- Content identity—hashes, checksums, snapshots, or goldens—needs an existing exact-byte contract, explicit user request, or an evidenced gap in semantic checks. Before adding a mechanism, name its owner, evidence, and insufficient weaker check; changes cannot self-authorize. Keep existing identity gates within their declared artifact and operation.
+- Before adding or expanding a content identity check (hash, checksum, snapshot or golden), name its owner and cite an existing exact-byte contract, an explicit user request or an evidenced gap in semantic checks. The proposed change cannot authorize itself.
+- For each proposed identity check, state what failure would escape or what requirement would go unmet with field or behavior checks. If you cannot, do not add or expand it. When exact bytes matter, use direct comparison if it meets the contract without a digest. Keep existing identity gates within their declared artifact and operation.
 - For instruction edits, compare affected meanings and behavior; a text digest cannot establish semantic equivalence.
 - Reuse recorded passes covering the final affected state across skills, reviews, checkpoints and context changes. Repeat only for missing or uncertain coverage, relevant code, input, dependency, configuration, environment or acceptance changes, new failures, or an owner-required fresh run. Phase changes and unrelated documentation or evidence edits preserve coverage. Later failures override earlier passes.
 - Persistent checks need distinct evidenced failure modes. Keep results with their existing owner without a new ledger. Finish once valid evidence shows all required checks passed.

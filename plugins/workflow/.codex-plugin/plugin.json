@@ -1,6 +1,6 @@
 {
   "name": "workflow",
-  "version": "0.1.0+codex.be55a12ac5d314e8",
+  "version": "0.1.0+codex.f7348f17057e5a27",
   "description": "Reusable agent workflow skills maintained from the oh-my-harness repository.",
   "author": {
     "name": "Max"

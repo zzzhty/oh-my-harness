@@ -23,8 +23,8 @@ class MattSkillCleanupTests(unittest.TestCase):
         by_plugin: dict[str, set[str]] = {}
         for source in catalog.sources:
             by_plugin.setdefault(source.plugin, set()).add(source.name)
-        self.assertEqual(len(catalog.sources), 29)
-        self.assertEqual(len(by_plugin["maintenance"]), 4)
+        self.assertEqual(len(catalog.sources), 30)
+        self.assertEqual(len(by_plugin["maintenance"]), 5)
         self.assertEqual(len(by_plugin["workflow"]), 10)
         self.assertEqual(len(by_plugin["mattpocock-skills"]), 15)
         self.assertNotIn("teach", catalog.by_name)
