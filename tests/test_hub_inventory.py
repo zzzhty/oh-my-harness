@@ -39,10 +39,10 @@ class HubInventoryTests(unittest.TestCase):
                 self.assertTrue((source / "NOTICE.md").is_file())
                 self.assertTrue((source / "agents/openai.yaml").is_file())
         self.assertIn("workflow:create-verification-skill", skills)
-        self.assertNotIn("maintenance:test-curation", manifest["runtimeBindings"])
+        self.assertNotIn("maintenance:verification-curation", manifest["runtimeBindings"])
         self.assertEqual(
             {s.name for s in catalog.sources if s.plugin == "maintenance"},
-            {"doc-alignment", "housekeeping", "lessons", "skill-compressor", "test-curation"},
+            {"doc-alignment", "housekeeping", "lessons", "skill-compressor", "verification-curation"},
         )
         self.assertEqual(manifest["historicalIdentities"], {})
         groups = {group["id"]: group for group in manifest["runtimeGroups"]}

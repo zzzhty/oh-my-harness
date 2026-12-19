@@ -1,0 +1,4 @@
+interface:
+  display_name: "Verification Curation"
+  short_description: "Simplify acceptance checks without weakening gates"
+  default_prompt: "Use $verification-curation to review which checks can be removed or combined without changing the acceptance decision."

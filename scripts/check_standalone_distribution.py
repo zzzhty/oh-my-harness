@@ -270,7 +270,7 @@ def main():
         # and explicit-only metadata. Installation does not execute the skill.
         for plugin, task, references in (
             ("workflow", "long-running-task", ("host-handoff.md", "scope-authority.md")),
-            ("maintenance", "test-curation", ("artifact-identity.md",)),
+            ("maintenance", "verification-curation", ("artifact-identity.md",)),
         ):
             for relative in (
                 "SKILL.md",

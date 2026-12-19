@@ -4,7 +4,7 @@ This plugin provides five distinct interactive workflows:
 
 - `doc-alignment`: audit and align current guidance; inventory and curate project archives, including ADRs, within the requested scope.
 - `housekeeping`: inventory and remove disposable workspace artifacts; leave project archives out of its inventory.
-- [`test-curation`](skills/test-curation/SKILL.md): prune obsolete or redundant regression checks while preserving supported contracts and artifact verification boundaries.
+- [`verification-curation`](skills/verification-curation/SKILL.md): simplify tests, CI, PR and release checks without weakening acceptance.
 - `skill-compressor`: reduce instruction size while preserving required behavior.
 - [`lessons`](skills/lessons/SKILL.md) extracts reusable judgments from work experience or lessons from repository mistakes on explicit request. Use `workflow:sop` for repeatable procedures. Requested HTML uses the `summary` format.
 
