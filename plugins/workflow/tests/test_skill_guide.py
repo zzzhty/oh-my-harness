@@ -24,7 +24,7 @@ class SkillGuideTests(unittest.TestCase):
         names = {source.name for source in catalog.sources}
         matt = {source.name for source in catalog.sources if source.plugin == "mattpocock-skills"}
         workflow = {source.name for source in catalog.sources if source.plugin == "workflow"}
-        self.assertEqual(len(names), 29)
+        self.assertEqual(len(names), 30)
         self.assertEqual(len(matt), 15)
         self.assertEqual(len(workflow), 10)
         self.assertNotIn("ask-matt", names)
