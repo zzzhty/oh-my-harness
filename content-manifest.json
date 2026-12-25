@@ -1,0 +1,54 @@
+{
+  "releaseVersion": "0.1.0",
+  "packages": [
+    {
+      "name": "maintenance",
+      "path": "plugins/maintenance",
+      "kind": "skills"
+    },
+    {
+      "name": "engineering",
+      "path": "plugins/engineering",
+      "kind": "skills"
+    },
+    {
+      "name": "workflow",
+      "path": "plugins/workflow",
+      "kind": "skills"
+    }
+  ],
+  "runtimeGroups": [
+    {
+      "id": "maintenance",
+      "imports": [],
+      "minimumPython": [
+        3,
+        11
+      ],
+      "requirementsLock": null
+    },
+    {
+      "id": "workflow",
+      "imports": [],
+      "minimumPython": [
+        3,
+        11
+      ],
+      "requirementsLock": null
+    }
+  ],
+  "runtimeBindings": {
+    "workflow:sop": "workflow",
+    "workflow:summary-in-html": "workflow",
+    "maintenance:doc-alignment": "maintenance"
+  },
+  "schemaVersion": 1,
+  "product": "omh-content",
+  "compositions": {
+    "default": [
+      "maintenance",
+      "engineering",
+      "workflow"
+    ]
+  }
+}

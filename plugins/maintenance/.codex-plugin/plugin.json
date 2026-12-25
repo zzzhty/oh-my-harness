@@ -1,0 +1,25 @@
+{
+  "name": "maintenance",
+  "version": "0.1.0+codex.183e97bfe60a8d21",
+  "description": "Maintain project assets and improve agent guidance.",
+  "author": {
+    "name": "Local developer"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Maintenance",
+    "shortDescription": "Maintain projects and agent guidance.",
+    "longDescription": "Review scope, curate verification, align documentation, clean disposable artifacts, distill lessons, author and evaluate agent instructions, and run session retrospectives.",
+    "developerName": "Local developer",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Review the scope of this change before integration. What can stay isolated or be omitted?",
+      "Review tests and verification steps for redundant checks while preserving required coverage.",
+      "Audit documentation drift, clean disposable artifacts, or compress skill instructions using the appropriate maintenance workflow"
+    ]
+  }
+}

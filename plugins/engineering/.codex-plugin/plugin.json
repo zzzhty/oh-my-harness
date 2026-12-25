@@ -1,0 +1,31 @@
+{
+  "name": "engineering",
+  "version": "0.1.0+codex.cb63d528b98560bc",
+  "description": "Explore problems, design, implement and verify software.",
+  "author": {
+    "name": "Oh My Harness"
+  },
+  "homepage": "https://github.com/zzzhty/oh-my-harness",
+  "repository": "https://github.com/zzzhty/oh-my-harness",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "engineering",
+    "productivity",
+    "codex"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Engineering",
+    "shortDescription": "Explore, design, implement and verify software.",
+    "longDescription": "Engineering skills for problem discovery, requirements, architecture, prototyping, implementation, debugging and verification.",
+    "developerName": "Oh My Harness",
+    "category": "Productivity",
+    "capabilities": [
+      "skills"
+    ],
+    "defaultPrompt": [
+      "Use $workflow:skill-guide to choose a skill, or none."
+    ]
+  }
+}

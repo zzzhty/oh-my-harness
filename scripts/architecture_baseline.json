@@ -1,0 +1,23 @@
+{
+  "notes": "Ratchet, not a waiver. file_lines values are ceilings for Python files already over 500 lines. text_io_utf8 values are the maximum number of locale-dependent text calls allowed in that file. ruff is the exact grandfathered finding multiset. Do not raise an entry to land a new violation.",
+  "file_lines": {
+    "omh/standalone.py": 500,
+    "plugins/maintenance/skills/doc-alignment/scripts/doc_alignment/audit_repo.py": 500,
+    "plugins/workflow/tests/test_ready_checkers.py": 500,
+    "plugins/workflow/tests/test_summary_artifact.py": 500,
+    "scripts/plugin_package_identity.py": 500,
+    "tests/test_standalone.py": 500
+  },
+  "text_io_utf8": {
+    "plugins/maintenance/tests/test_doc_alignment_disclosure.py": 6,
+    "plugins/maintenance/tests/test_doc_audit_entry.py": 3,
+    "plugins/maintenance/tests/test_doc_audit_profiles.py": 1,
+    "plugins/maintenance/tests/test_report_incremental.py": 1,
+    "plugins/workflow/skills/summary-in-html/scripts/collect_summary_inputs.py": 1,
+    "plugins/workflow/tests/test_todo_index.py": 1,
+    "scripts/check_standalone_distribution.py": 5,
+    "tests/test_hub_inventory.py": 1,
+    "tests/test_validate_plugin.py": 1
+  },
+  "ruff": []
+}

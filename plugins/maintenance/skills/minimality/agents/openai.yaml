@@ -1,0 +1,4 @@
+interface:
+  display_name: "Minimality"
+  short_description: "Keep experiments small and review the cost of integration"
+  default_prompt: "Use $minimality to review what this change needs, what can stay isolated, and what we can safely omit. Give recommendations only."

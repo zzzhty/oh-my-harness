@@ -1,0 +1,6 @@
+interface:
+  display_name: "Lessons"
+  short_description: "Extract practical judgments and learn from repository mistakes"
+  default_prompt: "Use $lessons to identify what to repeat or change next time from the evidence in scope."
+policy:
+  allow_implicit_invocation: false

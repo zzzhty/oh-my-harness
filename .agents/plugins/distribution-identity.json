@@ -1,0 +1,30 @@
+{
+  "algorithm": "sha256-canonical-plugin-tree-v1",
+  "bundleIdentity": "sha256:ff38340ef9d63e1fc63a31f7185f3b9c51240c3882fd399ff31b7cd583c29923",
+  "generationLength": 16,
+  "plugins": [
+    {
+      "contentSha256": "cb63d528b98560bc65c42f7e060105357cc5995836c7d109cab5c2eda7a7714b",
+      "generation": "cb63d528b98560bc",
+      "name": "engineering",
+      "version": "0.1.0+codex.cb63d528b98560bc",
+      "versionAuthority": "release"
+    },
+    {
+      "contentSha256": "183e97bfe60a8d213a36bb29d5922fa47ab72443f8e0f72f840b1c0ed21fe386",
+      "generation": "183e97bfe60a8d21",
+      "name": "maintenance",
+      "version": "0.1.0+codex.183e97bfe60a8d21",
+      "versionAuthority": "release"
+    },
+    {
+      "contentSha256": "7813cd9b67ddd4673ee3786f4b48a7b1ee6d2fcc36bd26fe988901b33832b0c3",
+      "generation": "7813cd9b67ddd467",
+      "name": "workflow",
+      "version": "0.1.0+codex.7813cd9b67ddd467",
+      "versionAuthority": "release"
+    }
+  ],
+  "releaseVersion": "0.1.0",
+  "schemaVersion": 1
+}

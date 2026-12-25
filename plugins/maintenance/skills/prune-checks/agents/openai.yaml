@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prune Checks"
+  short_description: "Simplify acceptance checks without weakening gates"
+  default_prompt: "Use $prune-checks to review which checks can be removed or combined without changing the acceptance decision."
