@@ -17,8 +17,8 @@ RECEIPT = ".omh-attribution.json"
 
 
 def add_command(commands, shared_flags, json_flag):
-    parent = commands.add_parser("hook", help="manage optional repository Git hooks")
-    actions = parent.add_subparsers(dest="hook_command", required=True)
+    parent = commands.add_parser("git-hook", help="manage optional repository Git hooks")
+    actions = parent.add_subparsers(dest="git_hook_command", required=True)
     for action in ("install", "status", "uninstall"):
         leaf = actions.add_parser(action)
         shared_flags(leaf)
@@ -40,7 +40,7 @@ def git(repo, *args, missing=False):
 
 def paths(repo):
     if git(repo, "rev-parse", "--is-inside-work-tree") != "true":
-        raise ValueError("Run omh hook in a Git working tree")
+        raise ValueError("Run omh git-hook in a Git working tree")
     directory = git(repo, "rev-parse", "--path-format=absolute", "--git-common-dir")
     return rt.safe_path(Path(directory) / "hooks")
 
@@ -97,7 +97,7 @@ def run(args, source):
     repo = rt.safe_path(args.repo.absolute() if args.repo is not None else Path.cwd())
     directory = paths(repo)
     custom = git(repo, "config", "--get", "core.hooksPath", missing=True)
-    action = args.hook_command
+    action = args.git_hook_command
     if action == "status":
         owned = owned_state(directory)
         states = inspect(directory, owned)

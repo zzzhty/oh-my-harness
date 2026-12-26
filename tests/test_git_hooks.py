@@ -121,7 +121,7 @@ class GitHookTests(unittest.TestCase):
         env = dict(self.env, PYTHONPATH=str(HOOKS.parent))
         result = subprocess.run(
             [sys.executable, "-B", "-m", "omh", "--home", str(self.repo.parent / "omh-state"),
-             "--source", str(HOOKS.parent), "hook", *args, "--json"],
+             "--source", str(HOOKS.parent), "git-hook", *args, "--json"],
             cwd=self.repo, env=env, capture_output=True, encoding="utf-8",
             errors="replace", check=False,
         )

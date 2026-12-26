@@ -351,7 +351,7 @@ def main(argv=None):
             return 1
     try:
         home, source = rt.safe_path(args.home), rt.safe_path(args.source)
-        if args.command == "hook":
+        if args.command == "git-hook":
             return git_hooks.run(args, source)
         if args.command == "self":
             return parameters.run_self(args, home, data, shim_owned, remove_shim, rt.fail)

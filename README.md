@@ -462,7 +462,7 @@ Both `--source` and `--home` can appear before or after the command
 | `omh update` | Update the managed source and installed targets. |
 | `omh uninstall HARNESS` | Remove one harness target. |
 | `omh recover [HARNESS]` | Recover an interrupted target transaction. |
-| `omh hook install/status/uninstall` | Manage optional Git hooks in one repository. |
+| `omh git-hook install/status/uninstall` | Manage optional Git hooks in one repository. |
 | `omh self uninstall` | Remove only the OMH command launcher. |
 
 Global `--source` and `--home` override the source checkout and manager
@@ -479,10 +479,10 @@ not enable them. After updating OMH, run these commands in the target
 repository (Linux, macOS, or Git for Windows):
 
 ```sh
-omh hook status
-omh hook install
-omh hook status --json
-omh hook uninstall
+omh git-hook status
+omh git-hook install
+omh git-hook status --json
+omh git-hook uninstall
 ```
 
 Use `--repo /absolute/path/to/repository` to select a different checkout.
@@ -494,7 +494,7 @@ unowned/modified hook files; it does not change Git configuration or use
 `--force`. Uninstall removes only receipt-owned intact or missing hooks;
 other hooks and sample files remain. Installed copies keep working if OMH
 itself is updated or its launcher is removed. Update them explicitly with
-`omh hook install`.
+`omh git-hook install`.
 
 - `commit-msg` rejects a `Co-authored-by:` line, case-insensitively, without
   rewriting the commit message.
