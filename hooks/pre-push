@@ -1,0 +1,53 @@
+#!/bin/sh
+# Inspect commits newly introduced to the actual push destination.
+set -eu
+
+updates=$(cat)
+push_tips() {
+    while read -r local_ref local_oid remote_ref remote_oid; do
+        [ -n "$local_ref" ] || continue
+        case "$local_oid" in
+            *[!0]*) ;;
+            *) continue ;; # Deletion does not introduce commits.
+        esac
+        git rev-parse --verify "$local_oid^{commit}" || return 1
+    done
+}
+tips=$(printf '%s\n' "$updates" | push_tips)
+[ -n "$tips" ] || exit 0
+
+email=$(git config --get user.email) || {
+    printf '%s\n' 'OMH: Set git config user.email before pushing.' >&2
+    exit 1
+}
+[ -n "$email" ] || exit 1
+
+# Do not trust stale remote-tracking refs to establish published history.
+# Missing local objects are not excluded, so a first push is checked in full.
+remote_refs=$(git ls-remote --refs --heads --tags "$2" </dev/null)
+exclude=$(
+    printf '%s\n' "$remote_refs" |
+    while read -r oid ref; do
+        [ -n "$oid" ] || continue
+        if commit=$(git rev-parse --verify "$oid^{commit}" 2>/dev/null); then
+            printf '^%s\n' "$commit"
+        fi
+    done
+)
+commits=$(printf '%s\n%s\n' "$tips" "$exclude" | git rev-list --stdin)
+
+for commit in $commits; do
+    author=$(git show -s --format=%ae "$commit")
+    if [ "$author" != "$email" ]; then
+        printf 'OMH: commit %s has an author email other than git config user.email.\n' "$commit" >&2
+        exit 1
+    fi
+    message=$(git show -s --format=%B "$commit")
+    if printf '%s\n' "$message" | grep -iE '^[[:space:]]*co-authored-by[[:space:]]*:' >/dev/null; then
+        printf 'OMH: commit %s contains a Co-authored-by trailer.\n' "$commit" >&2
+        exit 1
+    else
+        status=$?
+        [ "$status" -eq 1 ] || exit "$status"
+    fi
+done

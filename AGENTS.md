@@ -9,6 +9,7 @@
 
 ## Conditional Guidance
 
+- Before committing or pushing changes to this repository, follow the commit attribution rule in [global instructions](agents/global-instructions.md). Never add a `Co-authored-by` trailer, even with the configured address.
 - Before renaming, replacing or migrating repository-owned identifiers, paths, fields, events, skills or instruction identities, read `docs/agents/internal-identifier-evolution.md` and classify every scoped match before editing.
 - Follow [upstream selection rules](docs/upstream/mattpocock/AGENTS.md) when editing Matt-derived skills in any functional package.
 

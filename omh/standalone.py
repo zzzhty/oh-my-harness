@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 from . import harness as harness_roots
-from . import inspection, install_options, parameters, shell_path, update
+from . import git_hooks, inspection, install_options, parameters, shell_path, update
 from .launcher import recorded_bin_dir, remove_shim, shim_owned, shim_preflight, write_shim
 from .projection import plan, prepare_runtimes, publish_runtimes
 from .provider import SOURCE, rt
@@ -249,6 +249,7 @@ def build_parser():
         json_flag,
     )
     parameters.add_self(commands, shared_flags, json_flag)
+    git_hooks.add_command(commands, shared_flags, json_flag)
     command(
         "list",
         "list source skills by package or inspect one skill",
@@ -350,6 +351,8 @@ def main(argv=None):
             return 1
     try:
         home, source = rt.safe_path(args.home), rt.safe_path(args.source)
+        if args.command == "git-hook":
+            return git_hooks.run(args, source)
         if args.command == "self":
             return parameters.run_self(args, home, data, shim_owned, remove_shim, rt.fail)
         if args.command == "list":

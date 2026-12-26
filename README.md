@@ -449,6 +449,68 @@ Use `--source /absolute/path` to select a different content checkout.
 Both `--source` and `--home` can appear before or after the command
 ([CLI grammar](docs/adr/0008-standalone-cli-grammar-and-readable-output.md)).
 
+## Command reference
+
+| Command | Scope |
+| --- | --- |
+| `omh list [SKILL]` | Read the source skill catalog. |
+| `omh status [HARNESS]` | Inspect installed harness targets. |
+| `omh plan [HARNESS]` | Preview install, refresh or uninstall. |
+| `omh prepare` | Prepare shared Python runtimes only. |
+| `omh install [HARNESS]` | Install a harness target. |
+| `omh refresh [HARNESS]` | Refresh a target from the current source. |
+| `omh update` | Update the managed source and installed targets. |
+| `omh uninstall HARNESS` | Remove one harness target. |
+| `omh recover [HARNESS]` | Recover an interrupted target transaction. |
+| `omh git-hook install/status/uninstall` | Manage optional Git hooks in one repository. |
+| `omh self uninstall` | Remove only the OMH command launcher. |
+
+Global `--source` and `--home` override the source checkout and manager
+state directory. Use `--json` on commands that expose machine output;
+use `omh <command> --help` for its supported options. Harness options
+(`--harness`, `--skills-root`) do not apply to Git hooks, which use
+`--repo` and otherwise select the current working tree.
+
+## Optional Git attribution hooks
+
+The [hooks](hooks/) are distributed with the OMH source checkout and
+installed explicitly per Git repository; default harness installation does
+not enable them. After updating OMH, run these commands in the target
+repository (Linux, macOS, or Git for Windows):
+
+```sh
+omh git-hook status
+omh git-hook install
+omh git-hook status --json
+omh git-hook uninstall
+```
+
+Use `--repo /absolute/path/to/repository` to select a different checkout.
+Install copies the two executable scripts into Git's common hooks directory
+and records their ownership. Linked worktrees share that directory.
+Re-running install refreshes only intact or missing owned hooks from the
+current OMH source. It refuses an effective custom `core.hooksPath` or
+unowned/modified hook files; it does not change Git configuration or use
+`--force`. Uninstall removes only receipt-owned intact or missing hooks;
+other hooks and sample files remain. Installed copies keep working if OMH
+itself is updated or its launcher is removed. Update them explicitly with
+`omh git-hook install`.
+
+- `commit-msg` rejects a `Co-authored-by:` line, case-insensitively, without
+  rewriting the commit message.
+- `pre-push` inspects every commit newly reachable from the pushed branch or
+  tag relative to the destination's advertised branch/tag history. It rejects
+  co-author trailers and author emails other than the effective
+  `git config user.email`. An existing owner alias with that email is allowed;
+  a GitHub-generated committer is not rejected.
+- A first push to an empty remote checks the entire introduced history.
+  Existing remote history is not rewritten or rechecked; pushing new upstream
+  commits from a fork can legitimately be rejected, so do not enable this
+  strict policy on repositories where external authors are expected.
+- These are local safeguards, not server-side enforcement. Git's
+  `--no-verify`, cloud agents and GitHub web/API commits can bypass them.
+  Git invokes the installed scripts without Python.
+
 ## Versions and validation
 
 [VERSION](VERSION) identifies the source release. See the

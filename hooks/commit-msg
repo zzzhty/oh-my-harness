@@ -1,0 +1,10 @@
+#!/bin/sh
+# Reject attribution trailers rather than silently editing commit messages.
+set -eu
+if grep -iE '^[[:space:]]*co-authored-by[[:space:]]*:' "$1" >/dev/null; then
+    printf '%s\n' 'OMH: Co-authored-by trailers are not allowed.' >&2
+    exit 1
+else
+    status=$?
+    [ "$status" -eq 1 ] || exit "$status"
+fi
