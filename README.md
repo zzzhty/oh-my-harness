@@ -449,6 +449,42 @@ Use `--source /absolute/path` to select a different content checkout.
 Both `--source` and `--home` can appear before or after the command
 ([CLI grammar](docs/adr/0008-standalone-cli-grammar-and-readable-output.md)).
 
+## Optional Git attribution hooks
+
+The shared [hooks](hooks/) are independent of OMH installation and update.
+Enable them only in repositories where you want strict attribution checks.
+Use a stable, trusted checkout of this repository (not a temporary clone):
+
+```sh
+# Inspect the effective hooks path first; preserve existing custom hooks.
+git config --show-origin --get core.hooksPath
+git config --local core.hooksPath /absolute/path/to/oh-my-harness/hooks
+```
+
+On Windows use an absolute path, such as `C:/Projects/oh-my-harness/hooks`,
+with Git for Windows. Inspect existing executable hooks in the default Git
+hooks directory as well before opting in; do not replace another project's
+hook chain. Git itself invokes these POSIX shell scripts. No Python required.
+
+- `commit-msg` rejects a `Co-authored-by:` line, case-insensitively, without
+  rewriting the commit message.
+- `pre-push` inspects every commit newly reachable from the pushed branch or
+  tag relative to the destination's advertised branch/tag history. It rejects
+  co-author trailers and author emails other than the effective
+  `git config user.email`. An existing owner alias with that email is allowed;
+  a GitHub-generated committer is not rejected.
+- A first push to an empty remote checks the entire introduced history.
+  Existing remote history is not rewritten or rechecked; pushing new upstream
+  commits from a fork can legitimately be rejected, so do not enable this
+  strict policy on repositories where external authors are expected.
+- These are local safeguards, not server-side enforcement. Git's
+  `--no-verify`, cloud agents and GitHub web/API commits can bypass them.
+  No installer changes global or local Git configuration.
+
+To undo a new local override when no previous local value existed:
+`git config --local --unset core.hooksPath`. Restore any previous local value
+instead if one existed.
+
 ## Versions and validation
 
 [VERSION](VERSION) identifies the source release. See the
