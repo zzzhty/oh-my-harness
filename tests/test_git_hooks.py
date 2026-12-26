@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -16,7 +17,7 @@ class GitHookTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        root = Path(self.temp.name)
+        root = Path(self.temp.name).resolve()
         self.repo = root / "checkout with spaces"
         self.remote = root / "remote.git"
         self.repo.mkdir()
@@ -115,6 +116,63 @@ class GitHookTests(unittest.TestCase):
         self.commit("chore: invalid", "--author=Agent <agent@example.invalid>")
         self.git("update-ref", "refs/remotes/origin/main", "HEAD")
         self.assertIn("author email", self.push("main", ok=False).stderr)
+
+    def omh(self, *args: str, ok: bool = True) -> subprocess.CompletedProcess[str]:
+        env = dict(self.env, PYTHONPATH=str(HOOKS.parent))
+        result = subprocess.run(
+            [sys.executable, "-B", "-m", "omh", "--home", str(self.repo.parent / "omh-state"),
+             "--source", str(HOOKS.parent), "hook", *args, "--json"],
+            cwd=self.repo, env=env, capture_output=True, encoding="utf-8",
+            errors="replace", check=False,
+        )
+        self.assertEqual(result.returncode == 0, ok, result.stdout + result.stderr)
+        return result
+
+    def test_omh_hook_lifecycle_and_actual_git_calls(self) -> None:
+        self.git("config", "--unset", "core.hooksPath")
+        self.omh("status")
+        self.omh("install")
+        self.omh("install")
+        self.commit("chore: invalid\n\nCo-authored-by: Agent <owner@example.invalid>", ok=False)
+        self.commit("chore: good")
+        self.push("main")
+        self.omh("status")
+        self.omh("uninstall")
+        self.omh("uninstall")
+        self.commit("chore: allowed after uninstall\n\nCo-authored-by: Agent <owner@example.invalid>")
+        self.push("main")
+        self.assertFalse((self.repo.parent / "omh-state").exists())
+
+    def test_omh_status_detects_missing_owned_hooks_and_install_repairs(self) -> None:
+        self.git("config", "--unset", "core.hooksPath")
+        self.omh("install")
+        path = self.repo / ".git/hooks/pre-push"
+        path.unlink()
+        self.omh("status", ok=False)
+        self.omh("install")
+        self.omh("status")
+        self.assertTrue(path.is_file())
+
+    def test_omh_does_not_override_custom_hooks_path(self) -> None:
+        result = self.omh("install", ok=False)
+        self.assertIn("Custom core.hooksPath", result.stderr)
+        self.assertEqual(self.git("config", "--get", "core.hooksPath").stdout.strip(), HOOKS.as_posix())
+        self.assertFalse((self.repo / ".git/hooks/commit-msg").exists())
+
+    def test_omh_protects_unowned_and_modified_hooks(self) -> None:
+        self.git("config", "--unset", "core.hooksPath")
+        path = self.repo / ".git/hooks/commit-msg"
+        path.write_bytes(b"foreign hook")
+        self.omh("install", ok=False)
+        self.omh("uninstall", ok=False)
+        self.assertEqual(path.read_bytes(), b"foreign hook")
+        path.unlink()
+        self.omh("install")
+        path.write_bytes(b"edited hook")
+        self.omh("install", ok=False)
+        self.omh("uninstall", ok=False)
+        self.assertEqual(path.read_bytes(), b"edited hook")
+        self.assertTrue((path.parent / "pre-push").is_file())
 
     def test_missing_identity_fails_closed(self) -> None:
         self.commit("chore: initial commit")

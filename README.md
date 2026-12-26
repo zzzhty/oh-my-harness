@@ -449,22 +449,52 @@ Use `--source /absolute/path` to select a different content checkout.
 Both `--source` and `--home` can appear before or after the command
 ([CLI grammar](docs/adr/0008-standalone-cli-grammar-and-readable-output.md)).
 
+## Command reference
+
+| Command | Scope |
+| --- | --- |
+| `omh list [SKILL]` | Read the source skill catalog. |
+| `omh status [HARNESS]` | Inspect installed harness targets. |
+| `omh plan [HARNESS]` | Preview install, refresh or uninstall. |
+| `omh prepare` | Prepare shared Python runtimes only. |
+| `omh install [HARNESS]` | Install a harness target. |
+| `omh refresh [HARNESS]` | Refresh a target from the current source. |
+| `omh update` | Update the managed source and installed targets. |
+| `omh uninstall HARNESS` | Remove one harness target. |
+| `omh recover [HARNESS]` | Recover an interrupted target transaction. |
+| `omh hook install/status/uninstall` | Manage optional Git hooks in one repository. |
+| `omh self uninstall` | Remove only the OMH command launcher. |
+
+Global `--source` and `--home` override the source checkout and manager
+state directory. Use `--json` on commands that expose machine output;
+use `omh <command> --help` for its supported options. Harness options
+(`--harness`, `--skills-root`) do not apply to Git hooks, which use
+`--repo` and otherwise select the current working tree.
+
 ## Optional Git attribution hooks
 
-The shared [hooks](hooks/) are independent of OMH installation and update.
-Enable them only in repositories where you want strict attribution checks.
-Use a stable, trusted checkout of this repository (not a temporary clone):
+The [hooks](hooks/) are distributed with the OMH source checkout and
+installed explicitly per Git repository; default harness installation does
+not enable them. After updating OMH, run these commands in the target
+repository (Linux, macOS, or Git for Windows):
 
 ```sh
-# Inspect the effective hooks path first; preserve existing custom hooks.
-git config --show-origin --get core.hooksPath
-git config --local core.hooksPath /absolute/path/to/oh-my-harness/hooks
+omh hook status
+omh hook install
+omh hook status --json
+omh hook uninstall
 ```
 
-On Windows use an absolute path, such as `C:/Projects/oh-my-harness/hooks`,
-with Git for Windows. Inspect existing executable hooks in the default Git
-hooks directory as well before opting in; do not replace another project's
-hook chain. Git itself invokes these POSIX shell scripts. No Python required.
+Use `--repo /absolute/path/to/repository` to select a different checkout.
+Install copies the two executable scripts into Git's common hooks directory
+and records their ownership. Linked worktrees share that directory.
+Re-running install refreshes only intact or missing owned hooks from the
+current OMH source. It refuses an effective custom `core.hooksPath` or
+unowned/modified hook files; it does not change Git configuration or use
+`--force`. Uninstall removes only receipt-owned intact or missing hooks;
+other hooks and sample files remain. Installed copies keep working if OMH
+itself is updated or its launcher is removed. Update them explicitly with
+`omh hook install`.
 
 - `commit-msg` rejects a `Co-authored-by:` line, case-insensitively, without
   rewriting the commit message.
@@ -479,11 +509,7 @@ hook chain. Git itself invokes these POSIX shell scripts. No Python required.
   strict policy on repositories where external authors are expected.
 - These are local safeguards, not server-side enforcement. Git's
   `--no-verify`, cloud agents and GitHub web/API commits can bypass them.
-  No installer changes global or local Git configuration.
-
-To undo a new local override when no previous local value existed:
-`git config --local --unset core.hooksPath`. Restore any previous local value
-instead if one existed.
+  Git invokes the installed scripts without Python.
 
 ## Versions and validation
 
