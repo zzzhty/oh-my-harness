@@ -5,7 +5,7 @@ Organize task execution, coordination, reusable procedures and delivery independ
 ## Skills
 
 - `skill-guide`: explicitly choose the smallest useful available skill, or none, after reading that skill's instructions. It does not run the chosen skill. Navigation boundaries adapted from Matt Pocock's `ask-matt` are attributed in [skills/skill-guide/NOTICE.md](skills/skill-guide/NOTICE.md).
-- `orchestrate-subagents`: user-requested subagent supervision using bounded assignments, stop conditions, disjoint write scopes and parent outcome checks. Parallelism alone is not a trigger.
+- `supervise`: outcome-focused phase acceptance and direction correction with independent read-only reviewers; also coordinates explicitly requested subagents with bounded assignments and disjoint write scopes. Hooks are optional.
 - `sop`: standard operating procedures for repeatable manual, agent-executed, or automated workflows with eight core sections: trigger, inputs, execution harness, allowed actions, steps, validation, output contract, and stop conditions. Declared authorized recovery pauses dependent steps until unchanged validation passes; explicit termination, safety and permission stops take priority. Recovery is optional; add further detail only when used.
 - `summary-in-html`: standalone HTML summaries (`summary`) of supplied findings or repository evidence and entry-first source-code walkthroughs (`walkthrough`). Generate image assets only on request.
 
@@ -16,10 +16,12 @@ Organize task execution, coordination, reusable procedures and delivery independ
 
 See [ADR 0011](../../docs/adr/0011-use-native-goals-for-long-running-tasks.md) for the current decision.
 
-- The former `long-running-task` entrypoint is retired. Use direct harness execution or explicitly select its native Goal/background controls. Execution judgment is governed by the [global instructions](../../agents/global-instructions.md#execution-focus); no compatibility alias is installed.
+- The former `long-running-task` and `orchestrate-subagents` entrypoints are retired in favor of native execution and `supervise`. Ordinary execution judgment stays in the [global instructions](../../agents/global-instructions.md#execution-focus); no compatibility aliases are installed. Update external skill references explicitly.
 - Existing project plans and native Goal state stay intact. They are not automatically converted or treated as execution authority.
 - For an OMH-managed target, preview `omh plan --operation refresh` and then use the normal managed refresh for the selected source. It prunes unchanged OMH-owned files outside the selected composition and stops on edited owned files. Manually installed copies and user files outside the receipt are not removed; inspect them separately if duplicate skills appear.
 - For rollback, refresh from the previous compatible source through the same owner, after reviewing the plan. Neither refresh nor rollback updates, resumes, or clears a native Goal.
+
+For the optional Codex-only reminder pilot, see [setup and boundaries](skills/supervise/references/codex-hooks.md). Normal OMH installation does not activate hooks.
 
 ## Helper runtime
 

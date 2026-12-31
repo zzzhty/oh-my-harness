@@ -1,0 +1,4 @@
+interface:
+  display_name: "Supervise"
+  short_description: "Stage acceptance and direction correction"
+  default_prompt: "Use $supervise for outcome-focused stage acceptance, independent read-only review, or user-requested subagents with bounded assignments and prompt-declared permissions."

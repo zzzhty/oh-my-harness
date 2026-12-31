@@ -10,8 +10,8 @@ AGENTS = REPO_ROOT / "AGENTS.md"
 GLOBAL_INSTRUCTIONS = REPO_ROOT / "agents" / "global-instructions.md"
 SUPPORT = REPO_ROOT / "agents" / "operating-principles.md"
 IDENTIFIER_POLICY = REPO_ROOT / "docs" / "agents" / "internal-identifier-evolution.md"
-ORCHESTRATE = WORKFLOW_ROOT / "skills" / "orchestrate-subagents" / "SKILL.md"
-ORCHESTRATE_REFERENCES = ORCHESTRATE.parent / "references"
+SUPERVISE = WORKFLOW_ROOT / "skills" / "supervise" / "SKILL.md"
+SUPERVISE_REFERENCES = SUPERVISE.parent / "references"
 
 
 class InstructionOwnershipTests(unittest.TestCase):
@@ -36,7 +36,7 @@ class InstructionOwnershipTests(unittest.TestCase):
         self.assertIn("Classify every scoped match before editing", identifier_policy)
         self.assertIn("Completion requires every inventoried current consumer", identifier_policy)
         self.assertIn("Reusable workflow behavior", support)
-        self.assertIn("does not invoke `$orchestrate-subagents` by itself", support)
+        self.assertIn("does not invoke `$supervise` by itself", support)
         self.assertIn("it does not install this support note", support)
         self.assertIn("preserve the user-visible local time", support)
         self.assertIn("verify the written automation state", support)
@@ -79,7 +79,7 @@ class InstructionOwnershipTests(unittest.TestCase):
             REPO_ROOT / "README.md",
             REPO_ROOT / "docs" / "codex-agent-support.md",
             REPO_ROOT / "docs" / "todo" / "subagent-orchestration-follow-up.md",
-            ORCHESTRATE,
+            SUPERVISE,
         )
         for path in active_docs:
             text = path.read_text(encoding="utf-8")
@@ -93,12 +93,11 @@ class InstructionOwnershipTests(unittest.TestCase):
                 with self.subTest(path=path, stale=stale):
                     self.assertNotIn(stale, text)
 
-    def test_orchestrate_routes_to_one_task_pattern_owner(self) -> None:
-        skill = ORCHESTRATE.read_text(encoding="utf-8")
-        references = list(ORCHESTRATE_REFERENCES.glob("*.md"))
-        self.assertEqual([path.name for path in references], ["task-patterns.md"])
+    def test_supervise_routes_to_one_task_pattern_owner(self) -> None:
+        skill = SUPERVISE.read_text(encoding="utf-8")
+        self.assertTrue((SUPERVISE_REFERENCES / "task-patterns.md").is_file())
         self.assertIn("references/task-patterns.md", skill)
-        patterns = references[0].read_text(encoding="utf-8")
+        patterns = (SUPERVISE_REFERENCES / "task-patterns.md").read_text(encoding="utf-8")
         for task in (
             "PR or branch review",
             "Debugging triage",
@@ -120,7 +119,7 @@ class InstructionOwnershipTests(unittest.TestCase):
 
     def test_global_authority_and_local_workflow_delta_are_both_reachable(self) -> None:
         global_instructions = GLOBAL_INSTRUCTIONS.read_text(encoding="utf-8")
-        skill = ORCHESTRATE.read_text(encoding="utf-8")
+        skill = SUPERVISE.read_text(encoding="utf-8")
 
         self.assertIn("Use subagents only when", global_instructions)
         self.assertIn("explicitly asks", skill)

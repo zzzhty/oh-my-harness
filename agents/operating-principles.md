@@ -31,16 +31,16 @@ Keep capability, authority, and workflow invocation separate:
 
 - The harness exposes subagent capability.
 - `agents/global-instructions.md` or an active plan authorizes delegation and write scope.
-- `$orchestrate-subagents` defines the detailed workflow only after the user explicitly requests that skill, subagents, parallel agents, or multi-agent delegation.
-- Broad read-only review authorization comes from `agents/global-instructions.md`; it does not invoke `$orchestrate-subagents` by itself.
+- `$supervise` defines the detailed workflow only after the user explicitly requests supervision, stage acceptance, direction correction, subagents, parallel agents, or multi-agent delegation.
+- Broad read-only review authorization comes from `agents/global-instructions.md`; it does not invoke `$supervise` by itself.
 
 For an invoked orchestration workflow, read:
 
 ```text
-plugins/workflow/skills/orchestrate-subagents/SKILL.md
+plugins/workflow/skills/supervise/SKILL.md
 ```
 
-The skill owns slicing, assignment contracts, disjoint write ownership, progress supervision and consolidation; native controls own dispatch and lifecycle. `agents/global-instructions.md` remains the authority for whether delegation or mutation is allowed and for how failures affect integration.
+The skill owns stage review, direction correction, slicing, assignment contracts, disjoint write ownership and consolidation; native controls own dispatch and lifecycle. `agents/global-instructions.md` remains the authority for whether delegation or mutation is allowed and for how failures affect integration.
 
 Assignments inherit the active delegation authority. The invoked orchestration skill owns prompt contents and write isolation; `task_name` is an assignment identifier, not a role or permission.
 

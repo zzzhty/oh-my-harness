@@ -38,13 +38,14 @@ class HubInventoryTests(unittest.TestCase):
             "tdd", "code-review", "blast-radius", "create-verification-skill",
         }
         workflow = {
-            "skill-guide", "triage", "orchestrate-subagents",
+            "skill-guide", "triage", "supervise",
             "sop", "handoff", "summary-in-html",
         }
         self.assertEqual({s.name for s in catalog.sources if s.plugin == "engineering"}, engineering)
         self.assertEqual({s.name for s in catalog.sources if s.plugin == "workflow"}, workflow)
         self.assertNotIn("maintenance:repo-lessons", skills)
         self.assertNotIn("workflow:long-running-task", skills)
+        self.assertNotIn("workflow:orchestrate-subagents", skills)
         self.assertNotIn("workflow:long-running-task", manifest["runtimeBindings"])
         self.assertNotIn("maintenance:skill-maintainer", skills)
         self.assertIn("maintenance:writing-for-agents", skills)

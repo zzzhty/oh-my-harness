@@ -125,13 +125,15 @@ def check_skill_replacement(temp, env, python):
     source = temp / "fixture source"
     shutil.copytree(ROOT, source, ignore=shutil.ignore_patterns(".git", "__pycache__"))
     workflow = source / "plugins/workflow/skills"
-    sample = workflow / "long-running-task"
-    (sample / "references").mkdir(parents=True)
-    (sample / "SKILL.md").write_text(
-        "---\nname: long-running-task\ndescription: Retired skill fixture\n---\n",
-        encoding="utf-8",
-    )
-    (sample / "references/example.md").write_text("Example reference\n", encoding="utf-8")
+    retired = ("long-running-task", "orchestrate-subagents")
+    for name in retired:
+        sample = workflow / name
+        (sample / "references").mkdir(parents=True)
+        (sample / "SKILL.md").write_text(
+            f"---\nname: {name}\ndescription: Retired skill fixture\n---\n",
+            encoding="utf-8",
+        )
+        (sample / "references/example.md").write_text("Example reference\n", encoding="utf-8")
 
     user = temp / "upgrade user"
     user.mkdir()
@@ -149,14 +151,15 @@ def check_skill_replacement(temp, env, python):
     sample_owned = {
         codex / name
         for name in json.loads(receipt_before)["files"]
-        if name.startswith("skills/long-running-task/")
+        if any(name.startswith(f"skills/{skill}/") for skill in retired)
     }
-    assert len(sample_owned) >= 2
+    assert len(sample_owned) >= 4
     # Opaque markers: no Codex process, login, session, or Goal API is used.
     sentinels = (
         codex / "native-goal-state",
         user / "project/existing-goal.md",
         skills / "long-running-task/local-notes.md",
+        skills / "orchestrate-subagents/local-notes.md",
         skills / "manual-local-copy/SKILL.md",
     )
     for path in sentinels:
@@ -175,13 +178,13 @@ def check_skill_replacement(temp, env, python):
     assert all(path.is_file() for path in sample_owned), "plan removed files"
     checked(test_env, "refresh", *args, *runtime_args)
     assert not any(path.exists() for path in sample_owned)
-    assert not sample_skill.exists()
+    assert all(not (skills / name / "SKILL.md").exists() for name in retired)
     assert all(path.read_bytes() == b"user-owned, untouched" for path in sentinels)
     assert checked(test_env, "refresh", *args, *runtime_args)["changed"] == 0
 
     checked(test_env, "refresh", *args, *runtime_args, "--source", source)
     assert all(path.is_file() for path in sample_owned)
-    assert sample_skill.is_file()
+    assert all((skills / name / "SKILL.md").is_file() for name in retired)
     assert all(path.read_bytes() == b"user-owned, untouched" for path in sentinels)
 
 
@@ -263,7 +266,7 @@ def main():
         # Exercise the entry point the caller receives, including linked resources
         # and explicit-only metadata. Installation does not execute the skill.
         for plugin, task, references in (
-            ("workflow", "orchestrate-subagents", ("task-patterns.md",)),
+            ("workflow", "supervise", ("task-patterns.md", "codex-hooks.md", "codex-hooks.json", "codex-hook.py")),
             ("maintenance", "prune-checks", ("artifact-identity.md",)),
         ):
             for relative in (
@@ -276,7 +279,7 @@ def main():
                 source = ROOT / "plugins" / plugin / "skills" / path
                 assert (skills / path).read_bytes() == source.read_bytes()
             assert not (skills / task / "scripts").exists()
-        assert "orchestrate-subagents" in projected and "long-running-task" not in projected
+        assert "supervise" in projected and not {"long-running-task", "orchestrate-subagents"} & projected
         architecture_review = skills / "codebase-design/ARCHITECTURE-REVIEW.md"
         assert "[MIT license](LICENSE)" in architecture_review.read_text(encoding="utf-8")
         upstream_license = (ROOT / "docs/upstream/mattpocock/LICENSE").read_bytes()
@@ -289,7 +292,7 @@ def main():
         instructions = home / ".codex/AGENTS.md"
         assert instructions.read_bytes() == (ROOT / "agents/global-instructions.md").read_bytes()
         assert b"agents/operating-principles.md" not in instructions.read_bytes()
-        assert (skills / "orchestrate-subagents/SKILL.md").is_file()
+        assert (skills / "supervise/SKILL.md").is_file()
         assert "AGENTS.md" in receipt_files
         assert (home / ".codex/.omh-owner.json").is_file()
         assert not (home / ".codex/hooks.json").exists()

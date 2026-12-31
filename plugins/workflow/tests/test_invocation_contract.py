@@ -6,7 +6,7 @@ from pathlib import Path
 
 WORKFLOW_ROOT = Path(__file__).resolve().parents[1]
 REPO_ROOT = WORKFLOW_ROOT.parents[1]
-ORCHESTRATE_ROOT = WORKFLOW_ROOT / "skills" / "orchestrate-subagents"
+SUPERVISE_ROOT = WORKFLOW_ROOT / "skills" / "supervise"
 SUMMARY_ROOT = WORKFLOW_ROOT / "skills" / "summary-in-html"
 SOP_ROOT = WORKFLOW_ROOT / "skills" / "sop"
 OPTIMIZE_PROMPT_ROOT = REPO_ROOT / "plugins/maintenance/skills/optimize-prompt"
@@ -33,20 +33,22 @@ class InvocationContractTests(unittest.TestCase):
         self.assertIn("summaries and source-code walkthroughs", metadata)
         self.assertIn("summary or entry-first source-code walkthrough", metadata)
 
-    def test_orchestrate_trigger_is_scoped_to_user_requested_subagents(self) -> None:
-        description = skill_description(ORCHESTRATE_ROOT / "SKILL.md")
-        metadata = (ORCHESTRATE_ROOT / "agents" / "openai.yaml").read_text(encoding="utf-8")
+    def test_supervise_trigger_is_scoped_to_user_requested_supervision_or_delegation(self) -> None:
+        description = skill_description(SUPERVISE_ROOT / "SKILL.md")
+        metadata = (SUPERVISE_ROOT / "agents" / "openai.yaml").read_text(encoding="utf-8")
 
         self.assertIn("explicitly asks", description)
         self.assertIn("subagents", description)
         self.assertIn("parallel agents", description)
-        self.assertIn("tool availability", description)
+        self.assertIn("tool availability", description.lower())
         self.assertNotIn("PR review", description)
         self.assertNotIn("architecture review", description)
         self.assertNotIn("debugging", description)
         self.assertNotIn("migration", description)
         self.assertNotIn("allow_implicit_invocation: false", metadata)
         self.assertIn("user-requested subagents", metadata)
+        self.assertIn("execution supervision", description)
+        self.assertIn("stage acceptance", description)
         self.assertIn("bounded assignments", metadata)
         self.assertIn("prompt-declared permissions", metadata)
 
@@ -99,7 +101,7 @@ class InvocationContractTests(unittest.TestCase):
         ).read_text(encoding="utf-8")
 
         self.assertIn("active environment or plan authorizes delegation", optimize_prompt)
-        self.assertIn("does not invoke `orchestrate-subagents`", optimize_prompt)
+        self.assertIn("does not invoke `supervise`", optimize_prompt)
         self.assertNotIn("current environment exposes subagent tools", optimize_prompt)
 
     def test_companion_skills_do_not_switch_to_retired_wrapper(self) -> None:
@@ -162,9 +164,9 @@ class InvocationContractTests(unittest.TestCase):
         )
 
         self.assertIn("Broad read-only review requests", global_guidance)
-        self.assertIn("does not invoke `$orchestrate-subagents`", global_guidance)
+        self.assertIn("does not invoke `$supervise`", global_guidance)
         self.assertIn("`agents/global-instructions.md` owns global authority", support_note)
-        self.assertIn("does not invoke `$orchestrate-subagents` by itself", support_note)
+        self.assertIn("does not invoke `$supervise` by itself", support_note)
 
 
 if __name__ == "__main__":

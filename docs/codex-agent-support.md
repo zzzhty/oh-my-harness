@@ -6,7 +6,7 @@ Edit [the Codex support note](../agents/operating-principles.md) in source. OMH 
 
 ## Current Policy
 
-Custom-agent presets are not installed by this support-file path. The `workflow` plugin's `$orchestrate-subagents` skill supervises bounded assignments whose prompts declare read-only permission or an exact disjoint write scope and checks their contribution to the parent outcome. Its invocation and delegation authority remain separate.
+Custom-agent presets are not installed by this support-file path. The `workflow` plugin's `$supervise` skill supervises bounded assignments whose prompts declare read-only permission or an exact disjoint write scope and checks their contribution to the parent outcome. It also provides independent review of consequential milestones when supervision is explicitly requested. Its invocation and delegation authority remain separate. The optional [Codex hook pilot](../plugins/workflow/skills/supervise/references/codex-hooks.md) leaves native hook trust and registration to the user.
 
 ## Future Custom Agents
 

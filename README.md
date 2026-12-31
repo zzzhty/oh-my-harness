@@ -22,7 +22,7 @@ connecting new work to existing code, data or execution paths. A small,
 low-risk experiment can skip the review if it answers a bounded question and
 can be undone independently. Assess larger or uncertain changes even in isolation.
 
-Use native harness execution for sustained work. [Execution focus](agents/global-instructions.md#execution-focus) guides scope and progress in both direct and delegated work. Native Goals, background work and subagent orchestration each require separate authorization ([ADR 0011](docs/adr/0011-use-native-goals-for-long-running-tasks.md)).
+Use native harness execution for sustained work. [Execution focus](agents/global-instructions.md#execution-focus) guides scope and progress in both direct and delegated work. Use [supervise](plugins/workflow/skills/supervise/SKILL.md) for explicitly requested independent stage review and direction correction or delegated work. Native Goals, background work and delegation each require separate authorization ([ADR 0011](docs/adr/0011-use-native-goals-for-long-running-tasks.md)).
 
 ## Standalone installation
 

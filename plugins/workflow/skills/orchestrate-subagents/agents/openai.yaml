@@ -1,4 +1,0 @@
-interface:
-  display_name: "Orchestrate Subagents"
-  short_description: "Supervise user-requested subagents"
-  default_prompt: "Use $orchestrate-subagents to supervise bounded assignments with prompt-declared permissions and verify their contribution to the parent outcome before integration."

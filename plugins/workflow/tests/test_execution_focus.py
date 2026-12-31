@@ -9,10 +9,12 @@ ROOT = Path(__file__).resolve().parents[3]
 class ExecutionFocusContractTests(unittest.TestCase):
     def test_retired_wrapper_has_no_live_entrypoint(self):
         for plugin in ("maintenance", "engineering", "workflow"):
-            self.assertFalse((ROOT / "plugins" / plugin / "skills" / "long-running-task").exists())
+            for retired in ("long-running-task", "orchestrate-subagents"):
+                self.assertFalse((ROOT / "plugins" / plugin / "skills" / retired).exists())
         for path in (ROOT / "plugins").glob("*/skills/*/SKILL.md"):
             with self.subTest(path=path):
-                self.assertNotIn("long-running-task", path.read_text(encoding="utf-8"))
+                for retired in ("long-running-task", "orchestrate-subagents"):
+                    self.assertNotIn(retired, path.read_text(encoding="utf-8"))
 
     def test_current_guide_links_to_global_owner(self):
         instructions = ROOT / "agents/global-instructions.md"

@@ -54,7 +54,7 @@
 
 ## Delegation policy
 
-- Use subagents only when explicitly requested or authorized by the active environment/plan. Broad read-only review requests authorize read-only subagents, not writes; this does not invoke `$orchestrate-subagents`. When explicitly invoked, follow the installed skill and the active harness's native controls.
+- Use subagents only when explicitly requested (including explicit execution supervision) or authorized by the active environment/plan. Broad read-only review requests authorize read-only subagents, not writes; this does not invoke `$supervise`. When explicitly invoked, follow the installed skill and the active harness's native controls.
 - For independent review, research or alternative designs, prefer a fresh subagent context with a self-contained brief and raw evidence. Follow the harness's context controls. Disclose unavailable isolation. This preference neither requires nor authorizes delegation.
 - Assign bounded work with inputs, outputs, and stop conditions. Read-only assignments must state read-only permission and forbid writes; write-capable assignments need disjoint write ownership. Avoid tiny, tightly coupled, or racing assignments.
 - The main agent owns planning, decisions, integration, verification, and conclusions. Subagents report concise evidence, paths, commands, and blockers; route permission blockers to the parent, not independently to the user. Workers cannot extend scope or authorization.

@@ -41,4 +41,4 @@ State the evidence, frozen oracle, selected and materially rejected candidates, 
 
 Stop at a proposal when evidence or an oracle is missing, required review conflicts or is unavailable, mutation is unauthorized, or the candidate weakens correctness, permissions, failure handling, or an owning contract. Use the host's normal execution and existing task record for continuation; native Goal or detached execution requires explicit selection and support.
 
-Evaluator delegation requires that the active environment or plan authorizes delegation and does not invoke `orchestrate-subagents`; use that skill only when the user explicitly requests subagent orchestration.
+Evaluator delegation requires that the active environment or plan authorizes delegation and does not invoke `supervise`; use that skill only when the user explicitly requests execution supervision or subagent orchestration.
