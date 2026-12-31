@@ -40,7 +40,7 @@ For an invoked orchestration workflow, read:
 plugins/workflow/skills/orchestrate-subagents/SKILL.md
 ```
 
-The skill owns branch routing, slicing, assignment contracts, disjoint write ownership, waiting, partial coverage, and consolidation. `agents/global-instructions.md` remains the authority for whether delegation or mutation is allowed and for how failures affect integration.
+The skill owns slicing, assignment contracts, disjoint write ownership, progress supervision and consolidation; native controls own dispatch and lifecycle. `agents/global-instructions.md` remains the authority for whether delegation or mutation is allowed and for how failures affect integration.
 
 Assignments inherit the active delegation authority. The invoked orchestration skill owns prompt contents and write isolation; `task_name` is an assignment identifier, not a role or permission.
 
@@ -48,7 +48,7 @@ Custom-agent presets are not installed. Future requirements belong in `docs/todo
 
 ## Scheduling And Monitoring Boundary
 
-Scheduled or repeated workflows must define the trigger or schedule, exact command or tool, working directory, inputs and output contract, allowed and forbidden actions, report or memory location, validation or freshness checks, and stop condition. For `long-running-task`, the host owns native Goal lifecycle and stops; the task brief does not grant authority.
+Scheduled or repeated workflows must define the trigger or schedule, exact command or tool, working directory, inputs and output contract, allowed and forbidden actions, report or memory location, validation or freshness checks, and stop condition. The host owns native Goal lifecycle and stops; the task brief does not grant authority. See the global execution focus and host status rules.
 
 For wall-clock schedules, preserve the user-visible local time unless the user explicitly requests UTC, and verify the written automation state before reporting the schedule.
 

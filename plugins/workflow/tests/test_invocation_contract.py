@@ -46,8 +46,8 @@ class InvocationContractTests(unittest.TestCase):
         self.assertNotIn("debugging", description)
         self.assertNotIn("migration", description)
         self.assertNotIn("allow_implicit_invocation: false", metadata)
-        self.assertIn("user-requested Codex subagents", metadata)
-        self.assertIn("task_name assignments", metadata)
+        self.assertIn("user-requested subagents", metadata)
+        self.assertIn("bounded assignments", metadata)
         self.assertIn("prompt-declared permissions", metadata)
 
     def test_summary_document_types_have_distinct_authoring_routes(self) -> None:
@@ -102,28 +102,12 @@ class InvocationContractTests(unittest.TestCase):
         self.assertIn("does not invoke `orchestrate-subagents`", optimize_prompt)
         self.assertNotIn("current environment exposes subagent tools", optimize_prompt)
 
-    def test_companion_skills_only_suggest_explicit_long_running_task(self) -> None:
-        for skill_file in (
-            SOP_ROOT / "SKILL.md",
-            OPTIMIZE_PROMPT_ROOT / "SKILL.md",
-        ):
+    def test_companion_skills_do_not_switch_to_retired_wrapper(self) -> None:
+        for skill_file in (SOP_ROOT / "SKILL.md", OPTIMIZE_PROMPT_ROOT / "SKILL.md"):
             with self.subTest(skill_file=skill_file):
                 text = skill_file.read_text(encoding="utf-8")
-                self.assertIn("suggest `long-running-task`", text)
-                self.assertIn("wait for explicit user confirmation", text)
-                self.assertNotIn("Use `long-running-task` when", text)
-                self.assertIn("brief checkpoint to continue across turns", text)
-                self.assertIn("Direct execution is the default", text)
-                self.assertIn(
-                    "native `/goal` only if the user explicitly selects it and the host supports it",
-                    text,
-                )
-                for stale in (
-                    "staged milestones",
-                    "multi-milestone objective",
-                    "close/archive lifecycle",
-                ):
-                    self.assertNotIn(stale, text)
+                self.assertNotIn("long-running-task", text)
+                self.assertIn("native Goal or detached execution requires explicit selection and support", text)
 
     def test_sop_exposes_non_executing_modes_and_scopes_maintenance_to_authoring(self) -> None:
         description = skill_description(SOP_ROOT / "SKILL.md").lower()

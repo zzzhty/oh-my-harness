@@ -8,12 +8,12 @@ installation for drift from one CLI. [Other harnesses](#optional-harnesses) are 
 
 ## What's included
 
-The [default collection](content-manifest.json) contains 31 skills.
+The [default collection](content-manifest.json) contains 30 skills.
 
 | Package | Skills | Examples |
 | --- | ---: | --- |
 | [Maintenance](plugins/maintenance/README.md) | 9 | Maintain project assets, verification and agent guidance. |
-| [Workflow](plugins/workflow/README.md) | 7 | Plan long tasks, coordinate subagents and write operating procedures. |
+| [Workflow](plugins/workflow/README.md) | 6 | Supervise subagents, coordinate delivery and write operating procedures. |
 | [Engineering](plugins/engineering/README.md) | 15 | Explore problems, design, implement and verify software. |
 
 The [global instructions](agents/global-instructions.md#minimality) call for a
@@ -22,10 +22,7 @@ connecting new work to existing code, data or execution paths. A small,
 low-risk experiment can skip the review if it answers a bounded question and
 can be undone independently. Assess larger or uncertain changes even in isolation.
 
-Request [long-running-task](plugins/workflow/skills/long-running-task/SKILL.md)
-for sustained work. It runs directly by default. Native Goals, background work
-and subagent orchestration each require a separate request
-([ADR 0011](docs/adr/0011-use-native-goals-for-long-running-tasks.md)).
+Use native harness execution for sustained work. [Execution focus](agents/global-instructions.md#execution-focus) guides scope and progress in both direct and delegated work. Native Goals, background work and subagent orchestration each require separate authorization ([ADR 0011](docs/adr/0011-use-native-goals-for-long-running-tasks.md)).
 
 ## Standalone installation
 

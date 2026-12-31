@@ -7,7 +7,21 @@
 - Route documentation and archive inventory, decisions and authorized pruning to `doc-alignment`. Use `housekeeping` for disposable workspace cleanup, not to inventory archives. Split mixed requests by object within the same task, preserving scope and authorization.
 - Fix root causes where they belong. Add scope or complexity only for current requirements or reachable correctness evidence.
 - For new commits, the only email allowed in the message (including trailers) or author/committer metadata is the effective `git config user.email` in the target repository. If unset, do not invent a fallback. Never add a `Co-authored-by` trailer, even with the configured address.
-- Use system planning for ordinary complex work. Use `long-running-task` only on explicit request. A native Goal must be explicitly selected and follows the host lifecycle; no workflow grants permissions or overrides host stops.
+- Use native harness planning and execution. Select a native Goal or detached background work only on explicit request; one does not imply the other or delegation. The host owns lifecycle, budgets and hard stops. Do not simulate missing capabilities or reset a Goal for more attempts. Existing plans and task records convey evidence, not authorization.
+
+## Execution focus
+
+- Anchor work to the requested outcome, acceptance criteria and non-goals. The current plan is a means, not the goal; revise it when evidence changes. The latest user direction overrides earlier briefs.
+- At material scope changes, repeated failed attempts, or completion of a meaningful milestone, judge the next action against the remaining outcome or a consequential risk. Prefer the next verifiable increment over polishing an implementation detail. Investigate details only as far as needed for a decision, correctness, safety or acceptance.
+- When successive attempts do not advance the goal, test the assumption behind them, then change approach or report a real blocker. Defer unrelated improvements; do not broaden work merely because a related defect or review suggestion exists.
+- Close when the agreed outcome is verified. Do not add optional work, recurring checkpoints or review gates by default; never weaken required checks or skip a consequential risk to finish.
+
+## Host execution and status
+
+- For authorized background work, use a supported host-native facility with a queryable run identity. A shell process, worker or foreground task is not evidence of detached execution. If Goal and background are both requested, require one supported route for the same Goal, not two jobs. Report unsupported combinations; do not silently switch modes.
+- Keep the existing task reference and meaningful checkpoint when continuation needs it. On ambiguous dispatch, query acceptance before retrying; if unverified, report uncertainty instead of duplicating work.
+- A status request is read-only: query the identified host run or Goal without starting, resuming, pausing or changing it. Distinguish accepted, active, paused, failed, cancelled, unverified and finished states using current host evidence. A dispatch receipt is not proof of execution; terminal success is not verified delivery. For workers, use native status at meaningful checkpoints or on request, not a separate polling loop; distinguish self-reports from observed status.
+- Recheck current authorization before dispatch, scope changes or resumption. Reuse only decisions covering the same target, arguments, working directory, data/destination, effects and conditions. Honor host denials, expiry and revocation; a task record or prior approval cannot extend authority. On a stop request use the supported cancellation within scope and verify the result before reporting cancelled.
 
 ## Minimality
 
@@ -43,7 +57,7 @@
 - Use subagents only when explicitly requested or authorized by the active environment/plan. Broad read-only review requests authorize read-only subagents, not writes; this does not invoke `$orchestrate-subagents`. When explicitly invoked, follow the installed skill and the active harness's native controls.
 - For independent review, research or alternative designs, prefer a fresh subagent context with a self-contained brief and raw evidence. Follow the harness's context controls. Disclose unavailable isolation. This preference neither requires nor authorizes delegation.
 - Assign bounded work with inputs, outputs, and stop conditions. Read-only assignments must state read-only permission and forbid writes; write-capable assignments need disjoint write ownership. Avoid tiny, tightly coupled, or racing assignments.
-- The main agent owns planning, decisions, integration, verification, and conclusions. Subagents report concise evidence, paths, commands, and blockers.
+- The main agent owns planning, decisions, integration, verification, and conclusions. Subagents report concise evidence, paths, commands, and blockers; route permission blockers to the parent, not independently to the user. Workers cannot extend scope or authorization.
 
 ## Subagent failure handling
 

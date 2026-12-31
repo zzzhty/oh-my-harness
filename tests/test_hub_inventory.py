@@ -30,7 +30,7 @@ class HubInventoryTests(unittest.TestCase):
         self.assertEqual({s.name for s in catalog.sources if s.plugin == "maintenance"}, maintenance)
         self.assertEqual(
             Counter(s.plugin for s in catalog.sources),
-            {"maintenance": len(maintenance), "workflow": 7, "engineering": 15},
+            {"maintenance": len(maintenance), "workflow": 6, "engineering": 15},
         )
         engineering = {
             "reframe", "sharpen", "research", "grilling", "grill-with-docs", "to-spec",
@@ -38,13 +38,13 @@ class HubInventoryTests(unittest.TestCase):
             "tdd", "code-review", "blast-radius", "create-verification-skill",
         }
         workflow = {
-            "skill-guide", "triage", "long-running-task", "orchestrate-subagents",
+            "skill-guide", "triage", "orchestrate-subagents",
             "sop", "handoff", "summary-in-html",
         }
         self.assertEqual({s.name for s in catalog.sources if s.plugin == "engineering"}, engineering)
         self.assertEqual({s.name for s in catalog.sources if s.plugin == "workflow"}, workflow)
         self.assertNotIn("maintenance:repo-lessons", skills)
-        self.assertIn("workflow:long-running-task", skills)
+        self.assertNotIn("workflow:long-running-task", skills)
         self.assertNotIn("workflow:long-running-task", manifest["runtimeBindings"])
         self.assertNotIn("maintenance:skill-maintainer", skills)
         self.assertIn("maintenance:writing-for-agents", skills)

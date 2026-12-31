@@ -12,7 +12,7 @@ for terminology. Use this index to find current decisions.
 | Release and rollback | [Versions and validation](../../README.md#versions-and-validation) | [0009 bootstrap](0009-bootstrap-installer-script.md), [0010 venv seeding](0010-venv-seeding-strategy.md) |
 | Runtime and recovery | [Python helpers](../../README.md#python-helpers) | [0003 protocol](0003-independent-distribution-and-shared-runtime.md#runtime-protocol-1), [0003 transactions](0003-independent-distribution-and-shared-runtime.md#persistent-execution-and-transactions) |
 | Package contents | [Versions and validation](../../README.md#versions-and-validation) | [0001 identity](0001-use-content-derived-plugin-distribution-identities.md), [0002 local selection](0002-maintain-a-local-mattpocock-selection.md) |
-| Long tasks | [long-running-task](../../plugins/workflow/skills/long-running-task/SKILL.md) | [0011 native goals](0011-use-native-goals-for-long-running-tasks.md) |
+| Execution focus | [Global instructions](../../agents/global-instructions.md#execution-focus) | [0011 native execution](0011-use-native-goals-for-long-running-tasks.md) |
 | Harness IDs | [OMH ID and accepted inputs](../../README.md#optional-harnesses) | [0013 ID resolution](0013-resolve-harness-ids.md), [0012 Copilot](0012-use-copilot-as-the-harness-id.md) |
 
 See [owner handoff](../../README.md#migrating-a-previously-managed-installation) before switching managers and the [selection rules](../upstream/mattpocock/AGENTS.md) before importing upstream changes. Follow the supported release’s own rollback instructions.

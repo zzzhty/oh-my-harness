@@ -5,7 +5,7 @@ description: Create or revise a reusable Standard Operating Procedure (SOP) for 
 
 # SOP
 
-If the work needs a brief checkpoint to continue across turns, suggest `long-running-task` and wait for explicit user confirmation before switching. Direct execution is the default. Use the host's native `/goal` only if the user explicitly selects it and the host supports it.
+Use the host's normal execution and existing task record for continuation; native Goal or detached execution requires explicit selection and support.
 
 ## Suitability
 
