@@ -266,7 +266,7 @@ def main():
         # Exercise the entry point the caller receives, including linked resources
         # and explicit-only metadata. Installation does not execute the skill.
         for plugin, task, references in (
-            ("workflow", "supervise", ("task-patterns.md", "codex-hooks.md", "codex-hooks.json", "codex-hook.py")),
+            ("workflow", "supervise", ("task-patterns.md",)),
             ("maintenance", "prune-checks", ("artifact-identity.md",)),
         ):
             for relative in (
