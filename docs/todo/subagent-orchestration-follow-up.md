@@ -132,6 +132,50 @@ observed NMD gap, not a claim of improved model behavior. No new
 runner, persistent record format, required hashes or mandatory review
 phase is introduced.
 
+## Condensed Workflow Comparison
+
+On 2027-01-02, two sequential isolated native Codex runs compared OMH
+main `160457c` with the condensed bundle at `7b73520`. Both used
+NMD PR head `814c450`, the same Chinese UI simplification brief,
+public visual references, task budget, Astra medium/standard and
+separate fresh contexts. Neither run showed evidence of loading
+supervise or delegating implementation/review; each used the native
+approval guardian. This compares bundles, not a single skill.
+
+| Common acceptance evidence | Original | Condensed |
+| --- | ---: | ---: |
+| Desktop visible non-whitespace text reduction | 39.6% | 39.4% |
+| 360px visible non-whitespace text reduction | 39.1% | 43.4% |
+| Model execution elapsed (approx.) | 671 s | 559 s |
+| Total tokens, including cache and guardian | 6,257,351 | 4,594,820 |
+| Independent capture scenarios without horizontal overflow | 47/47 | 47/47 |
+
+Both passed their updated browser regressions, Svelte check/build,
+architecture checks and 15 architecture regression tests, whitespace,
+and the independent Rust loopback byte comparison against the actual
+checkout assets. The unchanged baseline browser suite stopped at
+changed automatic-selection presentation assertions in both arms;
+equivalent assertions and interactions were checked in the candidates.
+Native desktop and live network behavior were not exercised. The
+[NMD integration PR](https://github.com/zzzhty/network-monitor-and-diagnostics/pull/1)
+retains B's unknown-state semantics and combines A's failure reason
+labels and collapsible monitoring gaps. This single paired observation
+shows no clear bundle regression on the task; it does not attribute
+token savings or quality to supervise itself.
+
+## Catalog simplification
+
+Apply the same outcome-and-evidence principle to the remaining skill
+entries: remove duplicated guidance, explanatory repetition and
+unnecessary prescribed mechanics while keeping the existing invocation,
+authorization, failure, verification and output contracts. Prefer
+existing executable entry points and reference owners over new
+frameworks, artifacts or steps. Keep already-concise skills unchanged.
+No skill identity, plugin classification, runtime helper, global
+instruction or test gate is changed by this pass. Static checks verify
+the repository and distribution contracts, not behavioral equivalence
+across models or future tasks.
+
 ## Future Scope
 
 - Evaluate evidence-driven increments against the previous selective-review baseline: missing artifacts despite green tests block dependent work; repeated failures prompt premise checks; optional findings do not expand scope; unaffected evidence is reused; consequential judgments receive independent review. For uncertain goals, distinguish valid positive, negative and inconclusive probes from incomplete evidence, and check that final acceptance covers the integrated outcome. Measure overhead before expanding invocation or adding automation. Revisit hooks only with a reliable event and demonstrated added value.

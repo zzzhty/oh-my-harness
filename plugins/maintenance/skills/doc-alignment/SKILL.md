@@ -5,12 +5,12 @@ description: Audit or align documentation, scripts, skills, runbooks, operationa
 
 # Doc Alignment
 
-Keep current guidance, names, references, ownership, navigation, and validation aligned with the current source of truth. Historical material may preserve prior terms, but it must not remain active guidance.
+Align active guidance, identifiers, ownership, navigation and validation to current truth, not history.
 
 ## Contract
 
-1. Identify current truth before proposing or making changes: root instructions, current overview and architecture docs, active plans, runtime guides, scripts, package commands, CI, configs, tests, or explicitly supplied audit reports.
-2. Use the current task and accepted constraints to determine mode and scope. New messages refine that task unless they explicitly pause, replace, or redirect it; do not import unrelated older goals.
+1. Establish truth from owning instructions, docs, plans, code, commands, CI/config/tests or supplied audits.
+2. Use the current task and accepted scope; exclude unrelated prior goals.
 3. Keep current guidance separate from history. Preserve real compatibility identifiers and historical terms only where their role is explicit.
 4. In implementation mode, update every active path people or tools follow, including hidden configuration, resolved repository skill roots, wrappers, package commands, indexes, READMEs, and runbooks.
 5. In report-only and scheduled modes, inventory drift, collect evidence, propose bounded fixes; target repositories remain read-only. The only permitted writes are doc-alignment report or audit checkpoint state allowed by the selected branch under an explicit `--state-dir` / `$DOC_ALIGNMENT_STATE_DIR` or output path.
@@ -31,7 +31,7 @@ Use implementation mode when the user asks to align, update, reorganize, prune, 
 5. For a request to review, create, or prune project archives, own the inventory and disposition under [closure and retention](references/alignment-reference.md#closure-and-retention). Take the scoped request directly, not a prior housekeeping inventory. Apply the current mode and authorization.
 6. Classify drift against current truth, then apply the selected mode's write boundary and report or repair requirements above.
 7. When the request includes reviewing or refining active prose, apply [technical prose alignment](references/alignment-reference.md#technical-prose-alignment) after checking facts against the owning sources. A scheduled audit does not start a prose sweep unless its scope includes one.
-8. Complete any missing required checks and reuse valid results under the global verification policy; re-run only invalidated checks or explicit fresh-run requirements. Report exact failures and partial checks without presenting them as full validation.
+8. Apply the global verification policy: run missing/invalidated owner checks and report exact failures or partial coverage.
 
 ## Completion
 

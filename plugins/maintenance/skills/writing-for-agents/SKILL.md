@@ -9,7 +9,7 @@ Write for observable behavior. State when the instruction applies, what the agen
 
 Put the trigger in the description and the procedure in the body. Point to a reference when a branch is large. A small skill needs no extra file. Each meaning has one home. Another skill may point at that home and keep only its own task-specific steps. A frequently used entrypoint may stay thin when it composes other skills for a real user intent.
 
-A short text is not automatically better. Check triggers, permissions, required actions, acceptance criteria and stop conditions. For each style rule, format, recap or next step, ask what would break without it. Keep explicit user requirements, project conventions and outputs that readers, tools or checks rely on. Drop boilerplate that serves none of them.
+Check triggers, permissions, required actions, acceptance and stops. Ask what breaks without each rule, format or recap. Keep explicit requirements, project conventions and outputs consumed by readers or checks; drop boilerplate.
 
 For invocation metadata, read [SKILL-MECHANICS.md](SKILL-MECHANICS.md). Preserve the existing invocation policy unless the requested change includes it.
 

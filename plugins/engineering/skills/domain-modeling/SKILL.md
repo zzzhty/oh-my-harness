@@ -5,7 +5,7 @@ description: Build and sharpen a project's domain model. Use when discussing cod
 
 # Domain Modeling
 
-Actively build and sharpen the project's domain model as you design. This is the *active* discipline — challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. Merely reading the project's existing domain terminology owner for vocabulary does not activate this skill or authorize documentation changes.
+Challenge terminology and relationships; record settled knowledge only within authorized documentation scope. Reading a glossary for vocabulary does not invoke this skill.
 
 ## File structure
 
@@ -15,21 +15,8 @@ Read [GLOSSARY-FORMAT.md](GLOSSARY-FORMAT.md) when creating or updating terminol
 
 ## During the session
 
-### Challenge against the glossary
-
-When the user uses a term that conflicts with the existing domain terminology owner, call it out immediately. "Your glossary defines 'cancellation' as X, but you seem to mean Y — which is it?"
-
-### Sharpen fuzzy language
-
-When the user uses vague or overloaded terms, propose a precise canonical term. "You're saying 'account' — do you mean the Customer or the User? Those are different things."
-
-### Discuss concrete scenarios
-
-When domain relationships are being discussed, stress-test them with specific scenarios. Invent scenarios that probe edge cases and force the user to be precise about the boundaries between concepts.
-
-### Cross-reference with code
-
-When the user states how something works, check whether the code agrees. If you find a contradiction, surface it: "Your code cancels entire Orders, but you just said partial cancellation is possible — which is right?"
+- Challenge contradictions with the glossary and actual code; ask which behavior is intended.
+- Disambiguate overloaded terms and propose precise names. Test domain boundaries with concrete edge-case scenarios.
 
 ### Update the glossary owner inline
 

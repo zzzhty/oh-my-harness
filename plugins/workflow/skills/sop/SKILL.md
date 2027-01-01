@@ -9,13 +9,13 @@ Use the host's normal execution and existing task record for continuation; nativ
 
 ## Suitability
 
-Leave unresolved operational decisions, such as holiday staffing, with the responsible process owner. Identify the decision needed before proceeding with dependent steps. Use `optimize-prompt` only for redesigning or evaluating prompt or agent behavior.
+Leave unresolved operational decisions with the process owner; stop dependent steps. Use `optimize-prompt` only for prompt/agent behavior redesign or evaluation.
 
 An SOP is ready to author when its trigger, inputs, permissions, steps, outputs, validation, and stop conditions are known. State the execution mode in a short Execution Harness section. Add orchestration, isolation, connector permissions, independent verification, escalation, and writeback only when the procedure uses them; manual procedures need no `Not applicable` inventory.
 
 ## Select The Mode
 
-Match the latest request to the existing procedure before taking action.
+Match the request to the procedure and mode.
 
 - **Create / update:** follow Create Or Update. Authoring does not execute the procedure.
 - **Validate:** run the [document checks](#document-checks) and report results and gaps. Validation alone is read-only. Do not edit the SOP, rehearse or execute its steps, or repair failures.
@@ -27,8 +27,8 @@ Match the latest request to the existing procedure before taking action.
 
 1. Read and apply [SOP maintenance](references/maintenance.md) before writing. Check current sources, classify the procedure, and identify its owner.
 2. Update an existing SOP in place, preserving unrelated content. For a new SOP, copy `templates/sop_template.md` into the owning directory. Use `docs/sop/<sop-slug>.md` only if no owner exists. Keep the normal path clear without exploratory reading. Name required authoritative inputs and link branch-specific details where needed.
-3. Review and prune the draft using the maintenance guidance. Keep execution rules, evidence links, permissions, and recovery conditions current.
-4. Validate the final candidate with the [document checks](#document-checks) and the smallest tests that directly depend on changed content. Check the normal path, affected branches and their references, and evidence traceability. Reuse valid review and checks for the same final state. If later edits change rules, record ownership, evidence meaning, or reader dependencies, re-review and revalidate only the affected scope.
+3. Prune with maintenance guidance; keep rules, evidence, permissions and recovery current.
+4. Run [document checks](#document-checks) and affected tests on the final candidate, including normal/changed branches, references and evidence traceability. Reuse valid results; repeat only for changed rules, ownership, evidence or dependencies.
 
 ## Document Checks
 
@@ -45,7 +45,7 @@ sh "<harness-root>/.omh-runtime/run.sh" workflow "<skill-folder>/scripts/check_s
 2. Before the first action, run `check_sop_ready.py <sop-file>` without `--allow-draft` and confirm the top-level status is `Ready`. If the SOP is `Draft` or the check fails, do not execute it. Report the blocker. Follow Create Or Update only if edits are authorized.
 3. Follow the declared steps and permissions in order, using only available inputs. Keep report-only procedures non-mutating and treat a missing required input as a stop.
 4. Honor user stops, explicit termination, safety, permission boundaries and missing required inputs immediately. For a recoverable validation failure, pause dependent steps and preserve evidence. If authorized diagnosis, repair, or continuation is needed, read [Recovery And Continuation](references/recovery.md) before proceeding. The owning SOP's recovery and retry limits govern; a Draft or report-only SOP gains no mutation authority from this reference. Independent authorized work may continue where dependencies allow.
-5. Report outputs, commands, changed files or artifacts, validation, blockers, and residual risk.
+5. Report outputs, changed artifacts, commands, evidence, blockers and limits.
 
 ## Completion
 

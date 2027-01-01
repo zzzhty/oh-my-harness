@@ -5,10 +5,7 @@ description: Assess whether requirements, features, implementations or acceptanc
 
 # Minimality
 
-Start with what the user needs to achieve or learn. Preserve agreed outcomes.
-A review and all methods it uses stay read-only. During authorized development,
-decide before integration and continue within scope. The audit grants no
-permissions and adds no approval or tracking requirement.
+Preserve the requested outcome. A review and all methods it uses stay read-only. During authorized development decide before integration. The audit adds no permissions, approval or tracking requirement.
 
 ## Choose the scope
 
@@ -27,14 +24,9 @@ for importing a private helper, sharing data, registering the demo behind
 a flag or placing it where it is automatically discovered or published.
 Include changes to defaults, build, release and acceptance paths.
 
-Routine local fixes that leave interactions unchanged need no extra audit.
-Restoring the expected error message is one example. Calling a new fallback
-service on that same error requires an audit before adding the call.
+Routine fixes leaving interactions unchanged need no audit; a new fallback service does.
 
-Only the audit can be skipped. Keep permission, safety and verification
-gates. Never hardcode secrets, host settings or values owned elsewhere.
-Use existing inputs. Real constants and sample data can stay local. Name
-work by purpose instead of draft numbers. Preserve real version contracts.
+Only the audit can be skipped; global permission, safety, verification, configuration and naming rules remain binding.
 
 Before adding or expanding any exact-content check (hash, checksum,
 snapshot, golden file or direct comparison), name its owner and cite an
@@ -43,10 +35,7 @@ The proposal cannot justify itself. State what field or behavior checks
 would miss. Without that basis, check only the required properties, such as
 order and item preservation for the sorting demo.
 
-When exact bytes matter, compare them directly if that meets the contract.
-Use a digest only when required by a contract or consumer, or when it is
-the only trusted expectation. Preserve required checks. A hash cannot
-prove meaning.
+Use direct comparison for exact bytes unless a digest is required or is the only trusted expectation. A hash cannot prove meaning.
 
 ## Audit the affected decision
 
@@ -75,12 +64,7 @@ owner retains it durably and readers and recovery paths still work. If any
 of this is uncertain, including the destination or retention period, defer
 only that removal.
 
-Load only the applicable installed method for requested specialist work.
-Use `prune-checks` for audits of existing checks, `doc-alignment`
-for guidance and archives, and `housekeeping` only for authorized cleanup
-of disposable artifacts. Keep experimental source out of that cleanup.
-If a required method is unavailable, report the blocked step and continue
-independent work.
+Use `prune-checks` for existing checks, `doc-alignment` for guidance/archives and `housekeeping` for authorized disposable cleanup, never experimental source. Report unavailable required methods; continue independent work.
 
 For review, return the decision, evidence, simpler alternative and gaps
 without changing anything. For implementation, verify the affected outcome

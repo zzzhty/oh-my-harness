@@ -5,28 +5,17 @@ description: Review a PR, commit range or work-in-progress changes against repos
 
 # Code Review
 
-Review along two independent axes: **Standards** (the repository's documented rules) and **Spec** (the requested behavior). Keep each axis visible even when findings overlap. Reviewing is read-only; missing tracker configuration does not authorize setup, file changes or external messages.
+Review read-only along two axes: **Standards** (repository rules) and **Spec** (requested behavior). Keep both visible; missing tracker configuration grants no setup or external-write authority.
 
-## Establish the scope
+## Scope and evidence
 
-Use the user's or caller's stated range and task. Resolve refs and record the base, HEAD and working-tree status before reviewing. Infer a base from an identified PR or branch target when unambiguous; ask only when the missing choice changes the review scope.
+- Resolve and record the requested refs, starting commit, HEAD, target/merge-base and worktree status. Use endpoint diff for a commit range and merge-base diff for a PR/branch. Read linked commits for intent; infer the base from an unambiguous target. Ask only if ambiguity changes scope; distinguish an empty diff from invalid refs.
+- For uncommitted or implementation review, inspect committed changes since the task's starting commit, staged and unstaged diffs separately, and relevant untracked files. Do not infer ownership from status or conceal pre-existing changes in a combined diff.
+- Read the request/spec, originating PR/issue and applicable repository rules (including scoped AGENTS, CODING_STANDARDS.md and CONTRIBUTING.md if present). Follow existing tracker instructions; review against the stated request and disclose missing requirements rather than inventing them. Repository rules outrank preferences.
+- Trace changed behavior through actual callers, dependencies and relevant tests. Check missing, incorrect and out-of-scope requirements. Use duplication, misplaced ownership or speculative abstractions as leads; report design smells only with concrete consequences and avoid repeating tooling findings; distinguish documented violations, judgment calls and pre-existing defects.
 
-- **Commit range:** compare the requested endpoints with `git diff <base> <tip>`. For a branch/PR review, resolve its merge-base with the target and compare that base to the branch tip. List relevant commits for intent and linked issues.
-- **Uncommitted work:** inspect `git diff --cached` and `git diff` separately, plus `git ls-files --others --exclude-standard` and relevant untracked contents. `base...HEAD` alone excludes all of these.
-- **Implementation review:** combine the caller's starting commit and change inventory with the current committed, staged, unstaged and untracked changes. Preserve the distinction between this task's work and pre-existing changes; do not infer ownership from status alone.
+Use independent read-only reviewers only when warranted and authorized. Give them exact scope, raw diff/spec/rules and a ban on writes. Collect actual reports; disclose incomplete or unavailable coverage.
 
-A combined diff can help read the net result, but must not conceal staged/unstaged differences. If the scope changes during review, report the coverage boundary. An empty in-scope diff means no changes to review; an invalid ref is a concrete diagnostic.
+## Report
 
-## Gather the requirements
-
-Prefer the user-provided task/spec and originating PR or issue; then inspect linked commit references and relevant repository documents. Follow existing tracker instructions when needed. If no formal spec exists, review against the stated request and disclose missing requirements rather than fabricating them or running setup.
-
-Search for the standards that apply to the changed paths, including scoped AGENTS instructions. Include `CODING_STANDARDS.md` and `CONTRIBUTING.md` when present; pass the applicable sources to each reviewer rather than assuming their context contains them. Repository rules override general design preferences. Use names, duplication, misplaced responsibilities, pass-through layers and speculative abstractions as investigation leads; report a design smell only when a changed path shows a concrete consequence. Do not turn every smell into a mandatory refactor or repeat findings already established by tooling.
-
-## Review and report
-
-For each axis, trace changed behavior through callers, dependencies and relevant tests. Check requirements that are missing, incorrectly implemented or outside the requested scope. Distinguish documented violations from design judgments and pre-existing defects.
-
-Use independent reviewers when the scope warrants it and delegation is authorized. Give each a fixed scope, raw diff/spec/rules, read-only permission and a ban on writes. Collect the actual reviewer reports before aggregating findings; starting a reviewer is not completed review coverage. Report unavailable or incomplete coverage. Small reviews can cover both axes directly.
-
-Merge duplicate findings and rank by impact, retaining their Standards/Spec labels. Each actionable finding names its location, trigger, consequence and supporting requirement or code path. Close with coverage and validation limits for both axes; no findings on one axis does not imply the other passed.
+Deduplicate and rank actionable findings by impact with Standards/Spec labels, location, trigger, consequence and supporting requirement or code path. Report scope changes and validation limits on both axes. No findings on one axis do not clear the other.

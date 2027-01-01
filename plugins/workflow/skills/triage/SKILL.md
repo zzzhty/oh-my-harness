@@ -6,9 +6,9 @@ disable-model-invocation: true
 
 # Triage
 
-Move issues on the project issue tracker through a small state machine of triage roles. Match the requested scope: discovery and assessment stay read-only; labels, comments, closure and repository documents require the corresponding user authorization. Agreement with a recommended outcome (including rejection) is not authorization to change labels, post a comment or brief, close an item, or write local records. Draft or report unapproved actions without applying them; reuse explicit authorization already given for a specific action rather than confirming it twice.
+Discovery and assessment stay read-only; label, comment, closure and repository writes require matching authorization. Agreement with a recommended outcome (including rejection) is not authorization to change labels, post a comment or brief, close an item, or write local records. Draft or report unapproved actions without applying them; reuse explicit authorization already given for a specific action rather than confirming it twice.
 
-If this repo treats external pull requests as a request surface (see the issue-tracker config), triage covers them too: **a PR is an issue with attached code** — same roles, same states, same machine, with a few deltas marked "for a PR" below. Resolve a bare `#42` to an issue or PR per the tracker config.
+Include external PRs when tracker configuration permits; treat an in-scope PR as an issue with a diff. Resolve bare IDs using that configuration.
 
 Every comment or issue posted to the issue tracker during triage **must** start with this disclaimer:
 
@@ -46,12 +46,7 @@ State transitions: an unlabeled issue normally goes to `needs-triage` first; fro
 
 ## Invocation
 
-The maintainer invokes `/triage` and describes what they want in natural language. Interpret the request and act. Examples:
-
-- "Show me anything that needs my attention"
-- "Let's look at #42" (issue or PR)
-- "Move #42 to ready-for-agent"
-- "What's ready for agents to pick up?"
+Follow the maintainer’s requested discovery, item assessment or state transition.
 
 ## Show what needs attention
 
@@ -63,13 +58,13 @@ Query the issue tracker and present three buckets, oldest first:
 
 When PRs are in scope, include external PRs in these buckets and tag each line `[PR]` or `[issue]`. Discovery surfaces only *external* PRs (the tracker config defines who counts as external) — a collaborator's in-flight PR is not triage work. This filter is discovery-only; an explicitly named PR is always triaged regardless of author.
 
-Show counts and a one-line summary per item. Let the maintainer pick.
+Show counts and one-line summaries for selection.
 
 ## Triage a specific issue or PR
 
-1. **Gather context.** Read the full issue or PR (body, comments, labels, author, dates; for a PR, the diff too). Parse prior triage notes to reuse resolved answers. Explore the codebase using its domain glossary and ADRs. Check (a) **possible redundancy** — search for the requested behavior by domain concept and report where you looked; related implementation is only a candidate for verification in step 3 — and (b) **prior rejection** — read `.out-of-scope/*.md` and surface similar requests.
+1. **Gather context.** Read body, comments, labels, author, dates and PR diff; reuse prior answers. Search code/domain terms and ADRs for existing behavior, and `.out-of-scope/*.md` for prior rejection. Related code is only a verification candidate.
 
-2. **Recommend provisionally.** Explain the likely category and state, relevant implementation, and what remains to verify. Use an already supplied direction; ask only when the next mutation needs a missing decision or authorization.
+2. **Recommend provisionally.** State category, state, implementation and evidence gaps. Ask only for a missing decision or authorization.
 
 3. **Verify the claim.** Before grilling or applying an outcome, reproduce bugs from the reporter's steps even when the feature already exists. For a PR, confirm the diff does what it claims; preserve current user work and use an isolated checkout when needed. For possible redundancy, check the full requested observable behavior, including reported failures and edge cases; finding related code alone cannot establish `already implemented`. Use relevant tests or commands within the authorized mode. Report confirmed behavior with evidence, failed checks, or insufficient detail (a strong `needs-info` signal), and revise the recommendation accordingly. Missing verification is not proof of redundancy.
 
@@ -109,4 +104,4 @@ Capture everything resolved during grilling under "established so far" so the wo
 
 ## Resuming a previous session
 
-If prior triage notes exist on the issue or PR, read them, check whether the reporter has answered any outstanding questions, and present an updated picture before continuing. Don't re-ask resolved questions.
+Read prior triage notes and reporter replies; update the picture without re-asking resolved questions.

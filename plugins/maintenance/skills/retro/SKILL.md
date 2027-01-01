@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Session Retrospective
 
-Use this explicit-only entrypoint when the user selects `retro` or asks for a coding-session retrospective. Slow progress, a failed check, task completion, or another skill's recommendation is not an invocation. This is an optional diagnosis, never a required post-task hook or a new gate on the original task's completion.
+Use only on explicit selection/request. Slow progress, a failed check, task completion, or another skill's recommendation is not an invocation. Optional diagnosis, never a required post-task hook or completion gate.
 
 ## Evidence and scope
 
@@ -16,9 +16,9 @@ Do not search private session stores, caches, credentials, unrelated conversatio
 
 ## Find the smallest useful improvement
 
-Compare an evidence-backed no-change outcome with a small set of candidates. Reuse valid tests, reviews, and decisions; do not rerun them merely to conduct a retrospective. Separate observed facts, likely causes, and untested hypotheses. One low-risk inconvenience does not justify a permanent rule; repeated friction or one severe failure may.
+Compare no change with the smallest evidence-backed candidates. Reuse valid tests, reviews, and decisions; do not rerun them merely to conduct a retrospective. Separate observed facts, likely causes, and untested hypotheses. One low-risk inconvenience does not justify a permanent rule; repeated friction or one severe failure may.
 
-Consider only categories supported by the session:
+Consider only evidenced categories:
 
 - Navigation and ownership: was a relevant file or dependency hard to find? Prefer a precise pointer at the existing owner over duplicate instructions or a new document.
 - Automated checks: inspect the repository's existing lint, typecheck, test, and CI definitions before proposing a new check. Distinguish a missing check from one that is unwired, broken, or simply was not run. The absence of a hook or CI job alone is not a defect.
@@ -38,6 +38,6 @@ Return a short, prioritized proposal or an explicit no-change result. For each c
 - The smallest proposed change, its trade-off, and how it could be verified.
 - Any missing evidence, pending validation, and authorization needed for implementation.
 
-Suggest only changes supported by the evidence; do not fill a category quota. Distinguish checks already passed from suggested checks not run. Static inspection is not proof of future agent behavior.
+No category quota. Distinguish completed and proposed checks; static inspection cannot prove future agent behavior.
 
 Stop after the proposal. This skill does not edit source, skills, instructions, hooks, CI, environment settings, or permissions; install software; publish or send information; or create recurring work. Any separately authorized implementation is a separate task boundary. Report the original task's status independently: a completed retrospective does not complete a failed task, and an optional retrospective cannot hold up an otherwise completed task.

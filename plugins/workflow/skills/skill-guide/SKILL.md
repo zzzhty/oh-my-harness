@@ -6,13 +6,13 @@ disable-model-invocation: true
 
 # Skill Guide
 
-Recommend a skill only when its instructions impose a constraint this task needs. Ordinary model ability needs no skill. Say so when that is the case.
+Recommend a skill only for a needed constraint; otherwise recommend no skill.
 
-Take candidates from the catalog the active harness has already exposed. Names and descriptions there are the available inventory. If the harness exposes no catalog, use only an authoritative installed-skill inventory it already provides, and only entries whose instructions you can read. Do not search the web, install skills, or scan unrelated files. A remembered name is not availability. Do not assume every oh-my-harness plugin is installed.
+Take candidates from the catalog the active harness has already exposed. If absent, use only an authoritative installed inventory already supplied and readable. Do not search the web, install or scan unrelated files. Remembered names are not availability.
 
 Prefer oh-my-harness skills from `maintenance`, `workflow`, and `engineering` when the catalog or the skill's own instructions identify that origin. Consider an external skill only when it is already in that inventory and its real instructions can be read; otherwise omit it. If no verified candidate exists, say so.
 
-Use exposed names and descriptions to choose the few candidates that might add a needed constraint. Read those skills' instructions before explaining them, recommending them, or recommending that one be skipped. Do not read the rest. A description is orientation, not the source of truth. When the harness provides `SKILL.md`, that file is the source of truth. Reading does not invoke the skill. If you cannot read a candidate, do not describe or recommend it.
+Use names/descriptions to shortlist; read only shortlisted instructions (the authoritative `SKILL.md` when provided) before recommending, skipping or explaining. Reading does not invoke the skill. Omit unreadable candidates.
 
 Recommend the smallest selection that supplies the missing constraint, normally one skill. Name the constraint. Combine skills only when no single skill supplies every constraint the task needs. These are options, not a sequence.
 
