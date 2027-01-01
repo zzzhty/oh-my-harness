@@ -92,6 +92,46 @@ earlier NMD styling pass had a different objective and is not a control.
 A matched comparison remains necessary for claims about relative quality,
 drift prevention, elapsed time or cost.
 
+## NMD Matched Task Comparison and Check Selection
+
+A second native Codex run used OMH main `160457c` instead of the revised
+bundle at `3f467c2`, from the same NMD base and reference images, model,
+reasoning/tier, time limit and strong task brief. Both were sequential
+single runs; the old bundle was not explicitly invoked with supervise.
+Both produced independently reviewed UI candidates and passed browser
+and isolated Rust serving checks. The prior bundle took 772 seconds
+with three reviewers; the revised bundle took 490 seconds with two.
+The prior bundle passed all 15 architecture regression tests, while the
+revised bundle passed 14. The existing workflow already required the
+missing regression test, independently of the direct architecture
+checker. The prior bundle also caught a delayed configuration read
+overwriting an unsaved edit; its regression failed against the revised
+candidate. The revised candidate is smaller and closer to the reference
+single-column list, but the prior candidate is closer to the reference
+overview composition. Neither run establishes a causal advantage.
+
+Borrow the separation of repository-owned check selection and exact
+evidence identity from [Cookout's check contract](https://github.com/mattpocock/cookout/blob/e0e2e22a/AGENTS.md).
+Do not import its check planner or delivery automation. Make the
+applicable project checks and pending checks explicit in supervision;
+reuse evidence only when applicable to the artifact and inputs.
+
+A small native paired probe on 2027-01-01 compared the previous and
+amended supervise instructions with identical global instructions,
+fresh contexts, model, fixtures and task brief. In the first case the
+checker itself passed but its negative control failed, and a native
+release check was CI-only. Both arms executed and identified the failed
+regression, blocked acceptance, and reported the CI-only check pending.
+In the second case a documentation-only change had a verified runtime
+receipt; both arms ran the docs check, checked the three recorded input
+hashes and reused the runtime pass without rerunning it. Each used one
+fresh independent review. Both passed both frozen decision criteria;
+no incremental benefit was demonstrated in this small probe. Retain
+the explicit contract wording as a localized clarification of the
+observed NMD gap, not a claim of improved model behavior. No new
+runner, persistent record format, required hashes or mandatory review
+phase is introduced.
+
 ## Future Scope
 
 - Evaluate evidence-driven increments against the previous selective-review baseline: missing artifacts despite green tests block dependent work; repeated failures prompt premise checks; optional findings do not expand scope; unaffected evidence is reused; consequential judgments receive independent review. For uncertain goals, distinguish valid positive, negative and inconclusive probes from incomplete evidence, and check that final acceptance covers the integrated outcome. Measure overhead before expanding invocation or adding automation. Revisit hooks only with a reliable event and demonstrated added value.
