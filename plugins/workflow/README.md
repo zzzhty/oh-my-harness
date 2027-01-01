@@ -5,7 +5,7 @@ Organize task execution, coordination, reusable procedures and delivery independ
 ## Skills
 
 - `skill-guide`: explicitly choose the smallest useful available skill, or none, after reading that skill's instructions. It does not run the chosen skill. Navigation boundaries adapted from Matt Pocock's `ask-matt` are attributed in [skills/skill-guide/NOTICE.md](skills/skill-guide/NOTICE.md).
-- `supervise`: outcome-focused phase acceptance and direction correction with independent read-only reviewers; also coordinates explicitly requested subagents with bounded assignments and disjoint write scopes.
+- `supervise`: outcome-focused phase acceptance and direction correction with independent Planner, Monitor and Verifier roles; also coordinates explicitly requested subagents with bounded assignments and disjoint write scopes.
 - `sop`: standard operating procedures for repeatable manual, agent-executed, or automated workflows with eight core sections: trigger, inputs, execution harness, allowed actions, steps, validation, output contract, and stop conditions. Declared authorized recovery pauses dependent steps until unchanged validation passes; explicit termination, safety and permission stops take priority. Recovery is optional; add further detail only when used.
 - `summary-in-html`: standalone HTML summaries (`summary`) of supplied findings or repository evidence and entry-first source-code walkthroughs (`walkthrough`). Generate image assets only on request.
 

@@ -1,6 +1,6 @@
 {
   "algorithm": "sha256-canonical-plugin-tree-v1",
-  "bundleIdentity": "sha256:4bab53eb48a349b1e9e0ad7fb5c5de05664cfaeec9edf2098a0d520a21252e6f",
+  "bundleIdentity": "sha256:8b77397b0521804d2cf1d78ff19f0918a6a536557b280f5a4c507944c8949755",
   "generationLength": 16,
   "plugins": [
     {
@@ -18,10 +18,10 @@
       "versionAuthority": "release"
     },
     {
-      "contentSha256": "fc5a45240b9425bc1a0685c3ed21fe08b2d9f8af769cece96bae8f7b65addf2f",
-      "generation": "fc5a45240b9425bc",
+      "contentSha256": "af7281edd478b1daf77ec9b004334e09a86a4bb547fa907284acc15675903788",
+      "generation": "af7281edd478b1da",
       "name": "workflow",
-      "version": "0.1.0+codex.fc5a45240b9425bc",
+      "version": "0.1.0+codex.af7281edd478b1da",
       "versionAuthority": "release"
     }
   ],

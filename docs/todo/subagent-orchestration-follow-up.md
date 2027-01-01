@@ -44,13 +44,15 @@ these findings. No major architecture drift was observed in any arm;
 the experiment establishes examples of useful acceptance review, not
 proof that supervision prevents drift or reduces elapsed time.
 The sample is small, the extensions were supplementary, and token
-totals are not billing measurements. The final narrowed wording has
-not itself been subjected to another native model trial.
+totals are not billing measurements. The later role-separated wording
+has not itself been subjected to another native model trial.
 
-**Decision:** retain selective, explicitly requested supervision; use
-a fresh reviewer when evidence could change a consequential decision
-or acceptance outcome. Do not review every incremental edit or require
-a fixed quota of reviewers. Keep native controls responsible for
+**Decision:** retain selective, explicitly requested supervision. The
+next revision separates Planner, Monitor and Verifier assignments,
+sharing existing records and criteria agreed before execution. This role
+separation is a design choice to evaluate, not a result established by
+the comparison. Do not review every incremental edit or require a fixed
+quota of reviewers. Keep native controls responsible for
 execution. Withdraw the event-dependent hook prototype: it had no
 observed incremental benefit, and forcing plan-tool calls would add a
 workflow obligation unrelated to the goal. No agent hook is installed.
@@ -58,7 +60,7 @@ This does not change the independent Git attribution hooks.
 
 ## Future Scope
 
-- Evaluate recurring material drift, premature closure, and the incremental cost of reviewers on further representative tasks before broadening invocation or adding automation. Revisit agent hooks only if a reliable native event and measurable added value are demonstrated.
+- Evaluate the role-separated workflow on representative long tasks against the previous selective-review baseline: criteria fixed before work, progress grounded in artifacts, separate acceptance verdicts, correct redirection and completion, and overhead. Evaluate recurring material drift and premature closure before broadening invocation or adding automation. Revisit agent hooks only if a reliable native event and measurable added value are demonstrated.
 - Collect real read-only review runs for broad PR, branch, architecture, skill, prompt, docs, and contract tasks; use the evidence to refine recipes only when a repeated failure or friction pattern exists.
 - Decide whether repeated validated assignment prompts require custom-agent TOML, and document model, sandbox, availability/fallback behavior, write-conflict handling, sync validation, rollback, and parent integration before adding any preset.
 - Mine Superpowers only for targeted workflow ideas such as staged implementer, specification review, and quality review, while preserving `workflow` as the owner and avoiding duplicate orchestration layers.
