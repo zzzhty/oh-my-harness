@@ -44,15 +44,19 @@ these findings. No major architecture drift was observed in any arm;
 the experiment establishes examples of useful acceptance review, not
 proof that supervision prevents drift or reduces elapsed time.
 The sample is small, the extensions were supplementary, and token
-totals are not billing measurements. The later role-separated wording
-has not itself been subjected to another native model trial.
+totals are not billing measurements. The evidence-driven, rolling-acceptance
+wording has not itself been subjected to another native model trial.
 
-**Decision:** retain selective, explicitly requested supervision. The
-next revision separates Planner, Monitor and Verifier assignments,
-sharing existing records and criteria agreed before execution. This role
-separation is a design choice to evaluate, not a result established by
-the comparison. Do not review every incremental edit or require a fixed
-quota of reviewers. Keep native controls responsible for
+**Decision:** retain selective, explicitly requested supervision.
+Advance by evidence from verifiable increments, with current criteria
+agreed before work and future criteria refined when exploration reveals
+new information. The workflow draws on pstack's
+[figure-it-out](https://github.com/cursor/plugins/blob/main/pstack/skills/figure-it-out/SKILL.md)
+and [incremental verification](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md)
+ideas; this is a design refinement, not a result established by the
+comparison. Fixed role assignments have no demonstrated advantage here.
+Do not review every incremental edit or require a fixed quota of
+reviewers. Keep native controls responsible for
 execution. Withdraw the event-dependent hook prototype: it had no
 observed incremental benefit, and forcing plan-tool calls would add a
 workflow obligation unrelated to the goal. No agent hook is installed.
@@ -60,7 +64,7 @@ This does not change the independent Git attribution hooks.
 
 ## Future Scope
 
-- Evaluate the role-separated workflow on representative long tasks against the previous selective-review baseline: criteria fixed before work, progress grounded in artifacts, separate acceptance verdicts, correct redirection and completion, and overhead. Evaluate recurring material drift and premature closure before broadening invocation or adding automation. Revisit agent hooks only if a reliable native event and measurable added value are demonstrated.
+- Evaluate evidence-driven increments against the previous selective-review baseline: missing artifacts despite green tests block dependent work; repeated failures prompt premise checks; optional findings do not expand scope; unaffected evidence is reused; consequential judgments receive independent review. For uncertain goals, distinguish valid positive, negative and inconclusive probes from incomplete evidence, and check that final acceptance covers the integrated outcome. Measure overhead before expanding invocation or adding automation. Revisit hooks only with a reliable event and demonstrated added value.
 - Collect real read-only review runs for broad PR, branch, architecture, skill, prompt, docs, and contract tasks; use the evidence to refine recipes only when a repeated failure or friction pattern exists.
 - Decide whether repeated validated assignment prompts require custom-agent TOML, and document model, sandbox, availability/fallback behavior, write-conflict handling, sync validation, rollback, and parent integration before adding any preset.
 - Mine Superpowers only for targeted workflow ideas such as staged implementer, specification review, and quality review, while preserving `workflow` as the owner and avoiding duplicate orchestration layers.

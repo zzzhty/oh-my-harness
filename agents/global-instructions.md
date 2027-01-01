@@ -12,6 +12,7 @@
 ## Execution focus
 
 - Anchor work to the requested outcome, acceptance criteria and non-goals. The current plan is a means, not the goal; revise it when evidence changes. The latest user direction overrides earlier briefs.
+- In multi-stage work, advance dependent steps only when required artifacts and evidence support the next action. Establish observable criteria for the current increment before work; refine unresolved future criteria from evidence, not to claim premature success.
 - At material scope changes, repeated failed attempts, or completion of a meaningful milestone, judge the next action against the remaining outcome or a consequential risk. Prefer the next verifiable increment over polishing an implementation detail. Investigate details only as far as needed for a decision, correctness, safety or acceptance.
 - When successive attempts do not advance the goal, test the assumption behind them, then change approach or report a real blocker. Defer unrelated improvements; do not broaden work merely because a related defect or review suggestion exists.
 - Close when the agreed outcome is verified. Do not add optional work, recurring checkpoints or review gates by default; never weaken required checks or skip a consequential risk to finish.

@@ -6,7 +6,7 @@ Edit [the Codex support note](../agents/operating-principles.md) in source. OMH 
 
 ## Current Policy
 
-Custom-agent presets are not installed by this support-file path. The `workflow` plugin's `$supervise` skill supervises bounded assignments whose prompts declare read-only permission or an exact disjoint write scope and checks their contribution to the parent outcome. When supervision is explicitly requested, it instantiates independent Planner, Monitor and Verifier assignments through native subagent controls, with shared acceptance criteria and evidence. It does not require persistent agents or fixed document names. Its invocation and delegation authority remain separate. No agent lifecycle hook is distributed; see the [native comparison](todo/subagent-orchestration-follow-up.md#native-comparison).
+Custom-agent presets are not installed by this support-file path. The `workflow` plugin's `$supervise` skill supervises bounded assignments whose prompts declare read-only permission or an exact disjoint write scope and checks their contribution to the parent outcome. When supervision is explicitly requested, it uses verifiable increments and shared acceptance evidence, with independent native subagents for consequential judgments. It does not require fixed roles, persistent agents or fixed document names. Its invocation and delegation authority remain separate. No agent lifecycle hook is distributed; see the [native comparison](todo/subagent-orchestration-follow-up.md#native-comparison).
 
 ## Future Custom Agents
 

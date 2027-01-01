@@ -1,4 +1,4 @@
 interface:
   display_name: "Supervise"
-  short_description: "Independent planning, progress and acceptance"
-  default_prompt: "Use $supervise for outcome-focused supervision with independent Planner, Monitor and Verifier roles, or user-requested subagents with bounded assignments and prompt-declared permissions."
+  short_description: "Evidence-driven delivery and direction correction"
+  default_prompt: "Use $supervise for evidence-driven stage acceptance and independent direction review, or user-requested subagents with bounded assignments and prompt-declared permissions."
