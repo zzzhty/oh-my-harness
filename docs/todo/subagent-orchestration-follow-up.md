@@ -44,8 +44,8 @@ these findings. No major architecture drift was observed in any arm;
 the experiment establishes examples of useful acceptance review, not
 proof that supervision prevents drift or reduces elapsed time.
 The sample is small, the extensions were supplementary, and token
-totals are not billing measurements. The evidence-driven, rolling-acceptance
-wording has not itself been subjected to another native model trial.
+totals are not billing measurements. These comparisons predate the revised
+evidence-driven, rolling-verification wording; see the field observation below.
 
 **Decision:** retain selective, explicitly requested supervision.
 Advance by evidence from verifiable increments, with current criteria
@@ -61,6 +61,36 @@ execution. Withdraw the event-dependent hook prototype: it had no
 observed incremental benefit, and forcing plan-tool calls would add a
 workflow obligation unrelated to the goal. No agent hook is installed.
 This does not change the independent Git attribution hooks.
+
+## NMD Field Observation
+
+On 2027-01-01, an isolated Linux native Codex 0.180.0 run (GPT-6.3 Astra,
+medium reasoning, standard tier) used explicit `$supervise` from
+`3f467c2961ecd34f281ba5153862d71e4eb48b5f` (skill content verified
+byte-for-byte) to redesign the NMD interface against public visual
+references. The task preserved the existing framework, functional and
+permission boundaries, and original behavioral acceptance. It ran for
+approximately 490 seconds with two distinct completed native subagents
+using fresh context. The [resulting NMD PR](https://github.com/zzzhty/network-monitor-and-diagnostics/pull/1)
+contains the candidate and verification summary.
+
+Before refining subsequent pages, the first visual review flagged a green
+proxy icon alongside an explicitly failed path. The parent made the icon
+state-dependent and rechecked the failed-state rendering; the final
+screenshot shows a neutral blue icon and an explicit failure badge.
+A second independent review flagged selected-node color deviation and
+narrow-width wrapping; the parent corrected these and repeated the rendered
+comparison. Final browser and Rust dry-run verification passed, with 47
+synthetic screenshots across themes, pages and widths showing no horizontal
+overflow. Native Tauri window rendering was not tested.
+
+This is an uncontrolled field observation of the revised workflow: it
+shows artifact-based stage decisions and consequential corrections in
+native Codex, not a measured improvement over the earlier workflow.
+The exact reviewer brief wording was not independently inspected. The
+earlier NMD styling pass had a different objective and is not a control.
+A matched comparison remains necessary for claims about relative quality,
+drift prevention, elapsed time or cost.
 
 ## Future Scope
 
