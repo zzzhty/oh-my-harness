@@ -1,0 +1,6 @@
+interface:
+  display_name: "Refine Prompt"
+  short_description: "Clarify or deepen a task prompt"
+  default_prompt: "Use $refine-prompt to clarify or deepen this task without executing or expanding it."
+policy:
+  allow_implicit_invocation: false

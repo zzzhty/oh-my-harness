@@ -6,7 +6,7 @@ from pathlib import Path
 
 WORKFLOW_ROOT = Path(__file__).resolve().parents[1]
 REPO_ROOT = WORKFLOW_ROOT.parents[1]
-ORCHESTRATE_ROOT = WORKFLOW_ROOT / "skills" / "orchestrate-subagents"
+SUPERVISE_ROOT = WORKFLOW_ROOT / "skills" / "supervise"
 SUMMARY_ROOT = WORKFLOW_ROOT / "skills" / "summary-in-html"
 SOP_ROOT = WORKFLOW_ROOT / "skills" / "sop"
 OPTIMIZE_PROMPT_ROOT = REPO_ROOT / "plugins/maintenance/skills/optimize-prompt"
@@ -33,21 +33,23 @@ class InvocationContractTests(unittest.TestCase):
         self.assertIn("summaries and source-code walkthroughs", metadata)
         self.assertIn("summary or entry-first source-code walkthrough", metadata)
 
-    def test_orchestrate_trigger_is_scoped_to_user_requested_subagents(self) -> None:
-        description = skill_description(ORCHESTRATE_ROOT / "SKILL.md")
-        metadata = (ORCHESTRATE_ROOT / "agents" / "openai.yaml").read_text(encoding="utf-8")
+    def test_supervise_trigger_is_scoped_to_user_requested_supervision_or_delegation(self) -> None:
+        description = skill_description(SUPERVISE_ROOT / "SKILL.md")
+        metadata = (SUPERVISE_ROOT / "agents" / "openai.yaml").read_text(encoding="utf-8")
 
         self.assertIn("explicitly asks", description)
         self.assertIn("subagents", description)
         self.assertIn("parallel agents", description)
-        self.assertIn("tool availability", description)
+        self.assertIn("tool availability", description.lower())
         self.assertNotIn("PR review", description)
         self.assertNotIn("architecture review", description)
         self.assertNotIn("debugging", description)
         self.assertNotIn("migration", description)
         self.assertNotIn("allow_implicit_invocation: false", metadata)
-        self.assertIn("user-requested Codex subagents", metadata)
-        self.assertIn("task_name assignments", metadata)
+        self.assertIn("user-requested subagents", metadata)
+        self.assertIn("execution supervision", description)
+        self.assertIn("stage acceptance", description)
+        self.assertIn("bounded assignments", metadata)
         self.assertIn("prompt-declared permissions", metadata)
 
     def test_summary_document_types_have_distinct_authoring_routes(self) -> None:
@@ -99,31 +101,15 @@ class InvocationContractTests(unittest.TestCase):
         ).read_text(encoding="utf-8")
 
         self.assertIn("active environment or plan authorizes delegation", optimize_prompt)
-        self.assertIn("does not invoke `orchestrate-subagents`", optimize_prompt)
+        self.assertIn("does not invoke `supervise`", optimize_prompt)
         self.assertNotIn("current environment exposes subagent tools", optimize_prompt)
 
-    def test_companion_skills_only_suggest_explicit_long_running_task(self) -> None:
-        for skill_file in (
-            SOP_ROOT / "SKILL.md",
-            OPTIMIZE_PROMPT_ROOT / "SKILL.md",
-        ):
+    def test_companion_skills_do_not_switch_to_retired_wrapper(self) -> None:
+        for skill_file in (SOP_ROOT / "SKILL.md", OPTIMIZE_PROMPT_ROOT / "SKILL.md"):
             with self.subTest(skill_file=skill_file):
                 text = skill_file.read_text(encoding="utf-8")
-                self.assertIn("suggest `long-running-task`", text)
-                self.assertIn("wait for explicit user confirmation", text)
-                self.assertNotIn("Use `long-running-task` when", text)
-                self.assertIn("brief checkpoint to continue across turns", text)
-                self.assertIn("Direct execution is the default", text)
-                self.assertIn(
-                    "native `/goal` only if the user explicitly selects it and the host supports it",
-                    text,
-                )
-                for stale in (
-                    "staged milestones",
-                    "multi-milestone objective",
-                    "close/archive lifecycle",
-                ):
-                    self.assertNotIn(stale, text)
+                self.assertNotIn("long-running-task", text)
+                self.assertIn("native Goal or detached execution requires explicit selection and support", text)
 
     def test_sop_exposes_non_executing_modes_and_scopes_maintenance_to_authoring(self) -> None:
         description = skill_description(SOP_ROOT / "SKILL.md").lower()
@@ -178,9 +164,9 @@ class InvocationContractTests(unittest.TestCase):
         )
 
         self.assertIn("Broad read-only review requests", global_guidance)
-        self.assertIn("does not invoke `$orchestrate-subagents`", global_guidance)
+        self.assertIn("does not invoke `$supervise`", global_guidance)
         self.assertIn("`agents/global-instructions.md` owns global authority", support_note)
-        self.assertIn("does not invoke `$orchestrate-subagents` by itself", support_note)
+        self.assertIn("does not invoke `$supervise` by itself", support_note)
 
 
 if __name__ == "__main__":

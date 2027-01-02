@@ -216,18 +216,16 @@ class RepoSkillCatalogTests(unittest.TestCase):
         selected = {
             source.name: source
             for source in catalog.sources
-            if source.name in {"grilling", "grill-with-docs", "domain-modeling", "codebase-design", "implement", "code-review", "tdd", "diagnosing-bugs", "triage", "to-spec", "handoff", "research", "prototype", "writing-for-agents", "retro"}
+            if source.name in {"grilling", "domain-modeling", "codebase-design", "implement", "code-review", "tdd", "diagnosing-bugs", "to-spec", "handoff", "research", "prototype", "writing-for-agents", "retro"}
         }
         self.assertNotIn("resolving-merge-conflicts", selected)
         self.assertNotIn("pr", selected)
         self.assertIn("implement", selected)
         explicit_workflows = {
-            "grill-with-docs",
             "handoff",
             "implement",
             "retro",
             "to-spec",
-            "triage",
         }
         for name, source in selected.items():
             with self.subTest(skill=name):

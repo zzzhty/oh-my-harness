@@ -4,10 +4,9 @@ Understand problems and establish or verify software behavior. These are indepen
 
 ## Discovery and decisions
 
-- `reframe`: clarify a hard-to-name problem.
-- `sharpen`: deepen an already understood task prompt.
+- `refine-prompt`: clarify a problem or deepen a task prompt without executing it.
 - `research`: investigate against primary sources.
-- `grilling` and `grill-with-docs`: challenge decisions; the latter explicitly records confirmed terms and decisions.
+- `grilling`: challenge decisions; record confirmed terms and decisions only when documentation is requested.
 - `to-spec`: produce an implementable specification.
 
 ## Design
@@ -21,8 +20,7 @@ Understand problems and establish or verify software behavior. These are indepen
 - `implement`: implement agreed requirements.
 - `diagnosing-bugs`: evidence-backed diagnosis; the premise check adapts pstack `principle-attack-the-premise` ([notice](skills/diagnosing-bugs/NOTICE.md)) and does not change the skill's invocation policy.
 - `tdd`: explicit test-first development.
-- `code-review`: standards and specification review.
-- `blast-radius`: prove out-of-diff change impact.
+- `code-review`: standards, specification and explicitly requested change-impact review ([notice](skills/code-review/NOTICE.md)).
 - `create-verification-skill`: create and prove project-specific behavior checks.
 
 See [upstream source attribution](../../docs/upstream/mattpocock/README.md). Skill selection is `workflow:skill-guide`; source attribution does not define package membership.

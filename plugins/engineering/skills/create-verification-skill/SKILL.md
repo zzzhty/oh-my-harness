@@ -5,48 +5,48 @@ description: Generate a project-local verification skill that launches the real 
 
 # Create a Verification Skill
 
-Write for an agent unfamiliar with the app. Use the project’s own stack to exercise a real user path.
+Use the project’s own stack to drive a real user path; write for an unfamiliar agent.
 
 ## 1. Interview the repository
 
-Inspect the codebase first. Ask the user only about gaps.
+Inspect first; ask only about unresolved gaps.
 
 - **Surface.** Identify the primary user interface (web, CLI, TUI, desktop, API, mobile or library) and note any others.
-- **Run.** How the app starts locally. Prefer the project's own documented dev command. Note ports, environment variables, seed data, and auth.
-- **Drive.** How an agent can interact programmatically. Prefer a driver the repository already has. Otherwise use a browser automation protocol for a web or desktop UI, an isolated terminal session for a CLI or TUI, or plain HTTP for a service.
-- **Observe.** What evidence can be captured: screenshots, terminal transcripts, response bodies, logs, exit codes, or database state.
-- **Isolate.** Whether two instances can run side by side, including ports, data directories, and profiles. Document isolation limits and avoid disrupting shared sessions.
+- **Run.** Document the native start command, ports, environment, seed data and auth.
+- **Drive.** Reuse the native driver; otherwise use browser automation, an isolated terminal or HTTP as appropriate.
+- **Observe.** Identify observable evidence: screenshots, transcripts, responses, logs, exit codes or state.
+- **Isolate.** Determine separate ports, data and profiles; document isolation limits and protect shared sessions.
 
-If the checkout does not build or start as-is, report the exact failure before generating. Creating or proving a verification skill does not authorize repairing the application, shared configuration, or service. Repair only within the agreed scope. When an irrelevant missing asset blocks startup, such as a static directory the API never serves or a sample config, the generated skill may create it, mark it as verification scaffolding, and remove it during cleanup. Keep scaffolding within the isolated run and do not overwrite existing files.
+Report exact build/start failures. Creating or proving a verification skill does not authorize repairing the application, shared configuration, or service. Only use marked, disposable isolated scaffolding for irrelevant missing startup assets; never overwrite existing files.
 
 ## 2. Choose where the skill is written
 
-Use the target project's existing skill location: the directory its own instructions name, or the single directory that already contains its `SKILL.md` files. If more than one location exists, ask which one to use. If none exists, ask for a directory before writing any file. Do not invent a product-specific default path.
+Use the project-declared or sole existing skill location. If several exist, ask which one to use; if none exists, ask for a directory before writing. Do not invent a product-specific default path.
 
-Create `verify-<slug>/SKILL.md` in that location. `<slug>` is a short name for the app. The frontmatter must include `name: verify-<slug>` and a `description` that names the app, the surface, and when to use the skill.
+Create `verify-<slug>/SKILL.md` with matching `name` and a `description` identifying app, surface and trigger.
 
-Use observed details throughout. Leave no placeholders.
+Use observed details, no placeholders.
 
-- **Launch.** The exact command that starts the app for verification, and how to tell it is ready, such as a log line or a prompt. Launch must reach a usable state from an empty data directory, including migrations and seed data. Check that initialization has finished even if the process responds. Include teardown. For a short-lived CLI or TUI, build or install once and start each drive in its own isolated terminal session.
+- **Launch.** Exact startup, readiness after initialization/migrations/seed, and teardown from an empty data directory. A responsive process alone is insufficient. For a short-lived CLI or TUI, build or install once and start each drive in its own isolated terminal session.
 - **Doctor.** One read-only check that answers whether this instance is worth driving: the process is up, the version or build is the one you started, the port is owned by this run, and auth is valid. Run this first whenever anything looks off.
-- **Drive.** The recipe with real selectors or commands from this repository. Prefer stable handles, such as accessible names, data attributes, prompt strings, and route paths, over coordinates and tab order.
-- **Evidence.** What to capture and where it goes. Exercise the real user path, not an internal setter or a test-only endpoint. Capture the action and the resulting state, not only the final screen. Use test identities where possible and redact credentials, personal data, and sensitive request or response content before retaining or sharing evidence. Verify side effects, such as files written, rows inserted, or messages sent, beside what is visible. Use stand-ins only where a production boundary already isolates an external system. When the safe path is a dry-run or test mode, observe files, network activity, and version-control refs to see what it actually skips. A dry-run can still touch the network or open a window.
-- **Cleanup.** Tear down instances this run created. Stop the processes you started. Do not kill by process name. Cleanup removes instances and scratch state, and it leaves the evidence in the location the skill names.
+- **Drive.** Real commands/selectors; prefer accessible names, data attributes, prompts and routes over coordinates or tab order.
+- **Evidence.** Capture action, resulting state and side effects at a named location. Drive real user paths, not internal setters/test-only endpoints. Use test identities when possible; redact credentials, personal data and sensitive payloads before retention/sharing. Stand-ins require an existing external-system boundary. Verify dry-run effects through files, network activity and refs; dry-run may still contact networks or open windows.
+- **Cleanup.** Remove only this run’s instances and scratch state; stop only processes started by this run, never by name. Preserve named evidence.
 - **Helpers.** Make every bundled script executable and show its command in the skill body.
 
 ## 3. Seed the feature map
 
 Follow [references/feature-map-example/](references/feature-map-example/) to create a `features/README.md` index and one file per identified user-facing feature inside the generated skill. Start with the top three to five from routes, commands, menus, or docs.
 
-Each feature file answers, from the user's point of view, what the feature is, how to reach it, how to drive it, and which observable end state proves it works. Use these four H2 headings, in order: `Sub-features`, `How to get to it (user POV)`, `Driving it with <driver>`, and `Gotchas`. Replace `<driver>` with the name of the driver from the interview. If the seed data lacks a precondition a journey needs, the journey reports a failure and the reason goes in that feature's `Gotchas`. Do not weaken the journey to make it pass. The map is the project's maintained verification source. A proof that drives one convenient entry point is incomplete when the map lists others.
+Each feature file answers, from the user's point of view, what the feature is, how to reach it, how to drive it, and which observable end state proves it works. Use these four H2 headings, in order: `Sub-features`, `How to get to it (user POV)`, `Driving it with <driver>`, and `Gotchas`. Replace `<driver>` with the name of the driver from the interview. Missing seed preconditions fail the journey; record why in `Gotchas`. Never weaken it to pass. The map owns coverage: one convenient entry cannot establish coverage of other mapped paths.
 
 Update the map in place when behavior changes.
 
 ## 4. Prove the generated skill once
 
-Run the generated instructions end to end once: launch, doctor, drive one mapped feature, capture evidence, and clean up. One feature suffices for this initial check. After cleanup, confirm the evidence still exists at the named location. Fix failures in the generated skill within scope; report application or shared-environment failures unless repair is authorized. Run the generated cleanup after every failed attempt so a broken run does not leave processes or ports behind. An unexecuted skill remains a draft.
+Run the generated instructions end to end once: launch, doctor, drive one mapped feature, capture evidence, and clean up. One feature suffices initially. Confirm evidence still exists after cleanup. Fix failures in the generated skill within scope; report application or shared-environment failures unless repair is authorized. Run the generated cleanup after every failed attempt so a broken run does not leave processes or ports behind. An unexecuted skill remains a draft.
 
-If you proved it in a stand-in for the real target, such as a container instead of a fresh machine or a local stack instead of a remote one, list every setup step the stand-in performed that the target will not. Those steps stay unverified until a run on the real target covers them.
+List every stand-in setup step absent on the real target; these remain unverified until exercised there.
 
 ## Report
 

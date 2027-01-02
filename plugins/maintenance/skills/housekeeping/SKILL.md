@@ -21,7 +21,7 @@ For mixed requests, continue the physical cleanup and route the documentation or
 
 ## Workflow
 
-1. Read current truth: root instructions, relevant cleanup guidance, `.gitignore`, manifests, hook configuration, and artifact ownership rules.
+1. Read ownership rules, ignore rules, manifests and relevant hook/cleanup guidance.
 2. Inventory the target. Use the default `git` target kind for a worktree; set `HOUSEKEEPING_TARGET_KIND=cache` only for an already identified non-Git cache root. Git inventory failures remain failures, not evidence of a non-Git target. Supply the known project archive roots (one absolute directory per line, using its repository spelling) in `HOUSEKEEPING_ARCHIVE_ROOTS`. Use repository instructions or an existing scope decision, not directory names or a fresh archive scan. If archive ownership is uncertain, narrow the target to a known disposable scope. The executable block below is for POSIX Bash; on Windows, use native PowerShell commands with the same absolute-path, read-only, exclusion, and symlink-boundary gates:
 
 ```bash
@@ -74,8 +74,8 @@ find "$housekeeping_target" \
   \( -type d \( -name __pycache__ -o -name .pytest_cache \) -print \)
 ```
 
-3. Record the classification and reason for each candidate class.
-4. Remove disposable artifacts with exact paths or tightly bounded patterns. Keep protected state and semantic guidance untouched; identify required approval or the `doc-alignment` handoff.
+3. Classify and justify candidate classes.
+4. Delete only confirmed disposable paths or bounded patterns. Identify protected state and any required approval or `doc-alignment` handoff.
 5. Re-run the relevant physical inventory. Use the owning validator only when the artifact-producing configuration or script changed.
 6. When an artifact-producing configuration, script, tool, or hook recreates disposable noise, repair that production behavior only when the user's mutation scope explicitly includes it; this is code/config behavior, not semantic-guidance alignment. Otherwise report the recreating command and blocker.
 

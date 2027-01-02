@@ -30,32 +30,33 @@ class HubInventoryTests(unittest.TestCase):
         self.assertEqual({s.name for s in catalog.sources if s.plugin == "maintenance"}, maintenance)
         self.assertEqual(
             Counter(s.plugin for s in catalog.sources),
-            {"maintenance": len(maintenance), "workflow": 7, "engineering": 15},
+            {"maintenance": len(maintenance), "workflow": 5, "engineering": 12},
         )
         engineering = {
-            "reframe", "sharpen", "research", "grilling", "grill-with-docs", "to-spec",
+            "refine-prompt", "research", "grilling", "to-spec",
             "domain-modeling", "codebase-design", "prototype", "implement", "diagnosing-bugs",
-            "tdd", "code-review", "blast-radius", "create-verification-skill",
+            "tdd", "code-review", "create-verification-skill",
         }
         workflow = {
-            "skill-guide", "triage", "long-running-task", "orchestrate-subagents",
+            "skill-guide", "supervise",
             "sop", "handoff", "summary-in-html",
         }
         self.assertEqual({s.name for s in catalog.sources if s.plugin == "engineering"}, engineering)
         self.assertEqual({s.name for s in catalog.sources if s.plugin == "workflow"}, workflow)
         self.assertNotIn("maintenance:repo-lessons", skills)
-        self.assertIn("workflow:long-running-task", skills)
+        self.assertNotIn("workflow:long-running-task", skills)
+        self.assertNotIn("workflow:orchestrate-subagents", skills)
         self.assertNotIn("workflow:long-running-task", manifest["runtimeBindings"])
         self.assertNotIn("maintenance:skill-maintainer", skills)
         self.assertIn("maintenance:writing-for-agents", skills)
-        self.assertIn("engineering:blast-radius", skills)
-        for name in ("reframe", "sharpen"):
-            identity = f"engineering:{name}"
-            with self.subTest(skill=identity):
-                source = skills[identity].path
-                self.assertNotIn(identity, manifest["runtimeBindings"])
-                self.assertTrue((source / "NOTICE.md").is_file())
-                self.assertTrue((source / "agents/openai.yaml").is_file())
+        for retired in ("blast-radius", "triage", "reframe", "sharpen", "grill-with-docs"):
+            self.assertNotIn(retired, catalog.by_name)
+            self.assertFalse(any((ROOT / "plugins").glob(f"*/skills/{retired}")))
+        identity = "engineering:refine-prompt"
+        source = skills[identity].path
+        self.assertNotIn(identity, manifest["runtimeBindings"])
+        self.assertTrue((source / "NOTICE.md").is_file())
+        self.assertTrue((source / "agents/openai.yaml").is_file())
         self.assertIn("engineering:create-verification-skill", skills)
         self.assertNotIn("maintenance:prune-checks", manifest["runtimeBindings"])
         self.assertNotIn("historicalIdentities", manifest)

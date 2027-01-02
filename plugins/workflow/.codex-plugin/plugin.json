@@ -1,6 +1,6 @@
 {
   "name": "workflow",
-  "version": "0.1.0+codex.7813cd9b67ddd467",
+  "version": "0.1.0+codex.6ee2151cec8e2b9a",
   "description": "Organize, coordinate and deliver tasks.",
   "author": {
     "name": "Max"
@@ -9,7 +9,7 @@
   "interface": {
     "displayName": "Workflow",
     "shortDescription": "Manage tasks, procedures and handoffs.",
-    "longDescription": "Choose skills, triage issues, manage long-running tasks, coordinate explicitly requested subagents, define SOPs, hand off context and summarize findings.",
+    "longDescription": "Choose skills, supervise milestones and direction, coordinate explicitly requested subagents, define SOPs, hand off context and summarize findings.",
     "developerName": "Max",
     "category": "Productivity",
     "capabilities": [

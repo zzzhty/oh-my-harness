@@ -1,8 +1,6 @@
 # Attribution
 
-Adapted from the upstream four-question prompt rewrite and experiment-versus-preference distinction. This edition preserves execution permissions, keeps experiments conditional, and stops after the rewritten prompt.
-
-Source: [Lauren Tan's pstack `sharpen`](https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/sharpen/SKILL.md), under the MIT License.
+The optional change-impact paragraph adapts Lauren Tan’s pstack [blast-radius](https://github.com/cursor/plugins/tree/main/pstack/skills/blast-radius).
 
 MIT License
 

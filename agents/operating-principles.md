@@ -31,16 +31,16 @@ Keep capability, authority, and workflow invocation separate:
 
 - The harness exposes subagent capability.
 - `agents/global-instructions.md` or an active plan authorizes delegation and write scope.
-- `$orchestrate-subagents` defines the detailed workflow only after the user explicitly requests that skill, subagents, parallel agents, or multi-agent delegation.
-- Broad read-only review authorization comes from `agents/global-instructions.md`; it does not invoke `$orchestrate-subagents` by itself.
+- `$supervise` defines the detailed workflow only after the user explicitly requests supervision, stage acceptance, direction correction, subagents, parallel agents, or multi-agent delegation.
+- Broad read-only review authorization comes from `agents/global-instructions.md`; it does not invoke `$supervise` by itself.
 
 For an invoked orchestration workflow, read:
 
 ```text
-plugins/workflow/skills/orchestrate-subagents/SKILL.md
+plugins/workflow/skills/supervise/SKILL.md
 ```
 
-The skill owns branch routing, slicing, assignment contracts, disjoint write ownership, waiting, partial coverage, and consolidation. `agents/global-instructions.md` remains the authority for whether delegation or mutation is allowed and for how failures affect integration.
+The skill owns stage review, direction correction, slicing, assignment contracts, disjoint write ownership and consolidation; native controls own dispatch and lifecycle. `agents/global-instructions.md` remains the authority for whether delegation or mutation is allowed and for how failures affect integration.
 
 Assignments inherit the active delegation authority. The invoked orchestration skill owns prompt contents and write isolation; `task_name` is an assignment identifier, not a role or permission.
 
@@ -48,7 +48,7 @@ Custom-agent presets are not installed. Future requirements belong in `docs/todo
 
 ## Scheduling And Monitoring Boundary
 
-Scheduled or repeated workflows must define the trigger or schedule, exact command or tool, working directory, inputs and output contract, allowed and forbidden actions, report or memory location, validation or freshness checks, and stop condition. For `long-running-task`, the host owns native Goal lifecycle and stops; the task brief does not grant authority.
+Scheduled or repeated workflows must define the trigger or schedule, exact command or tool, working directory, inputs and output contract, allowed and forbidden actions, report or memory location, validation or freshness checks, and stop condition. The host owns native Goal lifecycle and stops; the task brief does not grant authority. See the global execution focus and host status rules.
 
 For wall-clock schedules, preserve the user-visible local time unless the user explicitly requests UTC, and verify the written automation state before reporting the schedule.
 

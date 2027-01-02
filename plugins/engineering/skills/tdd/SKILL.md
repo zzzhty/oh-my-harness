@@ -5,15 +5,15 @@ description: Test-driven development for implementing features or fixing bugs te
 
 # Test-Driven Development
 
-Use a red → green → refactor loop to implement one behavior at a time. Reuse the project's domain language and existing design/test decisions.
+Red → green → refactor one behavior at a time; reuse domain language and existing test decisions.
 
 Adding tests for already-correct behavior is not by itself TDD. Cover the behavior directly; never break working production code to manufacture a red failure. If a new test finds a real defect, use that observed failure to guide an authorized repair.
 
 ## Choose the behavior and interface
 
-State the behavior the next test will protect. For each proposed seam, give a one-line note on what it catches and what it misses. Prefer an existing interface that exposes it. When that interface or test boundary needs design, load `codebase-design` through the active harness's supported skill-loading mechanism for the shared interface and seam principles. If unavailable, report the dependency and the blocked design step. An internal interface is appropriate when it protects an independent behavior or regression that a higher-level check does not cover.
+State the behavior; prefer an existing interface and name what each proposed seam catches and misses. When that interface or test boundary needs design, load `codebase-design` through the active harness's supported skill-loading mechanism for the shared interface and seam principles. If unavailable, report the dependency and the blocked design step. An internal interface is appropriate when it protects an independent behavior or regression that a higher-level check does not cover.
 
-Reuse already confirmed boundaries. Resolve new product or interface decisions only when they materially affect the task; routine test placement within the agreed design does not require another confirmation.
+Reuse confirmed boundaries. Ask only about material unresolved product/interface decisions.
 
 ## Run the loop
 

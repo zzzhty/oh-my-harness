@@ -1,0 +1,4 @@
+interface:
+  display_name: "Supervise"
+  short_description: "Evidence-driven delivery and direction correction"
+  default_prompt: "Use $supervise for evidence-driven stage acceptance and independent direction review, or user-requested subagents with bounded assignments and prompt-declared permissions."

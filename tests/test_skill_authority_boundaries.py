@@ -14,7 +14,7 @@ BASH = shutil.which("bash")
 
 class SkillAuthorityTests(unittest.TestCase):
     def assert_skill_contains(self, path: str, *phrases: str) -> None:
-        owner = ROOT / "plugins/workflow/skills" if path.split("/")[0] in ("triage", "handoff") else MATT
+        owner = ROOT / "plugins/workflow/skills" if path.split("/")[0] == "handoff" else MATT
         skill = (owner / path).read_text(encoding="utf-8")
         for phrase in phrases:
             with self.subTest(path=path, phrase=phrase):
@@ -42,42 +42,14 @@ class SkillAuthorityTests(unittest.TestCase):
             "report application or shared-environment failures unless repair is authorized", text
         )
 
-    def test_triage_outcome_does_not_authorize_mutations_even_in_references(self) -> None:
-        self.assert_skill_contains(
-            "triage/SKILL.md",
-            "Agreement with a recommended outcome (including rejection) is not authorization",
-            "close an item, or write local records",
-            "options, not a bundled approval",
-        )
-        self.assert_skill_contains(
-            "triage/AGENT-BRIEF.md", "Post it only when posting is authorized"
-        )
-        self.assert_skill_contains(
-            "triage/OUT-OF-SCOPE.md",
-            "A maintainer decision is not consent",
-            "otherwise present it as a proposed next step",
-        )
-
-    def test_spec_and_triage_share_only_the_acceptance_criterion_shape(self) -> None:
+    def test_spec_preserves_verifiable_criteria_and_publication_boundary(self) -> None:
         spec = (MATT / "to-spec/SKILL.md").read_text(encoding="utf-8")
-        brief = (ROOT / "plugins/workflow/skills/triage/AGENT-BRIEF.md").read_text(encoding="utf-8")
         criterion = next(
             line for line in spec.splitlines() if line.startswith("- [ ] **Condition/action:**")
         )
-        self.assertIn(criterion, brief.split("## Template", 1)[1])
         self.assertIn("**Observable result:**", criterion)
         self.assertIn("**Verification:**", criterion)
-        examples = brief.split("## Examples", 1)[1]
-        for line in examples.splitlines():
-            if line.startswith("- [ ] "):
-                self.assertRegex(
-                    line,
-                    r"^- \[ \] \*\*Condition/action:\*\* .+ → \*\*Observable result:\*\* .+ → \*\*Verification:\*\* .+",
-                )
-        self.assertNotIn("AGENT-BRIEF.md", spec)
-        self.assertNotIn("to-spec/", brief)
         self.assertIn("Publish to a tracker only when separately authorized", spec)
-        self.assertIn("Post it only when posting is authorized", brief)
 
     def test_private_artifacts_do_not_default_to_publication(self) -> None:
         self.assert_skill_contains("prototype/SKILL.md", "a format, not permission to share it")

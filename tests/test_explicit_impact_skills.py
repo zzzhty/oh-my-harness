@@ -8,41 +8,39 @@ ROOT = Path(__file__).resolve().parents[1] / "plugins/engineering"
 README = ROOT / "README.md"
 
 
-class BlastRadiusTests(unittest.TestCase):
-    def test_skill_proves_out_of_diff_breakage_without_removed_companions(self) -> None:
-        skill_root = ROOT / "skills" / "blast-radius"
+class ChangeImpactTests(unittest.TestCase):
+    def test_code_review_retains_optional_out_of_diff_evidence(self) -> None:
+        skill_root = ROOT / "skills" / "code-review"
         skill = (skill_root / "SKILL.md").read_text(encoding="utf-8")
-        metadata = (skill_root / "agents" / "openai.yaml").read_text(encoding="utf-8")
         notice = (skill_root / "NOTICE.md").read_text(encoding="utf-8")
-        frontmatter = skill.split("---", 2)[1]
-        body = skill.split("---", 2)[2]
-
-        self.assertIn("explicitly invokes `blast-radius`", skill)
-        self.assertIn("Ordinary review is not a trigger", frontmatter)
-        self.assertIn("engineering:code-review", body)
-        self.assertIn("engineering:research", body)
-        self.assertIn("**What it does.**", body)
-        self.assertIn("**The key fact.**", body)
-        self.assertIn("**Risks.**", body)
-        self.assertIn("**Cleared.**", body)
-        self.assertIn("`file:line`", body)
-        for level in ("**Said.**", "**Cited.**", "**Walked.**", "**Ran.**", "**Reproduced.**"):
-            self.assertIn(level, body)
-        self.assertIn("runs the real code", body)
-        self.assertIn("unproven", body)
-
-        for banned in ("`why`", "`how`", "`arena`", "unslop", ".cursor/", "Cursor"):
-            self.assertNotIn(banned, skill)
-        self.assertNotIn("disable-model-invocation", frontmatter)
-        self.assertIn("allow_implicit_invocation: false", metadata)
-        self.assertIn("$blast-radius", metadata)
+        for phrase in (
+            "explicitly requested change-impact analysis",
+            "beyond the diff",
+            "key safety assumption",
+            "small executable check of the actual interface when authorized",
+            "otherwise report it unproven",
+        ):
+            self.assertIn(phrase, skill)
         self.assertIn("Lauren Tan", notice)
-        self.assertIn("Copyright (c) 2026 Lauren Tan", notice)
-        self.assertIn("`why`", notice)
-        self.assertIn("`how`", notice)
-        self.assertIn("`arena`", notice)
-        self.assertIn("`unslop`", notice)
-        self.assertIn("`blast-radius`", README.read_text(encoding="utf-8"))
+        self.assertIn("MIT License", notice)
+
+    def test_refine_prompt_keeps_both_routes_and_explicit_only(self) -> None:
+        root = ROOT / "skills" / "refine-prompt"
+        skill = (root / "SKILL.md").read_text(encoding="utf-8")
+        metadata = (root / "agents/openai.yaml").read_text(encoding="utf-8")
+        notice = (root / "NOTICE.md").read_text(encoding="utf-8")
+        for phrase in (
+            "disable-model-invocation: true", "Unclear problem", "Clear task",
+            "observable discriminator", "not a solution or specification",
+            "permission limits", "observable success criterion",
+            "only within existing authorization", "Do not execute it",
+            "invoke another skill", "Stop after rewriting",
+        ):
+            self.assertIn(phrase, skill)
+        self.assertIn("allow_implicit_invocation: false", metadata)
+        self.assertIn("$refine-prompt", metadata)
+        for phrase in ("Lauren Tan", "reframe", "sharpen", "MIT License"):
+            self.assertIn(phrase, notice)
 
 
 class CreateVerificationSkillTests(unittest.TestCase):

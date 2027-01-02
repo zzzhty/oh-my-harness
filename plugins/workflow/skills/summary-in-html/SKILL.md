@@ -5,9 +5,7 @@ description: Create a standalone HTML summary of supplied findings, developer re
 
 # Summary In HTML
 
-Prepare one evidence-based document for the requested scope.
-
-Choose one document type:
+Choose one evidence-based document type:
 
 - `summary` (default): summarize supplied material or explain repository ownership, behavior and operations.
 - `walkthrough`: follow real entry points and function handoffs so a developer can take over unfamiliar code.
@@ -30,7 +28,7 @@ For repository summaries and `walkthrough`, read sources without changing them. 
 sh "<harness-root>/.omh-runtime/run.sh" workflow "<skill-folder>/scripts/collect_summary_inputs.py" --root <repo-root> --scope <scope-path> --out <artifact>.inputs.json
 ```
 
-Inspect candidate evidence from source, README/AGENTS files, package configuration, tests, scripts, and nearby docs. Record only the files and source-of-truth status needed to support the requested scope; mode-specific authoring determines later inspection.
+Use source, relevant instructions, configuration, tests and scripts. Record only scoped files and source-of-truth status; later inspection follows document type.
 
 ## Document-Type Routing
 
@@ -57,7 +55,7 @@ sh "<harness-root>/.omh-runtime/run.sh" workflow "<skill-folder>/scripts/check_s
 
 Report the scope, document type, HTML path, supporting assets, evidence paths or commands, validation result, and blind spots.
 
-The result is standalone, source-grounded, and useful without remote fonts or scripts. Reader progress controls are navigation, not verification evidence. Preserve existing artifacts unless replacement was requested; otherwise choose a more specific or versioned filename.
+Produce standalone HTML without remote fonts/scripts. Reader progress is navigation, not proof. Preserve existing artifacts unless replacement is requested.
 
 ## Runtime
 

@@ -10,9 +10,7 @@ decision from equally reliable evidence before the same action?** Keep the
 smallest flow that meets the current acceptance contract. Do not change the
 acceptance criteria, weaken required gates, or treat checks as authorization.
 
-For review only, assess steps 1–3 using existing evidence without making
-changes. Reply with recommendations, supporting evidence and gaps, then stop.
-Apply changes and run step 4 only when asked to apply the cleanup.
+Review stays read-only through steps 1–3; recommend with evidence and gaps. Apply and verify only when authorized.
 
 1. **Establish the current contract.** Scope the pass. Identify what is being
    accepted, by whom or by which gate, and which evidence is required. Read
@@ -46,11 +44,7 @@ Apply changes and run step 4 only when asked to apply the cleanup.
    Do not merge, publish, or change live protection settings to prove it.
    If a required replacement cannot be verified, keep the old check.
 
-For example, two CI jobs that repeat the same lint check on the same
-candidate may share a result if all consumers still receive it before merge.
-A lint job and a human approval are not substitutes. POSIX and PowerShell
-installer tests may share fixtures but still need their own entry points when
-both are supported.
+A lint result cannot substitute for human approval. POSIX and PowerShell tests may share fixtures, not their separate required entry points.
 
 Report which checks you kept, merged, replaced or retired, which check now
 owns the evidence, and any gaps. Update the existing PR or work record only

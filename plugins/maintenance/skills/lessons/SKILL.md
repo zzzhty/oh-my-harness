@@ -12,13 +12,13 @@ Use when the user explicitly invokes `lessons` or explicitly requests this kind 
 - **Work experience.** Identify a decision worth repeating and the conditions that made it work. This includes successful repository work. No repository is required. Use only the supplied account and authorized sources. Do not search other sessions, private records or unrelated workspaces.
 - **Lessons from mistakes.** For an explicit request to distill mistakes in the current repository or prevent recurrence, follow [Repository lessons](references/repository.md) before discovery. Use its evidence, enforcement and reporting rules.
 
-For a mixed request, keep the evidence separate. A work account can help locate a commit. It cannot count as a verified repository occurrence. Apply the repository gate to any new repository-wide rule or automatic check, including changes to agent instructions. A request for lessons alone grants no authority to change rules or add checks.
+For mixed requests, a work account can locate a commit; it cannot count as a verified repository occurrence. Apply the repository gate to any new repository-wide rule or automatic check, including changes to agent instructions. A request for lessons alone grants no authority to change rules or add checks.
 
 ## Extract the judgment
 
 Treat each judgment as optional guidance. Check relevant guidance within scope. If an SOP or check already covers the decision, point to it. When the judgment helps someone choose a procedure, state the condition and link to the applicable SOP or step. A link neither starts the procedure nor changes its requirements. Otherwise explain which signal mattered, what choice it informed, the observed outcome and where the judgment may not apply. Label uncertain explanations as hypotheses. If no evidence supports a useful action, report the gap.
 
-For example, two deployments used the same tag but ran different builds. Comparing the running build IDs exposed the mismatch. When tags can be reused, use the running ID to decide whether a retest covers the fix.
+Example: reusable tags can hide different deployed builds; decide retest coverage from the running build ID.
 
 Leave repeatable steps, permissions, validation and recovery to `workflow:sop`. If the user also requests a procedure, load that method separately and pass the supported decision to the existing procedure owner. Do not duplicate or execute a procedure as part of distillation.
 

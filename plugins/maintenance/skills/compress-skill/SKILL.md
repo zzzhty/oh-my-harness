@@ -5,7 +5,7 @@ description: Compress existing agent skills, plugin guidance and references whil
 
 # Compress Skill
 
-Use this skill for behavior-preserving instruction reduction. Use `maintenance:optimize-prompt` when the requested change intentionally redesigns routing, permissions, safety, failure, or validation behavior. Use `maintenance:writing-for-agents` for authoring or revising agent guidance outside behavior-preserving compression. Deterministic scripts remain out of scope unless the user explicitly includes them.
+For behavior-preserving reduction only. General authoring belongs to `maintenance:writing-for-agents`; intentional redesign to `maintenance:optimize-prompt`. Deterministic scripts stay out of scope unless explicitly included.
 
 ## Core Rule
 
@@ -17,7 +17,7 @@ Invoking this skill authorizes only the read-only semantic comparison needed for
 
 ## Workflow
 
-1. Bound the editable skill metadata, body, references, templates, and helper surfaces. Preserve unrelated dirty work.
+1. Bound metadata, body, references, templates and helpers; preserve unrelated work.
 2. Identify the exact input being compared. Before mutation, ensure a recoverable baseline through Git history, diff, or an authorized bounded copy. Read-only analysis of dirty, untracked, or non-Git inputs may continue without creating a backup; describe the inspected input and leave any untested candidate explicitly unverified.
 3. Inventory the affected trigger/routing branches, permissions, stops, failure handling, validators, and unique edge cases; freeze this affected-meaning inventory as the equivalence oracle.
 4. Compress attention, not meaning:
@@ -27,7 +27,7 @@ Invoking this skill authorizes only the read-only semantic comparison needed for
    - remove duplicated meaning, stale history, motivation, obvious advice, and repeated examples unless one disambiguates behavior;
    - prefer positive target behavior while retaining true destructive, privacy, external-write, and source/cache guardrails.
 5. Validate only the affected surface: skill/frontmatter validation, relative links, owning plugin or domain checks when their contract changed, and `git diff --check -- <changed-paths>`.
-6. Compare the candidate with the baseline and equivalence oracle, fix unintended drift, and repeat only affected checks.
+6. Compare against the equivalence oracle; fix drift and rerun affected checks.
 7. Refresh installed state only when activation is authorized.
 
 ## Completion
