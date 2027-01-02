@@ -190,3 +190,12 @@ across models or future tasks.
 - Adding custom-agent TOML before `task_name` assignments plus prompt-declared permissions prove insufficient in repeated real runs.
 - Expanding read-only review authorization into implicit mutation.
 - Reopening the S1 instruction ownership or entry-interface design without regression evidence.
+
+## Global guidance compression
+
+The subsequent pass compresses always-loaded global instructions and the
+longer triage, verification-skill generation and minimality entries.
+Preserve the existing global and skill ownership, invocation metadata,
+authorization, check and failure contracts, command examples and
+reference paths. No new runtime, check or required workflow. This is
+a source-level reduction, not a new native model comparison.

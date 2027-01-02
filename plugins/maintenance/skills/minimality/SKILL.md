@@ -31,9 +31,7 @@ Only the audit can be skipped; global permission, safety, verification, configur
 Before adding or expanding any exact-content check (hash, checksum,
 snapshot, golden file or direct comparison), name its owner and cite an
 existing exact-byte contract, an explicit user request or an evidenced gap.
-The proposal cannot justify itself. State what field or behavior checks
-would miss. Without that basis, check only the required properties, such as
-order and item preservation for the sorting demo.
+State what field or behavior checks would miss; otherwise check only required properties. The proposal cannot justify itself.
 
 Use direct comparison for exact bytes unless a digest is required or is the only trusted expectation. A hash cannot prove meaning.
 
@@ -57,12 +55,7 @@ Remove an item only with clear ownership and authorization, after showing
 its purpose ended or a verified alternative covers it without loss to
 consumers. Reassess the remaining set after each proposed cut.
 
-Before pruning or classifying anything as disposable, check direct readers,
-incoming links and anchors (including published ones), rollback dependencies
-and required evidence. Leave unique evidence in place unless an authorized
-owner retains it durably and readers and recovery paths still work. If any
-of this is uncertain, including the destination or retention period, defer
-only that removal.
+Apply global pruning/retention rules to direct readers, incoming links/anchors (including published ones), recovery and unique evidence. Retain uncertain items; defer only the affected removal.
 
 Use `prune-checks` for existing checks, `doc-alignment` for guidance/archives and `housekeeping` for authorized disposable cleanup, never experimental source. Report unavailable required methods; continue independent work.
 

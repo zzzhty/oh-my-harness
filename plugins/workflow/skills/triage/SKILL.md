@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Triage
 
-Discovery and assessment stay read-only; label, comment, closure and repository writes require matching authorization. Agreement with a recommended outcome (including rejection) is not authorization to change labels, post a comment or brief, close an item, or write local records. Draft or report unapproved actions without applying them; reuse explicit authorization already given for a specific action rather than confirming it twice.
+Discovery and assessment are read-only. Agreement with a recommended outcome (including rejection) is not authorization to label, post comments/briefs, close an item, or write local records. Each requires matching permission. Draft unapproved actions; reuse existing specific approval.
 
 Include external PRs when tracker configuration permits; treat an in-scope PR as an issue with a diff. Resolve bare IDs using that configuration.
 
@@ -38,11 +38,11 @@ Five **state** roles:
 
 For a PR, the same states read against the attached code: `ready-for-agent` means a brief is attached and an agent should take the next step on the diff; `ready-for-human` means it's ready for a human to merge.
 
-Every triaged issue should carry exactly one category role and one state role. If state roles conflict, flag the ambiguity before changing state; read-only investigation can continue.
+Use exactly one category and one state. Flag conflicting states before mutation; continue read-only investigation.
 
-These are canonical role names — the actual label strings used in the issue tracker may differ. Use the existing mapping. If it is missing, assess against the available facts and identify the configuration needed before applying labels; setup is a separate requested action.
+Resolve canonical roles through the existing tracker mapping. If missing, assess and report configuration needs; setup requires a separate request.
 
-State transitions: an unlabeled issue normally goes to `needs-triage` first; from there it moves to `needs-info`, `ready-for-agent`, `ready-for-human`, or `wontfix`. `needs-info` returns to `needs-triage` once the reporter replies. The maintainer can override at any time. Resolve an ambiguous transition, but an explicit state override already supplies that decision.
+Default transition: unlabeled → `needs-triage` → another state. Reporter replies return `needs-info` to `needs-triage`. Maintainers may override; clarify only ambiguous transitions.
 
 ## Invocation
 
@@ -56,7 +56,7 @@ Query the issue tracker and present three buckets, oldest first:
 2. **`needs-triage`** — evaluation in progress.
 3. **`needs-info` with reporter activity since the last triage notes** — needs re-evaluation.
 
-When PRs are in scope, include external PRs in these buckets and tag each line `[PR]` or `[issue]`. Discovery surfaces only *external* PRs (the tracker config defines who counts as external) — a collaborator's in-flight PR is not triage work. This filter is discovery-only; an explicitly named PR is always triaged regardless of author.
+Include only tracker-defined external PRs in discovery; mark lines `[PR]` or `[issue]`. Explicitly named PRs bypass the author filter.
 
 Show counts and one-line summaries for selection.
 
@@ -66,9 +66,9 @@ Show counts and one-line summaries for selection.
 
 2. **Recommend provisionally.** State category, state, implementation and evidence gaps. Ask only for a missing decision or authorization.
 
-3. **Verify the claim.** Before grilling or applying an outcome, reproduce bugs from the reporter's steps even when the feature already exists. For a PR, confirm the diff does what it claims; preserve current user work and use an isolated checkout when needed. For possible redundancy, check the full requested observable behavior, including reported failures and edge cases; finding related code alone cannot establish `already implemented`. Use relevant tests or commands within the authorized mode. Report confirmed behavior with evidence, failed checks, or insufficient detail (a strong `needs-info` signal), and revise the recommendation accordingly. Missing verification is not proof of redundancy.
+3. **Verify before grilling or disposition.** Reproduce reporter steps even for existing features; verify PR claims through actual behavior. Use isolated checkouts as needed, preserve user work and stay within authorized tests. Redundancy requires the full requested observable behavior, including failures/edge cases, not related code. Report evidence, failed checks or insufficient detail (`needs-info`); revise the recommendation.
 
-4. **Grill (if needed).** If the request needs fleshing out, load `grilling` through the active harness's supported skill-loading mechanism for open decisions. Separately load `domain-modeling` when new durable knowledge needs recording and document changes are in scope. If a required method is unavailable, report it and the blocked step. Compose these methods directly; do not invoke the explicit `grill-with-docs` wrapper or infer write or implementation permission from planning.
+4. **Resolve open decisions when needed.** Load `grilling` through native skill discovery; load `domain-modeling` separately for new durable knowledge only within authorized documentation scope. Report missing dependencies and blocked steps. Do not invoke `grill-with-docs` or infer write/implementation authority.
 
 5. **Apply only authorized actions for the outcome.** The actions below are options, not a bundled approval:
    - `ready-for-agent` — post an agent brief comment ([AGENT-BRIEF.md](AGENT-BRIEF.md)).
