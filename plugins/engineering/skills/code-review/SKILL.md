@@ -14,6 +14,8 @@ Review read-only along two axes: **Standards** (repository rules) and **Spec** (
 - Read the request/spec, originating PR/issue and applicable repository rules (including scoped AGENTS, CODING_STANDARDS.md and CONTRIBUTING.md if present). Follow existing tracker instructions; review against the stated request and disclose missing requirements rather than inventing them. Repository rules outrank preferences.
 - Trace changed behavior through actual callers, dependencies and relevant tests. Check missing, incorrect and out-of-scope requirements. Use duplication, misplaced ownership or speculative abstractions as leads; report design smells only with concrete consequences and avoid repeating tooling findings; distinguish documented violations, judgment calls and pre-existing defects.
 
+For explicitly requested change-impact analysis, trace plausible consequential effects beyond the diff (indirect consumers, pinned dependencies, timing/teardown, wire/data formats and failure paths). Identify the key safety assumption; prefer a small executable check of the actual interface when authorized, otherwise report it unproven. Record evidence and cleared risks.
+
 Use independent read-only reviewers only when warranted and authorized. Give them exact scope, raw diff/spec/rules and a ban on writes. Collect actual reports; disclose incomplete or unavailable coverage.
 
 ## Report

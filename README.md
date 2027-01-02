@@ -8,13 +8,13 @@ installation for drift from one CLI. [Other harnesses](#optional-harnesses) are 
 
 ## What's included
 
-The [default collection](content-manifest.json) contains 30 skills.
+The [default collection](content-manifest.json) contains 26 skills.
 
 | Package | Skills | Examples |
 | --- | ---: | --- |
 | [Maintenance](plugins/maintenance/README.md) | 9 | Maintain project assets, verification and agent guidance. |
-| [Workflow](plugins/workflow/README.md) | 6 | Supervise subagents, coordinate delivery and write operating procedures. |
-| [Engineering](plugins/engineering/README.md) | 15 | Explore problems, design, implement and verify software. |
+| [Workflow](plugins/workflow/README.md) | 5 | Supervise subagents, coordinate delivery and write operating procedures. |
+| [Engineering](plugins/engineering/README.md) | 12 | Explore problems, design, implement and verify software. |
 
 The [global instructions](agents/global-instructions.md#minimality) call for a
 [minimality review](plugins/maintenance/skills/minimality/SKILL.md) before

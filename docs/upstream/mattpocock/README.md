@@ -1,6 +1,6 @@
 # Matt Pocock Skills — OMH edition
 
-OMH maintains 15 skills derived from Matt Pocock, distributed by current responsibility rather than upstream origin. This document owns source attribution and review policy, not the runtime catalog.
+OMH maintains 13 skills derived from Matt Pocock, distributed by current responsibility rather than upstream origin. This document owns source attribution and review policy, not the runtime catalog.
 
 ## Source and attribution
 
@@ -14,19 +14,19 @@ The current-decision ADR lifecycle adapts Matt Pocock’s [ADR replacement rule]
 
 ## Entry points
 
-The current catalog is defined by the [functional packages](../../../README.md#whats-included). Skill choice for the whole catalog is `workflow:skill-guide`. The 15 derived skills are mapped below. The source names are retained for upstream comparison; the installed skill names remain unchanged.
+The current catalog is defined by the [functional packages](../../../README.md#whats-included). Skill choice for the whole catalog is `workflow:skill-guide`. The maintained selection is mapped below; upstream names remain visible for comparison.
 
 | Upstream skill | Current owner |
 | --- | --- |
 | `grilling` | [`engineering:grilling`](../../../plugins/engineering/skills/grilling/SKILL.md) |
-| `grill-with-docs` | [`engineering:grill-with-docs`](../../../plugins/engineering/skills/grill-with-docs/SKILL.md) |
+| `grill-with-docs` | Merged into [`engineering:grilling`](../../../plugins/engineering/skills/grilling/SKILL.md) |
 | `domain-modeling` | [`engineering:domain-modeling`](../../../plugins/engineering/skills/domain-modeling/SKILL.md) |
 | `codebase-design` | [`engineering:codebase-design`](../../../plugins/engineering/skills/codebase-design/SKILL.md) |
 | `implement` | [`engineering:implement`](../../../plugins/engineering/skills/implement/SKILL.md) |
 | `code-review` | [`engineering:code-review`](../../../plugins/engineering/skills/code-review/SKILL.md) |
 | `tdd` | [`engineering:tdd`](../../../plugins/engineering/skills/tdd/SKILL.md) |
 | `diagnosing-bugs` | [`engineering:diagnosing-bugs`](../../../plugins/engineering/skills/diagnosing-bugs/SKILL.md) |
-| `triage` | [`workflow:triage`](../../../plugins/workflow/skills/triage/SKILL.md) |
+| `triage` | Retired from the local catalog |
 | `to-spec` | [`engineering:to-spec`](../../../plugins/engineering/skills/to-spec/SKILL.md) |
 | `handoff` | [`workflow:handoff`](../../../plugins/workflow/skills/handoff/SKILL.md) |
 | `research` | [`engineering:research`](../../../plugins/engineering/skills/research/SKILL.md) |
@@ -36,7 +36,7 @@ The current catalog is defined by the [functional packages](../../../README.md#w
 
 Skills and their referenced resources live under `skills/`; `agents/openai.yaml` retains native Codex metadata, and existing frontmatter flags support the other harnesses that consume them.
 
-`grill-with-docs` remains an explicit user entrypoint. Its underlying `grilling` and `domain-modeling` methods do not confer implementation authority; document creation follows existing ownership and value rules.
+`grilling` handles discussion and explicitly requested documentation through `domain-modeling`; it does not confer implementation authority. Specialized issue-tracker `triage` is retired; its upstream review history remains intact.
 
 Adding a skill requires a scope and attribution review.
 

@@ -9,7 +9,6 @@ Organize task execution, coordination, reusable procedures and delivery independ
 - `sop`: standard operating procedures for repeatable manual, agent-executed, or automated workflows with eight core sections: trigger, inputs, execution harness, allowed actions, steps, validation, output contract, and stop conditions. Declared authorized recovery pauses dependent steps until unchanged validation passes; explicit termination, safety and permission stops take priority. Recovery is optional; add further detail only when used.
 - `summary-in-html`: standalone HTML summaries (`summary`) of supplied findings or repository evidence and entry-first source-code walkthroughs (`walkthrough`). Generate image assets only on request.
 
-- `triage`: move issues and external PRs through explicit triage states.
 - `handoff`: compact authorized session evidence for another session.
 
 ## Long task migration
@@ -32,3 +31,12 @@ or `run.ps1` (Windows), with the group followed by script path and argv. OMH own
 the standalone distributor is its only caller and records the target bindings.
 Bindings persist across sessions. An explicit absolute `OMH_PYTHON` selects a
 validated venv and invalid overrides fail without fallback.
+
+## Catalog consolidation
+
+`reframe` and `sharpen` are replaced by `engineering:refine-prompt`.
+Use `engineering:grilling` for discussion and request documentation when needed.
+Explicit change-impact analysis belongs to `engineering:code-review`;
+`blast-radius` and tracker-specific `triage` are retired. No aliases are
+installed. Apply the managed refresh/rollback procedure above; update external
+references deliberately. No tracker labels, issues, or project plans are changed.

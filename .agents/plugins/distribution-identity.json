@@ -1,27 +1,27 @@
 {
   "algorithm": "sha256-canonical-plugin-tree-v1",
-  "bundleIdentity": "sha256:660670e0fcd30b67664f26453874658adc1367636e4268cf99d36d4f184b077e",
+  "bundleIdentity": "sha256:f185d7a5f31936635549bee28861c49101aeefaad4e5f6d8f9a6d72ba55adbca",
   "generationLength": 16,
   "plugins": [
     {
-      "contentSha256": "e08809ba7057e4004478af132ba93cf28d251526b7d3fbd587fd6740c4ebd5d1",
-      "generation": "e08809ba7057e400",
+      "contentSha256": "4046cd40fbcb53809f9f75f2936240c88782a62aacf00dc8cbe51d803c6089f3",
+      "generation": "4046cd40fbcb5380",
       "name": "engineering",
-      "version": "0.1.0+codex.e08809ba7057e400",
+      "version": "0.1.0+codex.4046cd40fbcb5380",
       "versionAuthority": "release"
     },
     {
-      "contentSha256": "e006b300ef2e80591f786f6184d0fa99b4619d980a97ad03e97389d9882a1251",
-      "generation": "e006b300ef2e8059",
+      "contentSha256": "45b682d6cdc37a63270be035de5d1510202c8ca0673a69eeada982c1601e19dd",
+      "generation": "45b682d6cdc37a63",
       "name": "maintenance",
-      "version": "0.1.0+codex.e006b300ef2e8059",
+      "version": "0.1.0+codex.45b682d6cdc37a63",
       "versionAuthority": "release"
     },
     {
-      "contentSha256": "ff59aeb1b990c9d057fccf9f380d137c71b89a3194ac97e7af984bbfe50a628f",
-      "generation": "ff59aeb1b990c9d0",
+      "contentSha256": "8055244f6406ba4bd818122446e454c3120954812340ad5e2ce84b6189c2a546",
+      "generation": "8055244f6406ba4b",
       "name": "workflow",
-      "version": "0.1.0+codex.ff59aeb1b990c9d0",
+      "version": "0.1.0+codex.8055244f6406ba4b",
       "versionAuthority": "release"
     }
   ],

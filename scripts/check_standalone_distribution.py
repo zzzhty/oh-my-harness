@@ -124,16 +124,22 @@ def check_installed_helpers(home, env):
 def check_skill_replacement(temp, env, python):
     source = temp / "fixture source"
     shutil.copytree(ROOT, source, ignore=shutil.ignore_patterns(".git", "__pycache__"))
-    workflow = source / "plugins/workflow/skills"
-    retired = ("long-running-task", "orchestrate-subagents")
-    for name in retired:
-        sample = workflow / name
+    owners = {
+        "long-running-task": "workflow", "orchestrate-subagents": "workflow",
+        "triage": "workflow", "blast-radius": "engineering",
+        "grill-with-docs": "engineering", "reframe": "engineering", "sharpen": "engineering",
+    }
+    retired = tuple(owners)
+    for name, owner in owners.items():
+        sample = source / "plugins" / owner / "skills" / name
         (sample / "references").mkdir(parents=True)
         (sample / "SKILL.md").write_text(
             f"---\nname: {name}\ndescription: Retired skill fixture\n---\n",
             encoding="utf-8",
         )
         (sample / "references/example.md").write_text("Example reference\n", encoding="utf-8")
+
+    shutil.rmtree(source / "plugins/engineering/skills/refine-prompt")
 
     user = temp / "upgrade user"
     user.mkdir()
@@ -144,6 +150,7 @@ def check_skill_replacement(temp, env, python):
     args = ("--home", state, "--skills-root", skills, "--json")
     runtime_args = ("--python", python, "--offline")
     checked(test_env, "install", *args, *runtime_args, "--source", source)
+    assert not (skills / "refine-prompt/SKILL.md").exists()
     sample_skill = skills / "long-running-task/SKILL.md"
     original = sample_skill.read_bytes()
     receipt = codex / ".omh-owner.json"
@@ -153,13 +160,15 @@ def check_skill_replacement(temp, env, python):
         for name in json.loads(receipt_before)["files"]
         if any(name.startswith(f"skills/{skill}/") for skill in retired)
     }
-    assert len(sample_owned) >= 4
+    assert len(sample_owned) >= 2 * len(retired)
     # Opaque markers: no Codex process, login, session, or Goal API is used.
     sentinels = (
         codex / "native-goal-state",
         user / "project/existing-goal.md",
         skills / "long-running-task/local-notes.md",
         skills / "orchestrate-subagents/local-notes.md",
+        skills / "triage/local-notes.md",
+        skills / "reframe/local-notes.md",
         skills / "manual-local-copy/SKILL.md",
     )
     for path in sentinels:
@@ -177,12 +186,14 @@ def check_skill_replacement(temp, env, python):
     assert sample_owned <= {codex / name for name in plan["changes"]}
     assert all(path.is_file() for path in sample_owned), "plan removed files"
     checked(test_env, "refresh", *args, *runtime_args)
+    assert (skills / "refine-prompt/SKILL.md").is_file()
     assert not any(path.exists() for path in sample_owned)
     assert all(not (skills / name / "SKILL.md").exists() for name in retired)
     assert all(path.read_bytes() == b"user-owned, untouched" for path in sentinels)
     assert checked(test_env, "refresh", *args, *runtime_args)["changed"] == 0
 
     checked(test_env, "refresh", *args, *runtime_args, "--source", source)
+    assert not (skills / "refine-prompt/SKILL.md").exists()
     assert all(path.is_file() for path in sample_owned)
     assert all((skills / name / "SKILL.md").is_file() for name in retired)
     assert all(path.read_bytes() == b"user-owned, untouched" for path in sentinels)
@@ -279,13 +290,15 @@ def main():
                 source = ROOT / "plugins" / plugin / "skills" / path
                 assert (skills / path).read_bytes() == source.read_bytes()
             assert not (skills / task / "scripts").exists()
-        assert "supervise" in projected and not {"long-running-task", "orchestrate-subagents"} & projected
+        assert "supervise" in projected and "refine-prompt" in projected
+        assert not {"long-running-task", "orchestrate-subagents", "blast-radius",
+                    "triage", "reframe", "sharpen", "grill-with-docs"} & projected
         architecture_review = skills / "codebase-design/ARCHITECTURE-REVIEW.md"
         assert "[MIT license](LICENSE)" in architecture_review.read_text(encoding="utf-8")
         upstream_license = (ROOT / "docs/upstream/mattpocock/LICENSE").read_bytes()
         for name in (
-            "grilling", "grill-with-docs", "domain-modeling", "codebase-design", "implement",
-            "code-review", "tdd", "diagnosing-bugs", "triage", "to-spec", "handoff", "research",
+            "grilling", "domain-modeling", "codebase-design", "implement",
+            "code-review", "tdd", "diagnosing-bugs", "to-spec", "handoff", "research",
             "prototype", "writing-for-agents", "retro",
         ):
             assert (skills / name / "LICENSE").read_bytes() == upstream_license

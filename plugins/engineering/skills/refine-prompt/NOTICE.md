@@ -1,6 +1,6 @@
 # Attribution
 
-This skill is ported from Lauren Tan's pstack skill `blast-radius` (https://github.com/cursor/plugins/tree/main/pstack/skills), distributed under the MIT License. This edition drops that source's references to the pstack skills `why`, `how`, and `arena`, and it does not rewrite the report through `unslop`. Out-of-checkout primary sources use `engineering:research` when that skill is available. Standards-and-spec review stays with `engineering:code-review`.
+Combines Lauren Tan’s pstack [reframe](https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/reframe/SKILL.md) and [sharpen](https://github.com/cursor/plugins/blob/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack/skills/sharpen/SKILL.md), preserving problem clarification and evidence-driven prompt refinement without execution.
 
 MIT License
 

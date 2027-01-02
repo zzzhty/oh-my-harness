@@ -199,3 +199,16 @@ Preserve the existing global and skill ownership, invocation metadata,
 authorization, check and failure contracts, command examples and
 reference paths. No new runtime, check or required workflow. This is
 a source-level reduction, not a new native model comparison.
+
+## Catalog consolidation
+
+The user identified two rarely used entries and two overlapping pairs.
+Retire blast-radius (retain optional actual-interface impact evidence in
+code-review) and triage (no dedicated issue-state framework); combine
+reframe/sharpen into explicit-only refine-prompt and grill-with-docs into
+grilling with documentation only on request. 30 → 26 entries; three
+packages remain. Current inventory, native metadata, documentation and
+distribution checks follow the new identities; historical upstream
+review records remain unchanged. Managed refresh removes unchanged
+obsolete owned files; modified or unmanaged files are protected.
+No aliases, tracker writes or installed-environment changes.

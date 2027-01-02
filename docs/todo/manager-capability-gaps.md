@@ -31,8 +31,7 @@ or compatibility before implementing the corresponding write paths.
   targets of the same harness. Make installation and enable/disable use one
   selection. Preserve it across refresh and update.
 - Resolve required dependencies before applying the selection. For example,
-  global guidance calls `minimality`, and `grill-with-docs` needs `grilling`
-  and `domain-modeling`. Show dependencies or reject an incompatible selection
+  global guidance calls `minimality`, and `grilling` uses `domain-modeling` when documenting confirmed decisions. Show dependencies or reject an incompatible selection
   before mutation. Keep [managed instructions](../adr/0005-standalone-instruction-projection.md)
   intact and protect local edits.
 - Preview removal of owned skill files and the remaining support/runtime

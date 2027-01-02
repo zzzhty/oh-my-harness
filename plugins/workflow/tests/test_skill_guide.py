@@ -61,7 +61,7 @@ class SkillGuideTests(unittest.TestCase):
         self.assertIn("skills/skill-guide/NOTICE.md", readme)
         self.assertIn("`skill-guide`", readme)
         matt_readme = (ROOT / "docs/upstream/mattpocock/README.md").read_text(encoding="utf-8")
-        self.assertIn("15 skills derived from Matt Pocock", matt_readme)
+        self.assertIn("13 skills derived from Matt Pocock", matt_readme)
         self.assertIn("`workflow:skill-guide`", matt_readme)
         self.assertNotIn("$engineering:ask-matt", matt_readme)
         prompt = (MATT / ".codex-plugin/plugin.json").read_text(encoding="utf-8")
