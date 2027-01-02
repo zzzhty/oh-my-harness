@@ -26,7 +26,7 @@ Include changes to defaults, build, release and acceptance paths.
 
 Routine fixes leaving interactions unchanged need no audit; a new fallback service does.
 
-Only the audit can be skipped; global permission, safety, verification, configuration and naming rules remain binding.
+Only the audit can be skipped; permission, safety and verification still apply. Never hardcode secrets, environment-specific or externally owned values; use existing inputs or configuration. Name by purpose, not draft counters; preserve real version contracts.
 
 Before adding or expanding any exact-content check (hash, checksum,
 snapshot, golden file or direct comparison), name its owner and cite an
@@ -55,7 +55,7 @@ Remove an item only with clear ownership and authorization, after showing
 its purpose ended or a verified alternative covers it without loss to
 consumers. Reassess the remaining set after each proposed cut.
 
-Apply global pruning/retention rules to direct readers, incoming links/anchors (including published ones), recovery and unique evidence. Retain uncertain items; defer only the affected removal.
+Before pruning, check direct readers, incoming links/anchors (including published ones), recovery and required evidence. Retain unique evidence with an authorized durable owner and preserve readers/recovery. If ownership, destination or retention is uncertain, defer only that removal.
 
 Use `prune-checks` for existing checks, `doc-alignment` for guidance/archives and `housekeeping` for authorized disposable cleanup, never experimental source. Report unavailable required methods; continue independent work.
 

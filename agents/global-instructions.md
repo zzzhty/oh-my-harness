@@ -16,9 +16,9 @@
 ## Host execution and status
 
 - Use a supported native background facility with queryable run identity; an ordinary process or worker is not proof of detachment. Combined Goal/background requests need one route for the same Goal, not two jobs. Report unsupported modes; do not silently switch modes.
-- Retain the run reference and meaningful checkpoint for continuation. On ambiguous dispatch, query acceptance before retrying; report uncertainty rather than duplicate work.
-- A status request is read-only: query the identified run, never start/resume/pause it. Distinguish accepted, active, paused, failed, cancelled, unverified and finished from host evidence. Dispatch is not execution; terminal success is not verified delivery. Query workers at milestones or on request, not through extra polling; distinguish self-report from observation.
-- Recheck authority before dispatch, scope change or resume: same target, arguments, directory, data/destination, effects and conditions. Honor denial, expiry and revocation; a task record or prior approval cannot extend authority. Cancel within scope on request and verify cancellation.
+- Act only on the identified run or Goal; never commandeer another. Retain its reference and meaningful checkpoint for continuation. On ambiguous dispatch, query acceptance before retrying; report uncertainty rather than duplicate work.
+- A status request is read-only: query the identified run, never start/resume/pause it. Distinguish accepted, active, paused, failed, cancelled, unverified and finished from host evidence. Dispatch is not execution; terminal success is not verified delivery. For a host run, confirm its terminal outcome or exit status and required artifact checks before declaring completion. Query workers at milestones or on request, not through extra polling; distinguish self-report from observation.
+- Reuse only source-backed, still-valid authorization. Recheck authority before dispatch, scope change or resume: same target, arguments, directory, data/destination, effects and conditions. Honor denial, expiry and revocation; a task record or prior approval cannot extend authority. Never bypass native approvals or retry denied, expired or revoked actions without renewed authorization. Cancel within scope on request and verify cancellation.
 
 ## Minimality
 
